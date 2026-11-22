@@ -29,7 +29,6 @@ type family struct {
 	build func(r *rand.Rand) []numCase
 	decl  func(c numCase, id string) string // data division lines
 	stmt  func(c numCase, id string) string // procedure lines; must print one line
-	head  string                            // extra working-storage shared by the family
 }
 
 const dumpLoop = `MOVE LENGTH OF T%[1]s TO N
@@ -294,8 +293,8 @@ func buildIntrinsic(r *rand.Rand) []numCase {
 					frac = 0
 				}
 				a := decimalLit(r, 1+r.Intn(5), frac, r.Intn(2) == 0)
-				if r.Intn(8) == 0 && !(j == fn.nonZeroArg) {
-					a = c.argOrZero(r)
+				if r.Intn(8) == 0 && j != fn.nonZeroArg {
+					a = "0"
 				}
 				if j == fn.nonZeroArg && strings.Trim(a, "-0.") == "" {
 					a = "3"
@@ -314,8 +313,6 @@ func buildIntrinsic(r *rand.Rand) []numCase {
 	}
 	return out
 }
-
-func (c numCase) argOrZero(r *rand.Rand) string { return "0" }
 
 // ---- NUMVAL ----
 

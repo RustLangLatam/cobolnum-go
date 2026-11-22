@@ -74,8 +74,11 @@ or 8 bytes:
 - TRUNC(OPT) leaves the result undefined above the picture. It is modelled
   as `TruncBIN` (Chosen).
 
-The module stores values, not binary images: there is no encoder to
-big-endian bytes.
+`StoreBinary` stores values. For the bytes, byte order, the width rules and
+COMP-5 see [Binary items](./binary.md); for P scaling see
+[P scaling](./pscale.md); for COMP-1 and COMP-2 see
+[COMP-1 and COMP-2](./floating-point.md); for the class tests and the
+sign-nibble policy see [Numeric class tests](./class-tests.md).
 
 ## Evidence
 

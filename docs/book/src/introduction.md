@@ -19,19 +19,27 @@ project.
 | `DIVIDE ... GIVING ... REMAINDER` | `Divide` |
 | `ROUNDED`, `ROUNDED MODE ...` | `Rounding` |
 | storing into the receiver, `ON SIZE ERROR` | `Dec.Set`, `Pic.Store` |
-| `USAGE COMP-3`, `DISPLAY`, `COMP` | `Packed`, `ZonedAs`, `StoreBinary` |
+| `USAGE COMP-3`, `DISPLAY`, `COMP`, `COMP-5` | `Packed`, `ZonedAs`, `StoreBinary`, `Binary` |
+| `COMP-1`, `COMP-2` | `DecodeFloat`, `EncodeFloat` |
+| `PIC 9(3)PP`, `PIC PPP999` | `ParsePic` |
+| `**` | `Ctx.Pow` |
+| `FUNCTION ABS`, `MOD`, `MEAN`, `NUMVAL` ... | `Abs`, `Mod`, `Ctx.Mean`, `Numval` ... |
+| `IS NUMERIC`, `IS POSITIVE` on stored bytes | `ClassifyPacked`, `ClassifyZoned` |
 
 ## What it does not model
 
-There is no exponentiation (`**`), no intrinsic function, no floating-point
-item (COMP-1, COMP-2), no numeric-edited picture and no MOVE between
-alphanumeric and numeric items. A picture has at most 31 digits
-(`MaxDigits`).
+There is no numeric-edited picture and no MOVE between alphanumeric and
+numeric items. The transcendental and date intrinsic functions are left out
+on purpose (see [Intrinsic functions](./intrinsic-functions.md)). A fractional
+power without an exact result is Invalid, not approximated. A picture has at
+most 31 digits (`MaxDigits`).
 
 ## How it is checked
 
 - The GnuCOBOL dialect replays 740 statements run with GnuCOBOL 3.1.2 and
-  matches all of them byte for byte.
+  matches all of them byte for byte. The numeric surface (P scaling, binary
+  items, `**`, intrinsic functions, COMP-1 and COMP-2, class tests) adds
+  2,347 more cases from the same compiler (see [Golden files](./golden-files.md)).
 - The IBM dialects are implemented from the manuals. Each rule is labelled
   Documented or Chosen, and the Enterprise rules are cross-checked against
   an independent Python implementation. They have not been run against an

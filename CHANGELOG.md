@@ -22,3 +22,30 @@ All notable changes to this module are recorded here. The format follows
   (`StoreBinary`), plain text (`ParseNum`, `ParseDec`, `Plain`).
 - 740 golden cases produced by GnuCOBOL 3.1.2 and 589 IBM expectations derived
   by an independent Python implementation of the Enterprise COBOL rules.
+- P scaling: `ParsePic` reads `9(3)PP`, `PPP999`, `SVPP9` and similar into a
+  `Pic` whose `Digits` are the stored digits; `Pic.Picture` writes it back.
+- Binary items: `BinaryFormat`, `BinarySize`, `Pic.BinaryBytes`,
+  `Pic.StoreBinaryAs`, `Dec.SetBinary`, `Dec.Binary` and `Pic.UnpackBinary` for
+  COMP, COMP-4, BINARY and COMP-5, big-endian and little-endian, with the
+  GnuCOBOL 1-2-4-8, 2-4-8 and 1--8 width rules, TRUNC(STD) and TRUNC(BIN), and
+  wrapped storage on overflow.
+- `Ctx.Pow`: COMPUTE `**` with integer and negative exponents and exact
+  fractional exponents. An irrational power is `Invalid`.
+- Intrinsic functions: `Abs`, `Sign`, `Integer`, `IntegerPart`, `Mod`, `Rem`,
+  `Max`, `Min`, `OrdMax`, `OrdMin`, `Ctx.Sum`, `Ctx.Range`, `Ctx.Mean`,
+  `Ctx.Median`, `Numval`, `NumvalC`, `TestNumval`, `TestNumvalC`. The
+  transcendental and date functions are out of scope.
+- COMP-1 and COMP-2: `FloatFormat` (IBM hexadecimal and IEEE 754, short and
+  long, both byte orders), `DecodeFloat`, `DecodeFloatRounded` and
+  `EncodeFloat`, exact and with no float arithmetic. `ErrSizeError`.
+- Class tests: `Pic.ClassifyPacked`, `Pic.ClassifyZoned`, `Class`, and the
+  explicit invalid-sign `SignPolicy` (`SignLenient`, `SignStrict`) also used by
+  `Pic.UnpackPackedWith` and `ZonedFormat.Policy`.
+- 2,347 more GnuCOBOL 3.1.2 golden cases in nine `testdata/golden_*.jsonl`
+  files, with their generator, and book pages, ADR-005 to ADR-008 and Example
+  functions for each feature.
+
+### Changed
+
+- `Dec` remembers the byte width of a binary store. `StoreBinary`, `Dec.Packed`
+  and every existing result are unchanged.

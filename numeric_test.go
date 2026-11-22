@@ -700,3 +700,68 @@ func TestZonedPolicies(t *testing.T) {
 		t.Error("an unsigned item has no overpunch")
 	}
 }
+
+// EncodeFloat against an independent oracle: math/big's decimal parser rounding
+// to a 24 or 53 bit mantissa under the equivalent mode (test code only).
+func TestEncodeFloatMatchesBigFloat(t *testing.T) {
+	modes := []struct {
+		m  Rounding
+		bm big.RoundingMode
+	}{
+		{NearestEven, big.ToNearestEven}, {NearestAwayFromZero, big.ToNearestAway}, {Truncation, big.ToZero},
+		{AwayFromZero, big.AwayFromZero}, {TowardLesser, big.ToNegativeInf}, {TowardGreater, big.ToPositiveInf},
+	}
+	r := rand.New(rand.NewSource(17))
+	for i := 0; i < 3000; i++ {
+		text := ""
+		if r.Intn(2) == 0 {
+			text = "-"
+		}
+		for j, n := 0, 1+r.Intn(12); j < n; j++ {
+			text += string(rune('0' + r.Intn(10)))
+		}
+		if r.Intn(4) != 0 {
+			text += "."
+			for j, n := 0, 1+r.Intn(15); j < n; j++ {
+				text += string(rune('0' + r.Intn(10)))
+			}
+		}
+		for _, md := range modes {
+			// binary32
+			f32, _, err := big.ParseFloat(text, 10, 24, md.bm)
+			if err != nil {
+				t.Fatal(err)
+			}
+			v32, _ := f32.Float32()
+			want32 := math.Float32bits(v32)
+			got, err := EncodeFloat(MustNum(text), IEEE32BE, md.m)
+			if err != nil {
+				t.Fatalf("%s: %v", text, err)
+			}
+			if g := uint32(got[0])<<24 | uint32(got[1])<<16 | uint32(got[2])<<8 | uint32(got[3]); g != want32 && !(v32 == 0 && g&0x7FFFFFFF == 0) {
+				t.Fatalf("binary32 %s mode %d: got %08X want %08X", text, md.m, g, want32)
+			}
+			// binary64
+			f64, _, err := big.ParseFloat(text, 10, 53, md.bm)
+			if err != nil {
+				t.Fatal(err)
+			}
+			v64, _ := f64.Float64()
+			got, err = EncodeFloat(MustNum(text), IEEE64LE, md.m)
+			if err != nil {
+				t.Fatalf("%s: %v", text, err)
+			}
+			if g := hexSpaced(got); g != hexSpaced(le64(math.Float64bits(v64))) && !(v64 == 0) {
+				t.Fatalf("binary64 %s mode %d: got %s", text, md.m, g)
+			}
+		}
+	}
+}
+
+func le64(v uint64) []byte {
+	out := make([]byte, 8)
+	for i := range out {
+		out[i] = byte(v >> (8 * uint(i)))
+	}
+	return out
+}
