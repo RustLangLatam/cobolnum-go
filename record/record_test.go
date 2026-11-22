@@ -1011,3 +1011,118 @@ func TestSchemaForAndWrapErrors(t *testing.T) {
 		t.Errorf("foreign item: %v", err)
 	}
 }
+
+func TestValueClausesApplyAtNew(t *testing.T) {
+	src := `01 R.
+ 05 A PIC X(3) VALUE "ab".
+ 05 B PIC X(3) VALUE ALL "xy".
+ 05 C PIC X(2) VALUE HIGH-VALUES.
+ 05 D PIC X(2) VALUE LOW-VALUE.
+ 05 E PIC X(2) VALUE QUOTES.
+ 05 F PIC X(2) VALUE X"4142".
+ 05 G PIC 9(2) VALUE ZERO.
+ 05 H PIC S9(3)V9 VALUE -1.5.
+ 05 I PIC X(2) VALUE ZEROS.
+ 05 J PIC X(2) VALUE SPACES.
+ 05 K PIC S9(3) COMP-3 VALUE 12.
+ 05 L COMP-2 VALUE 2.5.
+ 05 M PIC ZZ9 VALUE 7.
+ 05 GRP VALUE "QRST".
+    10 G1 PIC X(2).
+    10 G2 PIC X(2).
+`
+	s := schemaOf(t, src, copybook.Options{}, record.GnuCOBOL())
+	r, err := s.New(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "ab xyx\xff\xff\x00\x00\"\"AB00-001" // G ZERO is the digits 00 then H
+	got := string(r.Bytes())
+	if !strings.HasPrefix(got, "ab xyx\xff\xff\x00\x00\"\"AB00") {
+		t.Errorf("prefix %q (want start of %q)", got, want)
+	}
+	for ref, w := range map[string]string{"H": "-1.5", "K": "12", "L": "2.5", "M": "7"} {
+		f, _ := r.Field(ref)
+		n, err := f.Num()
+		if err != nil || n.Cmp(cobolnum.MustNum(w)) != 0 {
+			t.Errorf("%s: %v %v", ref, n, err)
+		}
+	}
+	i, _ := r.Field("I")
+	if txt, _ := i.Text(); txt != "00" {
+		t.Errorf("ZEROS in X: %q", txt)
+	}
+	j, _ := r.Field("J")
+	if txt, _ := j.Text(); txt != "  " {
+		t.Errorf("SPACES: %q", txt)
+	}
+	g1, _ := r.Field("G2")
+	if txt, _ := g1.Text(); txt != "ST" {
+		t.Errorf("group VALUE: %q", txt)
+	}
+	// a numeric VALUE on text, and the reverse, are refused
+	bad := schemaOf(t, "01 R.\n 05 A PIC X(2) VALUE 5.\n", copybook.Options{}, record.GnuCOBOL())
+	if _, err := bad.New(nil); !errors.Is(err, record.ErrCategory) {
+		t.Errorf("numeric VALUE on X: %v", err)
+	}
+}
+
+func TestSetTextAndNumCategories(t *testing.T) {
+	s := schemaOf(t, "01 R.\n 05 F COMP-1.\n 05 N PIC 9(3).\n 05 E PIC ZZ9.\n 05 X PIC X.\n 05 P USAGE POINTER.\n", copybook.Options{}, record.GnuCOBOL())
+	r, _ := s.New(nil)
+	get := func(ref string) record.Field { f, _ := r.Field(ref); return f }
+	if err := get("F").SetText("1"); !errors.Is(err, record.ErrCategory) {
+		t.Errorf("text into float: %v", err)
+	}
+	if err := get("P").SetText("1"); !errors.Is(err, record.ErrCategory) {
+		t.Errorf("text into pointer: %v", err)
+	}
+	if err := get("N").SetText("45"); err != nil {
+		t.Error(err)
+	}
+	if err := get("N").SetText("4x"); err == nil {
+		t.Error("non-digit text into a number")
+	}
+	if err := get("E").SetText("12"); err != nil {
+		t.Error(err)
+	}
+	if txt, _ := get("E").Text(); txt != " 12" {
+		t.Errorf("edited text %q", txt)
+	}
+	if _, err := get("X").SetNum(cobolnum.MustNum("1"), cobolnum.Truncation); !errors.Is(err, record.ErrCategory) {
+		t.Errorf("number into X: %v", err)
+	}
+	if _, err := get("X").Dec(); !errors.Is(err, record.ErrCategory) {
+		t.Errorf("Dec of X: %v", err)
+	}
+	if _, err := get("N").FloatRounded(2, cobolnum.Rounded); !errors.Is(err, record.ErrCategory) {
+		t.Errorf("FloatRounded of a decimal item: %v", err)
+	}
+	if c := get("X").Class(); c.Numeric() {
+		t.Error("X is not numeric")
+	}
+	if c := get("E").Class(); !c.Positive() {
+		t.Errorf("edited class %v", c)
+	}
+	if err := get("P").Move(get("N")); !errors.Is(err, record.ErrCategory) {
+		t.Errorf("move to pointer: %v", err)
+	}
+}
+
+func TestRecordsPerBlockWritesFormatV(t *testing.T) {
+	var buf bytes.Buffer
+	w := record.NewVBWriter(&buf, record.VBOptions{Blocked: true, RecordsPerBlock: 1})
+	w.Write([]byte("AB"))
+	w.Write([]byte("C"))
+	w.Close()
+	if got := hex.EncodeToString(buf.Bytes()); got != "000a0000"+"00060000"+"4142"+"00090000"+"00050000"+"43" {
+		t.Errorf("V image %s", got)
+	}
+	r := record.NewVBReader(&buf, record.VBOptions{Blocked: true})
+	a, _ := r.Next()
+	first := string(a) // the slice is reused by the next call
+	b, _ := r.Next()
+	if first != "AB" || string(b) != "C" {
+		t.Errorf("%q %q", first, b)
+	}
+}

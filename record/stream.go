@@ -26,11 +26,10 @@ type Reader interface {
 // length. It also reads IBM i flat files, which are the same bytes with no
 // RDW or BDW.
 type FixedReader struct {
-	r        io.Reader
-	buf      []byte
-	padLast  bool
-	padByte  byte
-	finished bool
+	r       io.Reader
+	buf     []byte
+	padLast bool
+	padByte byte
 }
 
 // NewFixedReader reads records of lrecl bytes. A final partial record is an
@@ -100,10 +99,15 @@ type VBOptions struct {
 	// BlockSize is the largest block the writer makes, BDW included. Zero
 	// means DefaultBlockSize. A reader accepts any block up to 65535.
 	BlockSize int
+	// RecordsPerBlock, for a blocked writer, closes a block after that many
+	// records. 1 writes RECFM V as the Programming Guide lays it out: a BDW
+	// and an RDW in front of every record. Zero means as many as fit.
+	RecordsPerBlock int
 }
 
-// VBReader reads V and VB streams. Both RDW and BDW are 4 bytes: a big-endian
-// length that includes the 4 bytes, then two zero bytes. A spanned record or
+// VBReader reads V and VB streams (Programming Guide SC27-8714-03, "Layout of
+// format-V records"). Both RDW and BDW are 4 bytes: a big-endian length that
+// includes the 4 bytes, then two reserved bytes, which must be zero here. A spanned record or
 // a block that does not add up is an ErrFraming.
 type VBReader struct {
 	r     *bufio.Reader
@@ -185,6 +189,7 @@ type VBWriter struct {
 	w     io.Writer
 	opt   VBOptions
 	block bytes.Buffer
+	count int
 }
 
 // NewVBWriter writes records with an RDW, grouped into blocks with a BDW when
@@ -213,13 +218,14 @@ func (v *VBWriter) Write(rec []byte) error {
 	if n+4 > v.opt.BlockSize || v.opt.BlockSize > 65535 {
 		return fmt.Errorf("%w: record of %d bytes does not fit a block of %d", ErrLength, len(rec), v.opt.BlockSize)
 	}
-	if v.block.Len()+n+4 > v.opt.BlockSize {
+	if v.block.Len()+n+4 > v.opt.BlockSize || (v.opt.RecordsPerBlock > 0 && v.count >= v.opt.RecordsPerBlock) {
 		if err := v.flush(); err != nil {
 			return err
 		}
 	}
 	v.block.Write(rdw)
 	v.block.Write(rec)
+	v.count++
 	return nil
 }
 
@@ -233,6 +239,7 @@ func (v *VBWriter) flush() error {
 	}
 	_, err := v.w.Write(v.block.Bytes())
 	v.block.Reset()
+	v.count = 0
 	return err
 }
 

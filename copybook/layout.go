@@ -26,14 +26,13 @@ type pendingRename struct {
 
 // inherit is what a group passes down to its subordinate items.
 type inherit struct {
-	usage          Usage
-	usageSet       bool
-	signSet        bool
-	signLeading    bool
-	signSeparate   bool
-	sync           bool
-	group          string // name of the group that set the usage, for messages
-	groupLine, col int
+	usage        Usage
+	usageSet     bool
+	signSet      bool
+	signLeading  bool
+	signSeparate bool
+	sync         bool
+	group        string // name of the group that set the usage, for messages
 }
 
 func (p *parser) finishRoot(r *Item) error {

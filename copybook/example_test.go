@@ -58,7 +58,7 @@ func ExampleApplyReplacing() {
 	library := `       01 :TAG:-REC.
           05 :TAG:-ID  PIC 9(:N:).
 `
-	pairs, _ := copybook.ParseReplacing("LEADING ==:TAG:== BY ==ORD== ==:N:== BY ==6==")
+	pairs, _ := copybook.ParseReplacing("==:TAG:== BY ==ORD== ==:N:== BY ==6==")
 	text, _ := copybook.ApplyReplacing([]byte(library), copybook.Fixed, pairs)
 	fmt.Print(text)
 	l, _ := copybook.ParseString(text, copybook.Options{Format: copybook.Free})

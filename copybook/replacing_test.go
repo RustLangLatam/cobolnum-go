@@ -149,13 +149,22 @@ func TestReplacingThenParse(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out, "PIC 9(6)") || !strings.Contains(out, ":P:-REC") {
-		t.Fatalf("whole-word replacement must not touch :P:-REC, and parentheses separate words: %q", out)
+	if !strings.Contains(out, "PIC 9(6)") || !strings.Contains(out, "ORD-REC") {
+		t.Fatalf("parentheses and colons separate words, and the pieces are written back glued: %q", out)
 	}
-	reps = append([]Replacement{{From: ":P:-", To: "ORD-", Match: Leading}}, reps...)
-	out, _ = ApplyReplacing([]byte(lib), Free, reps)
 	l := mustParse(t, out, Options{})
 	if l.Roots[0].Name != "ORD-REC" || find(t, l, "ORD-ID").Size != 6 {
 		t.Errorf("%q", out)
+	}
+}
+
+func TestReplacingAgreesWithGnuCOBOLOnWordBoundaries(t *testing.T) {
+	// Measured with cobc 3.1.2: ==ID== BY ==QQ== changes the word ID only, not ID-X or MYID;
+	// parentheses and colons separate words, so X(:N:) and REC-:T: are changed.
+	got := apply(t, "01 REC-:T:.\n 05 ID-X PIC 9(3).\n 05 MYID PIC X.\n 05 ID PIC 9.\n 05 X1 PIC X(:N:).\n",
+		Replacement{From: "ID", To: "QQ"}, Replacement{From: ":N:", To: "5"}, Replacement{From: ":T:", To: "ORD"})
+	want := "01 REC-ORD.\n05 ID-X PIC 9(3).\n05 MYID PIC X.\n05 QQ PIC 9.\n05 X1 PIC X(5).\n"
+	if got != want {
+		t.Errorf("%q", got)
 	}
 }

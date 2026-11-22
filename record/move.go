@@ -200,9 +200,8 @@ func (r *Record) initBody(it *copybook.Item, subs []int, o InitOptions) error {
 			if err != nil {
 				return err
 			}
-			if err := f.applyLiteral(*it.Value); err != nil {
-				return err
-			}
+			// a group VALUE describes the whole area: the items below keep it
+			return f.applyLiteral(*it.Value)
 		}
 		for _, c := range it.Children {
 			if err := r.initItem(c, subs, o, false); err != nil {

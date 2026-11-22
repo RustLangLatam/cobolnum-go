@@ -47,8 +47,8 @@ type lexer struct {
 	openLit bool
 	quote   byte
 	gap     bool
-	// split makes '(' and ')' tokens of their own (used by ApplyReplacing,
-	// where parentheses are separators, so X(:LEN:) can be replaced).
+	// split makes '(', ')' and ':' tokens of their own (used by ApplyReplacing,
+	// where they are separators, so X(:LEN:) and REC-:TAG: can be replaced).
 	split bool
 }
 
@@ -205,7 +205,7 @@ func (lx *lexer) scan(s string, no, base int, continuation bool) error {
 		case (c == ',' || c == ';') && (i+1 >= len(s) || isBlank(s[i+1])):
 			lx.gap = true
 			i++
-		case lx.split && (c == '(' || c == ')'):
+		case lx.split && (c == '(' || c == ')' || c == ':'):
 			lx.emit(token{kind: tWord, text: s[i : i+1], line: no, col: base + i})
 			i++
 		case c == '.' && (i+1 >= len(s) || isBlank(s[i+1])):
@@ -243,7 +243,7 @@ func (lx *lexer) word(s string, i, no, base int) (int, error) {
 				break
 			}
 		}
-		if lx.split && (s[i] == '(' || s[i] == ')') {
+		if lx.split && (s[i] == '(' || s[i] == ')' || s[i] == ':') {
 			break
 		}
 		i++

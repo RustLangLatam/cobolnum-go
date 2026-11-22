@@ -117,3 +117,11 @@ the replay test, and the Fidelity page lists each one.
 
 Programs read a float by moving it to `PIC S9(15)V9(16)`, which truncates to 16
 decimals; the replay truncates the same way.
+
+## Record golden files
+
+`record/testdata/golden_record.jsonl` (405 records of 11 copybooks) and the two
+file images `golden_flat.dat` and `golden_lines.txt` are written by GnuCOBOL
+3.1.2 from the copybooks in `record/testdata`. They are regenerated with
+`COBC_BIN=... go test -tags cobc -run TestGenerateRecordGolden ./record`. The seed
+is `recordSeed`. See [Records](./records.md) for what the replay checks.

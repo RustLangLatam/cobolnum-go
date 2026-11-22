@@ -110,11 +110,13 @@ type compiled struct {
 }
 
 func compile(r Replacement) (compiled, error) {
-	from, err := lexMode([]byte(r.From), Free, true)
+	// LEADING and TRAILING take one word, with its colons and parentheses.
+	split := r.Match == Whole
+	from, err := lexMode([]byte(r.From), Free, split)
 	if err != nil {
 		return compiled{}, err
 	}
-	to, err := lexMode([]byte(r.To), Free, true)
+	to, err := lexMode([]byte(r.To), Free, split)
 	if err != nil {
 		return compiled{}, err
 	}
@@ -150,20 +152,29 @@ func (c *compiled) match(toks []token, i int) (int, string, bool) {
 		}
 		return len(c.from), b.String(), true
 	}
-	t := toks[i]
-	if t.kind != tWord || len(t.text) < len(c.from[0].text) {
+	// A partial replacement works on a whole glued word, such as :TAG:-ID,
+	// which the lexer split at the colons.
+	if i > 0 && !toks[i].sp && toks[i-1].kind == tWord {
 		return 0, "", false
 	}
+	n, word := 0, ""
+	for j := i; j < len(toks) && toks[j].kind == tWord && (j == i || !toks[j].sp); j++ {
+		word += toks[j].text
+		n++
+	}
 	w := c.from[0].text
+	if n == 0 || len(word) < len(w) {
+		return 0, "", false
+	}
 	to := ""
 	if len(c.to) == 1 {
 		to = c.to[0].text
 	}
-	if c.mode == Leading && strings.EqualFold(t.text[:len(w)], w) {
-		return 1, to + t.text[len(w):], true
+	if c.mode == Leading && strings.EqualFold(word[:len(w)], w) {
+		return n, to + word[len(w):], true
 	}
-	if c.mode == Trailing && strings.EqualFold(t.text[len(t.text)-len(w):], w) {
-		return 1, t.text[:len(t.text)-len(w)] + to, true
+	if c.mode == Trailing && strings.EqualFold(word[len(word)-len(w):], w) {
+		return n, word[:len(word)-len(w)] + to, true
 	}
 	return 0, "", false
 }
