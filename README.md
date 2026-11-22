@@ -100,6 +100,9 @@ decimal scale ([ADR-001](docs/book/src/architecture/decisions/ADR-001-scaled-big
 - **Codecs**: COMP-3 (packed), USAGE DISPLAY (zoned) in EBCDIC, ASCII and
   translated ASCII with leading, trailing or separate signs, COMP/BINARY
   under TRUNC(STD) and TRUNC(BIN), and plain decimal text.
+- **EBCDIC code pages** (`ebcdic` package): exact tables for CCSIDs 37, 273,
+  277, 278, 280, 284, 285, 297, 500, 871, 1047 and 1140 to 1149, to and from
+  UTF-8, for `PIC X` data. See the book page "EBCDIC code pages".
 - **Invalid pictures never panic**: they give an invalid `Dec` and a size
   error or an error. Parsed text is bounded to 80 characters. Only `MustNum`,
   meant for literals, panics on bad text.

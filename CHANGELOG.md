@@ -8,6 +8,13 @@ All notable changes to this module are recorded here. The format follows
 
 ### Added
 
+- `ebcdic` package: exact conversion between EBCDIC single-byte code pages
+  (CCSIDs 37, 273, 277, 278, 280, 284, 285, 297, 500, 871, 1047 and the euro
+  pages 1140 to 1149) and UTF-8 for `PIC X` data, plus an explicit CCSID 65535
+  pass-through. `Decode`, `Encode`, zero-allocation `AppendDecode` and
+  `AppendEncode`, a strict or substitute policy for unmappable characters, and
+  `NewReader` and `NewWriter` for streams. Tables are generated from the ICU
+  mapping files (see ADR-009) and cross-checked with x/text and CPython.
 - `Pic`, `Dec` and `Num`: COBOL fixed-point items and exact intermediates on
   `math/big`.
 - `Ctx` with three dialects: `Exact` (GnuCOBOL), `IBM` (Enterprise COBOL for

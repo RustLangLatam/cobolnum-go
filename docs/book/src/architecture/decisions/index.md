@@ -10,3 +10,4 @@
 | [ADR-006](./ADR-006-invalid-sign-policy.md) | Invalid sign nibbles follow an explicit policy | accepted |
 | [ADR-007](./ADR-007-exponentiation-exact-only.md) | Exponentiation is exact; an irrational power is Invalid | accepted |
 | [ADR-008](./ADR-008-binary-width-and-overflow.md) | Binary width is a rule, and TRUNC(BIN) overflow wraps | accepted |
+| [ADR-009](./ADR-009-ebcdic-table-provenance.md) | EBCDIC table provenance and zero dependencies | accepted |
