@@ -15,6 +15,24 @@ read. No value MAY pass through float32 or float64.
 - For each of the 405 records written by GnuCOBOL 3.1.2, every field decodes to the
   value that was moved into it.
 
+## Requirement: floating-point values
+
+A COMP-1 or COMP-2 value that needs more than 31 digits MUST be reported as a
+size-error condition with its exact value and MUST NOT be reported as invalid
+data. `errors.Is(err, cobolnum.ErrSizeError)` MUST be true for it.
+
+## Requirement: new records
+
+`Schema.New` MUST apply every VALUE clause, FILLER included, give FILLER without
+VALUE its default by category, and return a record for which `Validate` finds
+nothing. `INITIALIZE` MUST keep skipping FILLER.
+
+## Requirement: errors
+
+Errors MUST keep their sentinels and causes: `ErrReference` with the lookup
+sentinel, `ErrInvalidData` with the codec error, `ErrCount` through `Wrap` and
+`SchemaReader`.
+
 ## Requirement: encoding and round trip
 
 `Tree.Bytes` of a record decoded and not changed MUST equal the input,

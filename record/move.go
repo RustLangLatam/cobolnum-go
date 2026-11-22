@@ -135,6 +135,8 @@ type InitOptions struct {
 	// ToValue gives every item that has a VALUE clause that value (INITIALIZE
 	// ... TO VALUE).
 	ToValue bool
+	// fresh is set by Schema.New: FILLER items are initialised too.
+	fresh bool
 }
 
 // Initialize is the INITIALIZE statement on a reference ("" is the whole
@@ -175,7 +177,7 @@ func (r *Record) initRef(rf Ref, o InitOptions) error {
 }
 
 func (r *Record) initItem(it *copybook.Item, subs []int, o InitOptions, top bool) error {
-	if !top && (it.Redefines != nil || it.Name == "") {
+	if !top && (it.Redefines != nil || (it.Name == "" && !o.fresh)) {
 		return nil
 	}
 	if it.Occurs != nil && (!top || len(subs) < len(tables(it))) {

@@ -25,7 +25,7 @@ func (r *Record) Cond(ref string) (bool, error) {
 	}
 	c, err := r.s.root.LookupCondition(names...)
 	if err != nil {
-		return false, fmt.Errorf("%w: %v", ErrReference, err)
+		return false, refErr(err)
 	}
 	f, err := r.Get(Ref{c.Parent, subs})
 	if err != nil {

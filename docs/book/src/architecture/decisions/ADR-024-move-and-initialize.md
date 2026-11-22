@@ -48,7 +48,12 @@ belongs here.
    ODO objects (ADR-023). Every current occurrence of a table is initialised.
    `Replacing` is by category and uses the MOVE rules; `ToValue` applies the VALUE
    clauses. The values are checked before any byte changes.
-9. A VALUE clause on a group fills the whole group, and the items below it are
+9. **`Schema.New` is not INITIALIZE.** A new record applies every VALUE clause,
+   FILLER included, and gives FILLER without a VALUE its default by category
+   (zero or spaces), so that `Validate` of a new record is clean. INITIALIZE
+   keeps skipping FILLER. (The first version left FILLER as NUL bytes, which
+   packed FILLER items reported as invalid.)
+10. A VALUE clause on a group fills the whole group, and the items below it are
    not initialised again.
 
 ## Not verified

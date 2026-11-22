@@ -21,9 +21,36 @@ var (
 	// the item.
 	ErrCategory = errors.New("record: operation does not apply to this item")
 	// ErrInvalidData is returned when the bytes of a field are not a valid
-	// value of its picture and usage.
+	// value of its picture and usage. The error also wraps the cause, so
+	// errors.Is finds cobolnum.ErrFormat and the like.
 	ErrInvalidData = errors.New("record: invalid data in field")
+	// ErrCountChange is returned by a write that would change the value of an
+	// OCCURS DEPENDING ON object: the length of the record depends on it.
+	ErrCountChange = errors.New("record: the write would change an OCCURS DEPENDING ON count")
 )
+
+// wrapErr is an error that is a sentinel and also keeps its cause: errors.Is
+// is true for the sentinel and for everything the cause wraps. A single %w
+// cannot do both on Go 1.17.
+type wrapErr struct {
+	msg      string
+	sentinel error
+	cause    error
+}
+
+func (e *wrapErr) Error() string        { return e.msg }
+func (e *wrapErr) Unwrap() error        { return e.cause }
+func (e *wrapErr) Is(target error) bool { return target == e.sentinel }
+
+func wrap(sentinel, cause error, format string, args ...interface{}) error {
+	return &wrapErr{msg: fmt.Sprintf(format, args...), sentinel: sentinel, cause: cause}
+}
+
+// refErr makes a lookup error an ErrReference that still wraps the lookup
+// sentinels (copybook.ErrNotFound, copybook.ErrAmbiguous).
+func refErr(cause error) error {
+	return wrap(ErrReference, cause, "%s: %v", ErrReference.Error(), cause)
+}
 
 // FloatKind selects the COMP-1 and COMP-2 byte format.
 type FloatKind int
@@ -63,7 +90,10 @@ type Config struct {
 func GnuCOBOL() Config { return Config{NativeLittle: true} }
 
 // IBM is the configuration of Enterprise COBOL on z/OS with the given EBCDIC
-// CCSID: EBCDIC, big-endian binary items, hexadecimal floating point and
+// CCSID. It returns an error, unlike GnuCOBOL, because the CCSID can be one that
+// package ebcdic has no page for; GnuCOBOL has no parameter that can be wrong.
+// To use a page you already hold, set Config.EBCDIC and Config.CodePage.
+// The configuration is: EBCDIC, big-endian binary items, hexadecimal floating point and
 // TRUNC(STD).
 func IBM(ccsid int) (Config, error) {
 	cp, ok := ebcdic.Lookup(ccsid)
@@ -179,7 +209,7 @@ func (s *Schema) Resolve(ref string) (Ref, error) {
 	}
 	it, err := s.root.Lookup(names...)
 	if err != nil {
-		return Ref{}, fmt.Errorf("%w: %v", ErrReference, err)
+		return Ref{}, refErr(err)
 	}
 	return Ref{it, subs}, checkSubs(it, subs)
 }

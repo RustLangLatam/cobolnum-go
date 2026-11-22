@@ -1,6 +1,7 @@
 package record
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 	"unicode/utf16"
@@ -64,6 +65,9 @@ func (r *Record) Get(ref Ref) (Field, error) {
 			return Field{}, err
 		}
 		sub := ref.Subs[k]
+		if sub < 1 {
+			return Field{}, fmt.Errorf("%w: subscript %d of %s is below 1", ErrReference, sub, t.Name)
+		}
 		if sub > n {
 			return Field{}, fmt.Errorf("%w: subscript %d of %s is beyond its %d occurrences", ErrReference, sub, t.Name, n)
 		}
@@ -120,7 +124,18 @@ func (f Field) Path() string {
 	return string(parts)
 }
 
-func (f Field) fail(err error) error { return fmt.Errorf("%w: %s: %v", ErrInvalidData, f.Path(), err) }
+func (f Field) fail(err error) error {
+	return wrap(ErrInvalidData, err, "%s: %s: %v", ErrInvalidData.Error(), f.Path(), err)
+}
+
+// floatErr keeps a size error (a valid value that needs more than 31 digits)
+// as a size error, and makes any other decode error invalid data.
+func (f Field) floatErr(err error) error {
+	if errors.Is(err, cobolnum.ErrSizeError) {
+		return fmt.Errorf("%s: %w", f.Path(), err)
+	}
+	return f.fail(err)
+}
 
 func (f Field) zoned() cobolnum.ZonedFormat {
 	return cobolnum.ZonedFormat{Charset: f.r.s.charset, Sign: signPlace(f.item), Separate: f.item.SignSeparate, Policy: f.r.s.cfg.Policy}
@@ -184,13 +199,15 @@ func (f Field) Dec() (cobolnum.Dec, error) {
 }
 
 // Num decodes a numeric item, including COMP-1 and COMP-2, as an exact
-// intermediate. A float that needs more than 31 digits returns its exact
-// value and an error wrapping cobolnum.ErrSizeError; use FloatRounded.
+// intermediate. A float that needs more than 31 digits is a valid value, not
+// invalid data: Num returns its exact value and an error for which
+// errors.Is(err, cobolnum.ErrSizeError) is true and errors.Is(err,
+// ErrInvalidData) is false. Use FloatRounded to choose the digits.
 func (f Field) Num() (cobolnum.Num, error) {
 	if f.item.Kind == copybook.Float {
 		n, err := cobolnum.DecodeFloat(f.Bytes(), f.float())
 		if err != nil {
-			return n, f.fail(err)
+			return n, f.floatErr(err)
 		}
 		return n, nil
 	}
@@ -208,7 +225,7 @@ func (f Field) FloatRounded(scale int, mode cobolnum.Rounding) (cobolnum.Num, er
 	}
 	n, err := cobolnum.DecodeFloatRounded(f.Bytes(), f.float(), scale, mode)
 	if err != nil {
-		return n, f.fail(err)
+		return n, f.floatErr(err)
 	}
 	return n, nil
 }
@@ -329,10 +346,6 @@ func (f Field) write(b []byte) error {
 	}
 	return nil
 }
-
-// ErrCountChange is returned by a write that would change the value of an
-// OCCURS DEPENDING ON object.
-var ErrCountChange = fmt.Errorf("record: the write would change an OCCURS DEPENDING ON count")
 
 func (r *Record) verifyCounts() error {
 	for obj, want := range r.odo {
