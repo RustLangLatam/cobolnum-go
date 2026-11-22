@@ -161,8 +161,46 @@ Manuals: *Enterprise COBOL for z/OS 6.4 Programming Guide*, SC27-8714-03
 | EBCDIC strict zones C and D | this module | Chosen | `TestZonedPolicies` |
 | POSITIVE, NEGATIVE and ZERO are false on non-numeric bytes | this module | Chosen | GnuCOBOL answers arbitrarily |
 
+## Copybooks and records
+
+| Rule | Source | Status | Evidence |
+|---|---|---|---|
+| Field values, bytes and sizes of DISPLAY (every sign form), P scaling, COMP, COMP-5, COMP-3 (4 sizes, 31 digits), COMP-1, COMP-2, text and JUSTIFIED RIGHT in a record | GnuCOBOL | Verified | 405 golden records in 11 copybooks |
+| Offsets of nested groups, FILLER, OCCURS in OCCURS, qualified names | GnuCOBOL | Verified | `nested`, `occurs` golden cases |
+| OCCURS DEPENDING ON record length, and items sliding after a table (`-fodoslide`) | GnuCOBOL | Verified | `odo`, `odo_slide` golden cases (80 records) |
+| REDEFINES overlays and the views that choose them | GnuCOBOL | Verified | `redefines` golden case |
+| SYNCHRONIZED offsets, slack bytes and padding of a group with OCCURS, GnuCOBOL dialect | GnuCOBOL | Verified | `sync` golden case, binary 2, 4, 8, COMP-1, COMP-2, COMP-5, group in a table |
+| SYNCHRONIZED offsets, IBM dialect | Language Reference SC27-8713-03, pp. 231 to 235 | Documented | `TestSyncIBM` reproduces the manual's example |
+| Binary sizes: IBM from the halfword, GnuCOBOL 1, 2, 4, 8 | ADR-008 | Verified (GnuCOBOL) | golden cases |
+| Level 88 conditions with lists, THRU, ZERO, SPACES, text padding, subscripts | GnuCOBOL | Verified | 60 `cond88` records |
+| RENAMES offsets and bytes | GnuCOBOL | Verified | 15 `renames` records |
+| Numeric-edited items in a record, MOVE of numbers and de-editing through a field | GnuCOBOL (package edit) | Verified | 50 `edited` records |
+| Alphanumeric-edited MOVE (`XXBXX`) through a field | GnuCOBOL | Verified | `edited` records |
+| COPY REPLACING: whole words, parentheses and colons separate words, `==ID==` does not touch `ID-X` | GnuCOBOL | Verified | measured with `cobc` 3.1.2; `TestReplacingAgreesWithGnuCOBOLOnWordBoundaries` |
+| COPY REPLACING: declared order, single pass | the standard | Chosen | unit tests; not compared with a preprocessor |
+| COPY REPLACING LEADING and TRAILING | later standards | Chosen | `cobc` 3.1.2 refuses them |
+| Fixed format: columns 7 to 72, comment and continuation lines | Language Reference SC27-8713-03, ch. 6, pp. 55 to 61 | Documented | unit tests and the CardDemo files |
+| ODO minimum is 1 when `TO` is omitted | Language Reference SC27-8713-03, p. 204 | Documented | `TestODO` |
+| REDEFINES: operands cannot hold ODO; the object cannot have OCCURS (IBM) | Language Reference SC27-8713-03, pp. 225 and 226 | Documented | `TestRedefinesErrors` |
+| A redefining item larger than the redefined one: accepted (IBM), refused (GnuCOBOL) | CardDemo copybooks; `cobc` 3.1.2 | Verified (GnuCOBOL), Chosen (IBM) | no IBM compiler run |
+| Record sizes of 11 public copybooks equal their `RECLN` comments | AWS CardDemo | Verified | `TestCardDemoCorpus` |
+| ODO nested in a table, ODO object after its table, and the other limits of ADR-023 | this module | Chosen | `TestODOErrors` |
+| Counts of a record cannot change after it is made; INITIALIZE keeps them | this module | Chosen | `TestODORecord` |
+| Group MOVE, elementary MOVE categories, INITIALIZE defaults and REPLACING | Language Reference and package edit | Chosen | unit tests; GnuCOBOL golden cases cover the stored values |
+| Decimal moved into COMP-1 or COMP-2 rounds to nearest-even | this module | Chosen | `TestFloatFormats` |
+| RDW and BDW layout, V and VB streams | Programming Guide SC27-8714-03, p. 171 | Documented | round-trip tests; no z/OS file was read |
+| Spanned records are refused | this module | Chosen | `TestVariableAndBlockedStreams` |
+| LINE SEQUENTIAL read padding and write trimming | GnuCOBOL | Verified | `golden_lines.txt` written by `cobc` |
+| RECFM F and FB, IBM i flat files | GnuCOBOL (F layout) | Verified | `golden_flat.dat` written by `cobc` |
+| EBCDIC record images | this module | Chosen | cross-checked with package ebcdic; no IBM compiler run |
+| `copybook.Parse` and the stream readers never panic | this module | Chosen | `FuzzParse`, `FuzzReplacing`, `FuzzRecord`, `FuzzStreams` |
+
 ## Known gaps
 
+- Records, copybooks and streams: IBM storage rules (SYNCHRONIZED, binary
+  sizes, a larger REDEFINES) and the RDW and BDW formats come from the manuals
+  and were not run on an IBM compiler or read from a z/OS file. The `ebcdic`
+  field of the golden records is this module's own encoding.
 - Nothing here has been run on an IBM compiler. A report with a real
   Enterprise COBOL or ILE COBOL run is the way to move a row to Verified
   (see `CONTRIBUTING.md`).

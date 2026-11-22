@@ -13,3 +13,10 @@
 | [ADR-009](./ADR-009-ebcdic-table-provenance.md) | EBCDIC table provenance and zero dependencies | accepted |
 | [ADR-010](./ADR-010-edited-move-oracle.md) | Edited MOVE follows GnuCOBOL where it is coherent | accepted |
 | [ADR-011](./ADR-011-pre-release-api-decisions.md) | API decisions frozen by v0.1.0 | accepted |
+| [ADR-020](./ADR-020-record-views-over-bytes.md) | Records are views over the bytes | accepted |
+| [ADR-021](./ADR-021-copy-replacing.md) | COPY REPLACING works on text-words | accepted |
+| [ADR-022](./ADR-022-sync-alignment.md) | SYNCHRONIZED alignment follows the dialect | accepted |
+| [ADR-023](./ADR-023-occurs-depending-on.md) | OCCURS DEPENDING ON limits and sliding | accepted |
+| [ADR-024](./ADR-024-move-and-initialize.md) | MOVE and INITIALIZE on records | accepted |
+| [ADR-025](./ADR-025-redefines.md) | REDEFINES operands and explicit views | accepted |
+| [ADR-026](./ADR-026-record-streams.md) | Record stream formats | accepted |

@@ -8,6 +8,22 @@ All notable changes to this module are recorded here. The format follows
 
 ### Added
 
+- `copybook` package: parses a COBOL copybook or DATA DIVISION record
+  description, in fixed or free format, into a layout tree with the offset,
+  size and slack bytes of every item. Levels 01 to 49, 66, 77 and 88, REDEFINES,
+  OCCURS and OCCURS DEPENDING ON, every USAGE of the numeric codecs, SIGN,
+  SYNCHRONIZED (IBM and GnuCOBOL rules, ADR-022), JUSTIFIED, BLANK WHEN ZERO and
+  VALUE. `ApplyReplacing` and `ParseReplacing` apply COPY REPLACING on text-words
+  (ADR-021). Errors carry a line and a column, and the limits are documented.
+  Parse-only corpus of 30 AWS CardDemo copybooks.
+- `record` package: decodes and encodes records with a copybook layout. Typed
+  value tree, fields by qualified reference with subscripts, level 88
+  conditions, REDEFINES views chosen by name, group and elementary MOVE and
+  INITIALIZE (on package `edit`), per-field validation under the sign policy, and
+  readers and writers for RECFM F, FB, V and VB, line sequential and flat files,
+  with framing by OCCURS DEPENDING ON counts. 405 golden records written by
+  GnuCOBOL 3.1.2 replay without a compiler.
+
 - `ebcdic` package: exact conversion between EBCDIC single-byte code pages
   (CCSIDs 37, 273, 277, 278, 280, 284, 285, 297, 500, 871, 1047 and the euro
   pages 1140 to 1149) and UTF-8 for `PIC X` data, plus an explicit CCSID 65535
