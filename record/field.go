@@ -317,7 +317,7 @@ func (f Field) write(b []byte) error {
 	if len(b) != f.size {
 		return fmt.Errorf("%w: %s is %d bytes, got %d", ErrLength, f.Path(), f.size, len(b))
 	}
-	if len(f.r.odo) == 0 {
+	if len(f.r.odo) == 0 || !f.r.verify {
 		copy(f.r.b[f.off:], b)
 		return nil
 	}

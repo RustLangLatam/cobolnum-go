@@ -112,7 +112,7 @@ type Literal struct {
 	// Text is the content of a string literal (delimiters removed, doubled
 	// quotes folded), or the decoded bytes of a hex literal, or the
 	// canonical figurative name (ZERO, SPACE, HIGH-VALUE, LOW-VALUE, QUOTE,
-	// NULL).
+	// NULL). For a numeric literal it is the text as written.
 	Text string
 	// Num is the value of a numeric literal.
 	Num cobolnum.Num

@@ -13,6 +13,9 @@ type Record struct {
 	s   *Schema
 	b   []byte
 	odo map[*copybook.Item]int
+	// verify turns on the check that a write keeps the ODO counts; New and
+	// Wrap set it once the counts are in the bytes.
+	verify bool
 }
 
 // Schema returns the schema of the record.
@@ -26,7 +29,7 @@ func (r *Record) Len() int { return len(r.b) }
 
 // Clone returns a Record over a copy of the bytes.
 func (r *Record) Clone() *Record {
-	c := &Record{s: r.s, b: append([]byte(nil), r.b...), odo: r.odo}
+	c := &Record{s: r.s, b: append([]byte(nil), r.b...), odo: r.odo, verify: r.verify}
 	return c
 }
 
@@ -43,7 +46,7 @@ func (r *Record) counts(obj *copybook.Item) (int, error) {
 // read from the bytes and b must have exactly the length they give; a count
 // that is not a number or is outside its table's bounds is an error.
 func (s *Schema) Wrap(b []byte) (*Record, error) {
-	r := &Record{s: s, b: b}
+	r := &Record{s: s, b: b, verify: true}
 	if !s.Variable() {
 		if len(b) != s.root.Size {
 			return nil, fmt.Errorf("%w: %d bytes, layout is %d", ErrLength, len(b), s.root.Size)
@@ -155,5 +158,6 @@ func (s *Schema) New(counts map[string]int) (*Record, error) {
 			return nil, err
 		}
 	}
-	return r, nil
+	r.verify = true
+	return r, r.verifyCounts()
 }

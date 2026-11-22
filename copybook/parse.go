@@ -617,7 +617,7 @@ func (e *entryParser) literal() (Literal, error) {
 	if err != nil {
 		return lit, errAt(t.line, t.col, "invalid literal %q", t.text)
 	}
-	lit.Kind, lit.Num = LitNumber, n
+	lit.Kind, lit.Num, lit.Text = LitNumber, n, t.text
 	return lit, nil
 }
 
