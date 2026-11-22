@@ -233,3 +233,6 @@ Work happens on branches with pull requests to `main`; see
 
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
 [MIT license](LICENSE-MIT), at your option.
+
+Third-party material (ICU mapping data, CardDemo test copybooks, GnuCOBOL
+golden outputs) is listed in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
