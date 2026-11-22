@@ -197,6 +197,9 @@ with `Pic.Store`, which truncates as a MOVE does.
 - A field of only spaces, which is what a zero suppressed to nothing looks
   like, is zero.
 - The length must equal `Size()`.
+- On the text both can read, `Deedit` agrees with the root `Numval` (a test
+  checks this). Numeric pictures (`9`, `S`, `V`, `P`) are parsed by the root
+  `ParsePic`, so P scaling is the root's rule.
 
 ## MOVE between the alphanumeric and numeric categories
 

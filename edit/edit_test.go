@@ -2,6 +2,7 @@ package edit
 
 import (
 	"errors"
+	"strings"
 	"sync"
 	"testing"
 
@@ -476,5 +477,33 @@ func TestHostilePicturesNeverPanic(t *testing.T) {
 		_, _ = p.MoveNum(cobolnum.MustNum("-123.456"))
 		_, _ = p.MoveText("abc")
 		_, _ = p.Deedit("")
+	}
+}
+
+// De-editing agrees with the root package's NUMVAL on the text both can read.
+func TestDeeditAgreesWithNumval(t *testing.T) {
+	tests := []struct{ pic, text string }{
+		{"ZZ,ZZ9.99-", " 1,234.50-"}, {"ZZ,ZZ9.99-", "    12.00 "}, {"ZZ9.99CR", "  1.50CR"},
+		{"ZZ9.99CR", " 12.00  "}, {"ZZ9.99DB", "  1.50DB"}, {"+999.99", "-012.30"}, {"-999.99", " 012.30"},
+		{"Z99", " 42"},
+	}
+	for _, tt := range tests {
+		p := mustPic(t, tt.pic, Options{})
+		got, err := p.Deedit(tt.text)
+		clean := strings.ReplaceAll(tt.text, ",", "")
+		want, err2 := cobolnum.Numval(clean)
+		if err != nil || err2 != nil || got.Num().Cmp(want) != 0 {
+			t.Errorf("PIC %s %q: Deedit %v (%v), Numval %v (%v)", tt.pic, tt.text, got.Plain(), err, want, err2)
+		}
+	}
+}
+
+func TestNumericPicturesAgreeWithParsePic(t *testing.T) {
+	for _, s := range []string{"S9(5)V99", "9(3)PP", "PPP999", "SVPP9", "S99PPP", "SPP99"} {
+		want, err := cobolnum.ParsePic(s)
+		p := mustPic(t, s, Options{})
+		if got, _ := p.NumericPic(); err != nil || got != want {
+			t.Errorf("%s: %+v, root %+v (%v)", s, got, want, err)
+		}
 	}
 }

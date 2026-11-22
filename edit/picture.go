@@ -355,53 +355,13 @@ func displayTok(t byte) string {
 	return string(rune(t))
 }
 
+// parseNumeric hands a numeric picture (9, S, V, P) to the root parser, so the
+// P scaling rules are the root package's.
 func (p *Picture) parseNumeric(toks []byte) error {
-	nines, after, lead, trail := 0, 0, 0, 0
-	v, signed := false, false
-	for i, t := range toks {
-		switch t {
-		case 'S':
-			if i != 0 {
-				return perr("S must be the first symbol")
-			}
-			signed = true
-		case '9':
-			if trail > 0 {
-				return perr("9 cannot follow a trailing P")
-			}
-			nines++
-			if v {
-				after++
-			}
-		case 'V':
-			if v {
-				return perr("V may occur only once")
-			}
-			v = true
-		case 'P':
-			if nines == 0 {
-				lead++
-			} else {
-				trail++
-			}
-			if lead > 0 && trail > 0 {
-				return perr("P is leading or trailing, not both")
-			}
-		}
+	pic, err := cobolnum.ParsePic(string(toks))
+	if err != nil {
+		return perr("%v", err)
 	}
-	if nines == 0 {
-		return perr("a numeric picture needs a digit position")
-	}
-	if nines > maxEditDigits {
-		return perr("%d digit positions exceed %d", nines, maxEditDigits)
-	}
-	if lead > 0 && !v { // leading P: every digit is right of the implied point
-		after = nines
-	}
-	p.cat = Numeric
-	p.pic = cobolnum.Pic{Digits: nines, Scale: after + lead - trail, Signed: signed}
-	if p.pic.Validate() != nil {
-		return perr("scale %d out of range", p.pic.Scale)
-	}
+	p.cat, p.pic = Numeric, pic
 	return nil
 }
