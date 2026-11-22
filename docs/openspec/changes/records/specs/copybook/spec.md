@@ -72,11 +72,20 @@ words.
 - `==ID== BY ==QQ==` changes `ID` and does not change `ID-X` or `MYID`.
 - `==:N:== BY ==5==` changes `PIC X(:N:)` into `PIC X(5)`.
 
+## Requirement: records are not tables
+
+`OCCURS` MUST be refused on level 01 and 77.
+
+## Requirement: memory
+
+A source MUST NOT make `Parse` or `ApplyReplacing` allocate more than a few
+hundred megabytes: tokens are limited to `MaxTokens`.
+
 ## Requirement: errors and limits
 
 Every error MUST be an `*Error` with a line and a column. No input MAY make
 `Parse`, `ApplyReplacing` or `ParseReplacing` panic. The limits `MaxSource`,
-`MaxTokenLen`, `MaxItems`, `MaxDepth`, `MaxOccurs`, `MaxOccursProduct`,
+`MaxTokenLen`, `MaxTokens`, `MaxItems`, `MaxDepth`, `MaxOccurs`, `MaxOccursProduct`,
 `MaxRecordSize`, `MaxValues` and `MaxReplacements` MUST be enforced.
 
 #### Scenario: hostile input

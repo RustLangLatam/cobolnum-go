@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+
+	"github.com/RustLangLatam/cobolnum-go/copybook"
 )
 
 var (
@@ -17,7 +19,9 @@ var (
 )
 
 // Reader reads records from a stream. Next returns the next record, or io.EOF
-// at a clean end. The slice is valid until the next call.
+// at a clean end, and keeps returning io.EOF after it. The slice is valid until
+// the next call. After any other error the reader is unusable: its position in
+// the stream is undefined, and the caller must stop.
 type Reader interface {
 	Next() ([]byte, error)
 }
@@ -28,17 +32,22 @@ type Reader interface {
 type FixedReader struct {
 	r       io.Reader
 	buf     []byte
+	lrecl   int
+	err     error
 	padLast bool
 	padByte byte
 }
 
 // NewFixedReader reads records of lrecl bytes. A final partial record is an
-// error wrapping io.ErrUnexpectedEOF; see PadLast.
+// error wrapping io.ErrUnexpectedEOF; see PadLast. An lrecl below 1 or above
+// copybook.MaxRecordSize makes every call of Next return an error wrapping
+// ErrLength, and nothing is allocated for it.
 func NewFixedReader(r io.Reader, lrecl int) *FixedReader {
-	if lrecl < 1 {
-		lrecl = 1
+	f := &FixedReader{r: r, lrecl: lrecl}
+	if lrecl < 1 || lrecl > copybook.MaxRecordSize {
+		f.err = fmt.Errorf("%w: record length %d outside 1 to %d", ErrLength, lrecl, copybook.MaxRecordSize)
 	}
-	return &FixedReader{r: r, buf: make([]byte, lrecl)}
+	return f
 }
 
 // PadLast makes a short final record acceptable: it is padded to the record
@@ -47,6 +56,12 @@ func (f *FixedReader) PadLast(b byte) *FixedReader { f.padLast, f.padByte = true
 
 // Next implements Reader.
 func (f *FixedReader) Next() ([]byte, error) {
+	if f.err != nil {
+		return nil, f.err
+	}
+	if f.buf == nil {
+		f.buf = make([]byte, f.lrecl)
+	}
 	n, err := io.ReadFull(f.r, f.buf)
 	switch {
 	case err == nil:
@@ -87,6 +102,11 @@ const (
 	// MaxVBRecord is the largest record data length: the RDW holds 16 bits
 	// and counts its own 4 bytes.
 	MaxVBRecord = 32767 - 4
+	// MaxBlockSize is the largest block, BDW included. The length of a BDW is
+	// 15 bits: a set top bit marks an extended or spanned block, which is not
+	// supported, so the writer refuses a larger block size and the reader
+	// refuses such a block (ADR-026).
+	MaxBlockSize = 32767
 	// DefaultBlockSize is the block size VBWriter uses when none is given.
 	DefaultBlockSize = 32760
 )
@@ -97,7 +117,8 @@ type VBOptions struct {
 	// stream is RDW records only (RECFM V as most transfers deliver it).
 	Blocked bool
 	// BlockSize is the largest block the writer makes, BDW included. Zero
-	// means DefaultBlockSize. A reader accepts any block up to 65535.
+	// means DefaultBlockSize, and the largest is MaxBlockSize. A reader
+	// accepts any block up to MaxBlockSize.
 	BlockSize int
 	// RecordsPerBlock, for a blocked writer, closes a block after that many
 	// records. 1 writes RECFM V as the Programming Guide lays it out: a BDW
@@ -113,6 +134,8 @@ type VBReader struct {
 	r     *bufio.Reader
 	opt   VBOptions
 	block []byte // remaining records of the current block
+	blk   []byte // buffer behind block, reused
+	desc  [4]byte
 	rec   []byte
 }
 
@@ -121,8 +144,10 @@ func NewVBReader(r io.Reader, opt VBOptions) *VBReader {
 	return &VBReader{r: bufio.NewReader(r), opt: opt}
 }
 
-func readDescriptor(r io.Reader, what string) (int, error) {
-	var d [4]byte
+// readDescriptor reads a BDW or an RDW into scratch, which the reader owns so
+// that the call does not allocate.
+func readDescriptor(r io.Reader, scratch *[4]byte, what string) (int, error) {
+	d := scratch
 	if _, err := io.ReadFull(r, d[:]); err != nil {
 		if err == io.EOF {
 			return 0, io.EOF
@@ -142,18 +167,21 @@ func readDescriptor(r io.Reader, what string) (int, error) {
 // Next implements Reader.
 func (v *VBReader) Next() ([]byte, error) {
 	if !v.opt.Blocked {
-		n, err := readDescriptor(v.r, "RDW")
+		n, err := readDescriptor(v.r, &v.desc, "RDW")
 		if err != nil {
 			return nil, err
 		}
 		return v.read(n - 4)
 	}
 	for len(v.block) == 0 {
-		n, err := readDescriptor(v.r, "BDW")
+		n, err := readDescriptor(v.r, &v.desc, "BDW")
 		if err != nil {
 			return nil, err
 		}
-		v.block = make([]byte, n-4)
+		if cap(v.blk) < n-4 {
+			v.blk = make([]byte, MaxBlockSize)
+		}
+		v.block = v.blk[:n-4]
 		if _, err := io.ReadFull(v.r, v.block); err != nil {
 			return nil, fmt.Errorf("%w: block of %d bytes is cut short", ErrFraming, n)
 		}
@@ -168,9 +196,9 @@ func (v *VBReader) Next() ([]byte, error) {
 	if n < 4 || n > len(v.block) {
 		return nil, fmt.Errorf("%w: RDW length %d with %d bytes left in the block", ErrFraming, n, len(v.block))
 	}
-	v.rec = append(v.rec[:0], v.block[4:n]...)
+	rec := v.block[4:n:n]
 	v.block = v.block[n:]
-	return v.rec, nil
+	return rec, nil
 }
 
 func (v *VBReader) read(n int) ([]byte, error) {
@@ -215,7 +243,7 @@ func (v *VBWriter) Write(rec []byte) error {
 		_, err := v.w.Write(rec)
 		return err
 	}
-	if n+4 > v.opt.BlockSize || v.opt.BlockSize > 65535 {
+	if n+4 > v.opt.BlockSize || v.opt.BlockSize > MaxBlockSize {
 		return fmt.Errorf("%w: record of %d bytes does not fit a block of %d", ErrLength, len(rec), v.opt.BlockSize)
 	}
 	if v.block.Len()+n+4 > v.opt.BlockSize || (v.opt.RecordsPerBlock > 0 && v.count >= v.opt.RecordsPerBlock) {
@@ -250,7 +278,8 @@ func (v *VBWriter) Close() error { return v.flush() }
 type LineOptions struct {
 	// Size, for a reader, pads each line with spaces to Size bytes or cuts it
 	// there, as a LINE SEQUENTIAL read into a fixed record area does. Zero
-	// returns lines as they are.
+	// returns lines as they are. A Size above copybook.MaxRecordSize makes
+	// Next return an error wrapping ErrLength.
 	Size int
 	// MaxLine is the longest line a reader accepts; zero means 1 MiB.
 	MaxLine int
@@ -284,6 +313,9 @@ func NewLineReader(r io.Reader, opt LineOptions) *LineReader {
 
 // Next implements Reader.
 func (l *LineReader) Next() ([]byte, error) {
+	if l.opt.Size < 0 || l.opt.Size > copybook.MaxRecordSize {
+		return nil, fmt.Errorf("%w: line size %d outside 0 to %d", ErrLength, l.opt.Size, copybook.MaxRecordSize)
+	}
 	l.buf = l.buf[:0]
 	for {
 		chunk, err := l.r.ReadSlice('\n')
@@ -309,8 +341,7 @@ func (l *LineReader) Next() ([]byte, error) {
 		return nil, ErrTooLong
 	}
 	if n := l.opt.Size; n > 0 {
-		out := fit(line, n, false, []byte{l.opt.Space})
-		return out, nil
+		return fit(line, n, false, []byte{l.opt.Space}), nil
 	}
 	return line, nil
 }
@@ -377,7 +408,7 @@ func (sr *SchemaReader) Next() ([]byte, error) {
 		}
 		n, known, err := sr.s.LengthFromPrefix(sr.buf)
 		if err != nil {
-			return nil, fmt.Errorf("%w: %v", ErrFraming, err)
+			return nil, wrap(ErrFraming, err, "%s: %v", ErrFraming.Error(), err)
 		}
 		if known && n == len(sr.buf) {
 			return sr.buf, nil
@@ -390,17 +421,23 @@ func (sr *SchemaReader) Next() ([]byte, error) {
 }
 
 func (sr *SchemaReader) fill(n int) error {
-	for len(sr.buf) < n {
-		old := len(sr.buf)
-		sr.buf = append(sr.buf, make([]byte, n-old)...)
-		m, err := io.ReadFull(sr.r, sr.buf[old:])
-		sr.buf = sr.buf[:old+m]
-		if err == io.EOF && old == 0 {
-			return io.EOF
-		}
-		if err != nil {
-			return fmt.Errorf("%w: file ends inside a record (%d of %d bytes)", io.ErrUnexpectedEOF, len(sr.buf), n)
-		}
+	old := len(sr.buf)
+	if old >= n {
+		return nil
+	}
+	if cap(sr.buf) < n {
+		nb := make([]byte, old, n)
+		copy(nb, sr.buf)
+		sr.buf = nb
+	}
+	sr.buf = sr.buf[:n]
+	m, err := io.ReadFull(sr.r, sr.buf[old:n])
+	sr.buf = sr.buf[:old+m]
+	if err == io.EOF && old == 0 {
+		return io.EOF
+	}
+	if err != nil {
+		return fmt.Errorf("%w: file ends inside a record (%d of %d bytes)", io.ErrUnexpectedEOF, len(sr.buf), n)
 	}
 	return nil
 }

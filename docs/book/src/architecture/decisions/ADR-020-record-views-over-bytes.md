@@ -47,7 +47,15 @@ amount and carry on.
    this module encodes, and is what the golden tests compare with the output
    of GnuCOBOL.
 4. Floating-point values never pass through `float64`: COMP-1 and COMP-2
-   decode to exact `Num` values (ADR-005).
+   decode to exact `Num` values (ADR-005). A value that needs more than 31 digits
+   is valid: it has a size-error condition (`Node.SizeError`, an error for which
+   `errors.Is(err, cobolnum.ErrSizeError)`), never `ErrInvalidData`.
+5. Errors keep their sentinels and their causes through a small wrapper type
+   (`Unwrap` and `Is`), because Go 1.17 has no multiple `%w`.
+6. **Memory.** `Tree` is proportional to the number of occurrences (about 375
+   bytes each). `Validate` does not build a tree and streams. Callers with large
+   tables read fields by reference. A streaming `Walk` was considered and left
+   out: `Validate` is the only walk that large tables need.
 
 ## Consequences
 

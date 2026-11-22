@@ -63,10 +63,13 @@ one they give. A count that is not a number, or is outside the bounds of its
 table, is an error wrapping `copybook.ErrCount`. Items after a table are at
 their slid positions, and a subscript beyond the actual count is refused.
 
-A record cannot change its own length: a write that would change the value of a
-count returns `ErrCountChange` and leaves the bytes alone, and `INITIALIZE`
-keeps the counts. `Schema.New(counts)` makes a record of the length the counts
-give. `Schema.LengthFromPrefix` frames records from the first bytes of a file.
+A record cannot change its own length: the counts are fixed once a record is
+made with `Wrap` or `New`. A write that would change the value of a count
+returns `ErrCountChange` and leaves the bytes alone, and `INITIALIZE` keeps the
+counts. `Schema.New(counts)` makes a record of the length the counts give. A
+count of 0 is refused when the table's minimum is 1; set
+`copybook.Options.OmittedMinZero` to accept it for `OCCURS n DEPENDING ON`
+written without `TO` (ADR-023). `Schema.LengthFromPrefix` frames records from the first bytes of a file.
 
 ## Conditions, MOVE and INITIALIZE
 
@@ -83,14 +86,35 @@ moves the standard forbids return an error wrapping `ErrCategory` and change
 nothing. A decimal moved into COMP-1 or COMP-2 rounds to the nearest value
 (ADR-024).
 
+### Floating-point fields
+
+A COMP-1 or COMP-2 value that needs more than 31 digits (for example `1e-20`)
+is a valid value, not invalid data. `Field.Num` returns the exact number with an
+error for which `errors.Is(err, cobolnum.ErrSizeError)` is true and
+`errors.Is(err, record.ErrInvalidData)` is false. `Validate` does not report it,
+and a `Node` has `SizeError` set with `Err` nil and `Num` exact. `FloatRounded`
+gives the value with the digits you choose. A NaN or an infinity is invalid
+data.
+
+### Errors
+
+Errors keep their sentinels. A lookup failure from `Field`, `Resolve` and
+`Cond` is `ErrReference` and also wraps `copybook.ErrNotFound` or
+`copybook.ErrAmbiguous`. A bad field is `ErrInvalidData` and also wraps the
+codec error (`cobolnum.ErrFormat`). A count that cannot be read is
+`copybook.ErrCount` and also `ErrInvalidData`, from `Wrap` and, wrapped in
+`ErrFraming`, from `SchemaReader`. `errors.Is` finds all of them on Go 1.17
+because the package uses a small wrapper type with `Unwrap` and `Is`.
+
 `Record.Initialize(ref, opts)` is INITIALIZE. Numeric items become zero,
 numeric-edited items edited zero, alphanumeric, alphabetic and national items
 spaces. FILLER items, items that redefine another and the counts of a
 variable-length record are left alone. `InitOptions.Replacing` gives a value for
 a category (`copybook.Numeric`, `copybook.Alphanumeric`, and so on), and
 `ToValue` applies the VALUE clauses. A value of the wrong kind is refused before
-any byte changes. `Schema.New` applies the VALUE clauses, so a new record
-starts like WORKING-STORAGE.
+any byte changes. `Schema.New` applies every VALUE clause, FILLER items included, and gives
+FILLER without a VALUE its default by category, so a new record validates
+clean. INITIALIZE still skips FILLER, as the standard says.
 
 ## Trees, REDEFINES views and validation
 
@@ -108,6 +132,15 @@ members are not in the tree, because their bytes belong to another layout; they
 can still be read by name with `Record.Field`. See
 [ADR-025](./architecture/decisions/ADR-025-redefines.md).
 
+**Memory.** `Tree` makes one `Node` for every occurrence of every item, about
+375 bytes each (measured: a table of 500000 one-byte items costs 187 MB
+allocated and 175 MB retained). A layout at `copybook.MaxOccursProduct`
+(1048576) therefore needs hundreds of megabytes, and more when the table holds
+groups. For large tables read fields by reference, or use `Validate`, which
+streams: it builds no nodes, keeps nothing but the errors it returns, and
+allocated 41 MB of short-lived garbage for the same table. ADR-020 records the
+choice.
+
 `Record.Validate(views...)` returns one `FieldError` per invalid field in the
 chosen view, with the dotted path and subscripts, instead of failing the
 record: bad packed or zoned digits, a sign nibble the `Policy` refuses, binary
@@ -117,7 +150,10 @@ does not de-edit.
 ## Streams
 
 All readers have `Next() ([]byte, error)`, return `io.EOF` at a clean end, and
-reuse the slice they return.
+reuse the slice they return. After an error other than `io.EOF` a reader is
+unusable: its position is undefined and the caller must stop. `NewFixedReader`
+with a record length below 1 or above `copybook.MaxRecordSize` returns an error
+from `Next` and allocates nothing; so does a `LineOptions.Size` above it.
 
 | Format | Reader and writer | Notes |
 |---|---|---|
@@ -129,8 +165,10 @@ reuse the slice they return.
 
 The RDW and the BDW are 4 bytes: a big-endian length that includes the 4 bytes
 and two reserved bytes (Programming Guide SC27-8714-03, "Layout of format-V
-records"). A spanned record, a reserved byte that is not zero, or a block that
-does not add up is `ErrFraming`. Without `Blocked` the stream is RDW records
+records"). A spanned record, a reserved byte that is not zero, a length with its top bit set (an extended
+block) or a block that does not add up is `ErrFraming`. The BDW length has 15
+bits, so the writer refuses a `BlockSize` above `MaxBlockSize` (32767) with
+`ErrLength`, and the reader reads what the writer writes (ADR-026). Without `Blocked` the stream is RDW records
 only, which is how files usually arrive after a transfer that keeps the RDW.
 
 ## Golden records

@@ -194,6 +194,15 @@ Manuals: *Enterprise COBOL for z/OS 6.4 Programming Guide*, SC27-8714-03
 | RECFM F and FB, IBM i flat files | GnuCOBOL (F layout) | Verified | `golden_flat.dat` written by `cobc` |
 | EBCDIC record images | this module | Chosen | cross-checked with package ebcdic; no IBM compiler run |
 | `copybook.Parse` and the stream readers never panic | this module | Chosen | `FuzzParse`, `FuzzReplacing`, `FuzzRecord`, `FuzzStreams` |
+| COMP-1 and COMP-2 values over 31 digits are valid, with a size-error condition and an exact value | this module | Chosen | `TestH1FloatBeyond31DigitsIsNotInvalidData` |
+| A fresh record applies every VALUE clause including FILLER and defaults the rest, so it validates | this module | Chosen | `TestH3NewAppliesFillerValues`, `TestH3NewThenValidateIsCleanForEveryCopybook` |
+| Subscripts below 1 are refused everywhere | this module | Chosen | `TestH2SubscriptBelowOne` |
+| BDW length is 15 bits: block sizes above 32767 are refused by the writer, extended BDW by the reader | Programming Guide SC27-8714-03, p. 171 (4-byte BDW with a 2-byte length) | Chosen | `TestM1BlockSizeBounds`; no z/OS file was read |
+| OCCURS on level 01 and 77 is refused | this module | Chosen | `TestM2OccursOnRootLevelsIsRefused`, fuzz regression |
+| REPLACING text that lexes as a comment or directive is an error | this module | Chosen | `TestM7ReplacementTextThatLexesAsComment` |
+| `OCCURS n DEPENDING ON` has a minimum of 0 only with `OmittedMinZero` | Language Reference SC27-8713-03, p. 204 (default); this module (option) | Documented, Chosen | `TestM8OmittedMinimumZero`, `TestM8ZeroCountRecord` |
+| Token budget of 1048576 per source | this module | Chosen | `TestM3TokenBudget` |
+| Errors keep their sentinels and causes | this module | Chosen | `TestM6SentinelsSurvive` |
 
 ## Known gaps
 

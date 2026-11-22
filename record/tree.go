@@ -1,6 +1,7 @@
 package record
 
 import (
+	"errors"
 	"fmt"
 
 	cobolnum "github.com/RustLangLatam/cobolnum-go"
@@ -17,10 +18,12 @@ type Node struct {
 	// Raw is the bytes of the node.
 	Raw []byte
 	// Dec is the value of a numeric item and Num the value of a numeric or
-	// floating item, both valid only when Err is nil (a floating value that
-	// needs more than 31 digits has Num and Err together).
+	// floating item, both valid when Err is nil.
 	Dec cobolnum.Dec
 	Num cobolnum.Num
+	// SizeError is true for a COMP-1 or COMP-2 value that needs more than 31
+	// digits. It is a valid value, so Err is nil, and Num holds it exactly.
+	SizeError bool
 	// Text is the decoded text of an alphanumeric, alphabetic, edited or
 	// national item.
 	Text string
@@ -57,11 +60,18 @@ type FieldError struct {
 	Err  error
 }
 
-func (e FieldError) Error() string { return e.Path + ": " + e.Err.Error() }
+// Error is the message of the field error, which already names the field.
+func (e FieldError) Error() string { return e.Err.Error() }
 
 func (e FieldError) Unwrap() error { return e.Err }
 
-// Tree decodes every item of the record into a Tree. Where a group is
+// Tree decodes every item of the record into a Tree. It makes one Node, with
+// its decoded values, for every occurrence of every item, so its memory is
+// proportional to the number of occurrences: about 375 bytes each (measured: 187 MB
+// allocated and 175 MB retained for a table of 500000 one-byte items), which for
+// a layout at MaxOccursProduct (1048576) is hundreds of megabytes and more
+// when the table holds groups. For large
+// tables use Validate, which streams, or read fields by reference. Where a group is
 // redefined, the tree holds the original item unless views names another
 // member of the set (see Validate). A field whose bytes are invalid does not
 // fail the tree: its node has Err set.
@@ -136,18 +146,67 @@ func (r *Record) Validate(views ...string) ([]FieldError, error) {
 	if err != nil {
 		return nil, err
 	}
-	root, err := r.build(r.s.root, nil, act)
-	if err != nil {
-		return nil, err
-	}
 	var out []FieldError
-	walkNodes(root, func(n *Node) bool {
-		if n.Err != nil {
-			out = append(out, FieldError{Path: n.Field.Path(), Item: n.Item, Subs: n.Subs, Err: n.Err})
+	err = r.validate(r.s.root, nil, act, &out)
+	return out, err
+}
+
+// occurrences calls fn for each current occurrence of a table item, or once
+// for an item that is not a table.
+func (r *Record) occurrences(it *copybook.Item, subs []int, fn func(subs []int) error) error {
+	if it.Occurs == nil {
+		return fn(subs)
+	}
+	count, err := r.Count(it)
+	if err != nil {
+		return err
+	}
+	for k := 1; k <= count; k++ {
+		if err := fn(append(append([]int(nil), subs...), k)); err != nil {
+			return err
 		}
-		return true
-	})
-	return out, nil
+	}
+	return nil
+}
+
+// validate walks the items of a view without building nodes, so its memory
+// does not grow with the number of occurrences.
+func (r *Record) validate(it *copybook.Item, subs []int, sel map[*copybook.Item]bool, out *[]FieldError) error {
+	if it.Kind == copybook.Group {
+		for _, c := range it.Children {
+			if !r.s.active(c, sel) {
+				continue
+			}
+			err := r.occurrences(c, subs, func(cs []int) error { return r.validate(c, cs, sel, out) })
+			if err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	f, err := r.Get(Ref{it, subs})
+	if err != nil {
+		return err
+	}
+	if err := f.check(); err != nil {
+		*out = append(*out, FieldError{Path: f.Path(), Item: it, Subs: subs, Err: err})
+	}
+	return nil
+}
+
+// check decodes a numeric, edited or floating field and returns its invalid
+// data error. A float that only needs more than 31 digits is valid.
+func (f Field) check() error {
+	switch f.item.Kind {
+	case copybook.Numeric, copybook.NumericEdited:
+		_, err := f.Dec()
+		return err
+	case copybook.Float:
+		if _, err := f.Num(); err != nil && !errors.Is(err, cobolnum.ErrSizeError) {
+			return err
+		}
+	}
+	return nil
 }
 
 // activeSet turns member names into the set of selected items.
@@ -160,7 +219,7 @@ func (s *Schema) activeSet(views []string) (map[*copybook.Item]bool, error) {
 		}
 		it, err := s.root.Lookup(names...)
 		if err != nil {
-			return nil, fmt.Errorf("%w: view %q: %v", ErrReference, v, err)
+			return nil, wrap(ErrReference, err, "%s: view %q: %v", ErrReference.Error(), v, err)
 		}
 		if s.origOf[it] == nil {
 			return nil, fmt.Errorf("%w: view %q is not part of a REDEFINES set", ErrReference, v)
@@ -213,6 +272,9 @@ func (r *Record) build(it *copybook.Item, subs []int, sel map[*copybook.Item]boo
 		}
 	case copybook.Float:
 		n.Num, n.Err = f.Num()
+		if errors.Is(n.Err, cobolnum.ErrSizeError) {
+			n.SizeError, n.Err = true, nil
+		}
 	}
 	if it.Kind != copybook.Float && it.Kind != copybook.Pointer && it.Kind != copybook.Index &&
 		(it.Kind != copybook.Numeric || it.Usage == copybook.UsageDisplay) {

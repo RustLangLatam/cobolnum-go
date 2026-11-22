@@ -22,6 +22,11 @@
       examples, changelog, minimal SUMMARY and README edits.
 - [x] Gate: `gofmt -l`, `go vet`, `staticcheck`, `go test -race ./...` on the current
       toolchain and Go 1.17, 20 s of fuzzing per target, `mdbook build docs/book`.
+- [x] Pre-release review fixes, test-first: H1 floats over 31 digits, H2 subscript
+      below 1, H3 FILLER in `Schema.New`, M1 block size, M2 OCCURS on 01 and 77
+      with the fuzz regression, M3 token budget, M4 streaming `Validate` and
+      documented `Tree` memory, M5 huge record lengths, M6 sentinels, M7 comment
+      text in REPLACING, M8 `OmittedMinZero`, and the LOW items.
 - [ ] Run IBM Enterprise COBOL on the SYNC, larger REDEFINES and ODO cases, and read
       a real VB file from z/OS, to move the IBM rows to Verified.
 - [ ] Spanned records (VS, VBS) and undefined format.

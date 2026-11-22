@@ -24,6 +24,9 @@ fmt.Println(qty.Path(), qty.Offset, qty.Size)
 | USAGE | DISPLAY, COMP, COMP-4, BINARY, COMP-5, COMP-3, PACKED-DECIMAL, COMP-1, COMP-2, NATIONAL, INDEX and POINTER (size only). `USAGE`, `SIGN` and `SYNC` on a group are inherited. |
 | Other clauses | SIGN LEADING or TRAILING with SEPARATE, SYNCHRONIZED, JUSTIFIED, BLANK WHEN ZERO, VALUE, GLOBAL and EXTERNAL (read and ignored). |
 
+`OCCURS` is refused on level 01 and 77. A `Layout` and its `Item` values are
+immutable after `Parse` and safe for concurrent reads; do not change their fields.
+
 Entries that are not data descriptions are skipped: DATA DIVISION and SECTION
 headers, FD and SD entries, `EJECT` and `SKIP1` to `SKIP3`. Anything else, such
 as a PROCEDURE DIVISION statement or `COPY`, is an error with a line and a
@@ -63,7 +66,9 @@ group is not inherited. See [ADR-022](./architecture/decisions/ADR-022-sync-alig
 
 ### OCCURS DEPENDING ON
 
-The `Occurs` clause keeps the minimum and the maximum. `Item.ActualOffset`,
+The `Occurs` clause keeps the minimum and the maximum. `OCCURS n DEPENDING ON`
+without `TO` has a minimum of 1, as the Language Reference says;
+`Options.OmittedMinZero` makes it 0. `Item.ActualOffset`,
 `Item.ActualSize` and `Item.RecordSize` take a `Counts` function that gives the
 value of each DEPENDING ON object, and return the position and length for those
 counts. An item that follows a variable table slides back by the unused
@@ -101,7 +106,10 @@ The rules, which make the result depend only on the arguments:
    by delimiter.
 5. `LEADING` and `TRAILING` replace the start or the end of a word. They are an
    extension, which GnuCOBOL 3.1.2 refuses, and each side must be one word.
-6. The output is free format. Comments, the sequence area and columns after 72
+6. Replacement text that the lexer would take for a comment or a directive (a
+   line that starts with `*` or `>>`, or `*>` outside a literal) is an error,
+   not a silent deletion.
+7. The output is free format. Comments, the sequence area and columns after 72
    are dropped and continuation lines are joined. Each token stays on its source
    line, so a parse error in the output has the line of the source.
 
@@ -117,6 +125,7 @@ makes `Parse`, `ApplyReplacing` or `ParseReplacing` panic; the fuzz tests
 | Limit | Value |
 |---|---|
 | `MaxSource` | 8 MiB |
+| `MaxTokens` (one source, or one REPLACING operation) | 1048576 |
 | `MaxTokenLen` | 4096 bytes |
 | `MaxItems` (entries, including 66 and 88) | 50000 |
 | `MaxDepth` | 49 |
@@ -125,6 +134,11 @@ makes `Parse`, `ApplyReplacing` or `ParseReplacing` panic; the fuzz tests
 | `MaxRecordSize` | 16 MiB |
 | `MaxValues` (one VALUE clause) | 4096 |
 | `MaxReplacements` | 1024 |
+
+`MaxTokens` bounds memory. A token costs about 50 bytes, and an 8 MiB source of
+one-character words allocated 1.9 GB (1.1 GB resident) before the limit was
+1048576 tokens and allocates 56 MB (about 85 MB resident) now. A copybook of
+`MaxItems` entries with seven tokens each fits.
 
 PICTURE limits are those of package `edit` (31 digits, 65536 characters).
 

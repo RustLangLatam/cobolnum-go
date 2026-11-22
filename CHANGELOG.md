@@ -8,6 +8,30 @@ All notable changes to this module are recorded here. The format follows
 
 ### Added
 
+- Pre-release review of `record` and `copybook`:
+  - COMP-1 and COMP-2 values over 31 digits are valid. `Validate` no longer
+    reports them, `Node.SizeError` is new, and `Field.Num` returns an error for
+    which `errors.Is(err, cobolnum.ErrSizeError)` is true.
+  - `Record.Get` and every subscript path refuse subscripts below 1.
+  - `Schema.New` applies VALUE clauses on FILLER and defaults the rest; a new
+    record validates clean.
+  - `NewVBWriter` refuses `BlockSize` above `MaxBlockSize` (32767), and the
+    reader and writer agree on the 15-bit BDW length.
+  - `copybook` refuses OCCURS on level 01 and 77, and `MaxTokens` (1048576)
+    bounds memory: an 8 MiB source allocated 1.9 GB and now allocates 56 MB.
+  - `Validate` streams and builds no tree; the memory of `Tree` is documented.
+  - `NewFixedReader` and `LineOptions.Size` refuse lengths above
+    `copybook.MaxRecordSize` from `Next`.
+  - Errors keep their sentinels and causes (`ErrReference` with `ErrNotFound`
+    or `ErrAmbiguous`, `ErrInvalidData` with `cobolnum.ErrFormat`, `ErrCount`
+    through `SchemaReader`).
+  - `ApplyReplacing` refuses replacement text that would be read as a comment
+    or a directive.
+  - `copybook.Options.OmittedMinZero` gives `OCCURS n DEPENDING ON` a minimum of
+    0 (default off).
+  - `ErrCountChange` is a plain sentinel, the `FieldError` message no longer
+    repeats the path, and the readers allocate nothing per record.
+
 - `copybook` package: parses a COBOL copybook or DATA DIVISION record
   description, in fixed or free format, into a layout tree with the offset,
   size and slack bytes of every item. Levels 01 to 49, 66, 77 and 88, REDEFINES,

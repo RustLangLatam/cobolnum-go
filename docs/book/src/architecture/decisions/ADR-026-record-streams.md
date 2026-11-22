@@ -27,7 +27,11 @@ library.
    word (RDW) are 4 bytes: a big-endian 16-bit length that includes the 4 bytes,
    then 2 reserved bytes (Documented: Programming Guide SC27-8714-03, "Layout of
    format-V records", page 171). The reader requires the reserved bytes to be
-   zero, which refuses spanned records (Chosen). `Blocked: false` reads and writes
+   zero, which refuses spanned records (Chosen). The length is 15 bits: a set
+   top bit marks an extended or spanned block, which is not supported. The
+   writer therefore refuses a `BlockSize` above 32767 (`MaxBlockSize`) and the
+   reader refuses a block with the top bit set, so the two agree. Extended BDW
+   is not implemented (Chosen). `Blocked: false` reads and writes
    RDW records only, which is how a transfer that keeps the RDW delivers V
    files (Chosen). `RecordsPerBlock: 1` writes V as the Programming Guide lays it
    out, a BDW and an RDW before every record.
@@ -38,6 +42,8 @@ library.
    A line longer than `MaxLine` (1 MiB by default) is an error, so a file with no
    line feed cannot use unbounded memory.
 5. Readers reuse the slice they return, so a record is valid until the next call.
+   After an error other than `io.EOF` a reader is unusable. A fixed reader with an
+   impossible record length returns an error from `Next` instead of allocating.
 
 ## Not covered
 

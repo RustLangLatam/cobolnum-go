@@ -29,7 +29,14 @@ maximum (to size buffers) and, for given counts, the actual positions.
    SC27-8713-03, "OCCURS clause", page 204: "If integer-1 is omitted, a value of 1
    is assumed"). A minimum equal to the maximum in the `TO` form is accepted,
    although the manual says the maximum must be greater (Chosen).
-4. **Restrictions (Chosen).** An ODO table cannot be inside another OCCURS or
+   **`Options.OmittedMinZero` (Chosen, default off).** Real files often hold a
+   count of 0 for a table written `OCCURS m DEPENDING ON`, which the default
+   refuses (`copybook.ErrCount`). With the option, the form without `TO` has a
+   minimum of 0, so `MinSize` and `Wrap` accept it. The `TO` form is never
+   changed, because its minimum is written.
+4. **Restrictions (Chosen).** OCCURS is refused on level 01 and 77 (a record is
+   not a table; the first version let it through and the layout put items
+   outside their record). An ODO table cannot be inside another OCCURS or
    inside another ODO table. The object must be an unsigned or signed integer
    item that is not in a table and that comes before the table. REDEFINES cannot
    involve an ODO table (Documented for IBM).

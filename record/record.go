@@ -69,7 +69,7 @@ func (s *Schema) Wrap(b []byte) (*Record, error) {
 		f := Field{r: r, item: obj, off: off, size: obj.Size}
 		n, err := f.intValue()
 		if err != nil {
-			return nil, fmt.Errorf("%w: %s: %v", copybook.ErrCount, obj.Name, err)
+			return nil, wrap(copybook.ErrCount, err, "%s: %s: %v", copybook.ErrCount.Error(), obj.Name, err)
 		}
 		r.odo[obj] = n
 		if _, err := t.ActualTotal(r.counts); err != nil {
@@ -109,7 +109,7 @@ func (s *Schema) LengthFromPrefix(prefix []byte) (n int, known bool, err error) 
 		}
 		v, err := (Field{r: r, item: obj, off: off, size: obj.Size}).intValue()
 		if err != nil {
-			return 0, false, fmt.Errorf("%w: %s: %v", copybook.ErrCount, obj.Name, err)
+			return 0, false, wrap(copybook.ErrCount, err, "%s: %s: %v", copybook.ErrCount.Error(), obj.Name, err)
 		}
 		r.odo[obj] = v
 	}
@@ -118,9 +118,13 @@ func (s *Schema) LengthFromPrefix(prefix []byte) (n int, known bool, err error) 
 }
 
 // New returns a record initialised like INITIALIZE (numeric items zero, the
-// rest spaces) with the VALUE clauses applied. counts gives the value of each
+// rest spaces) with every VALUE clause applied, FILLER included, and FILLER
+// without a VALUE given its default by category. INITIALIZE itself skips
+// FILLER; a new record does not, so that it validates. counts gives the value of each
 // OCCURS DEPENDING ON object by name; a missing one means the table minimum.
-// The length of the record follows the counts.
+// The length of the record follows the counts, and the counts are fixed for the
+// life of the record: a later write that changes one returns ErrCountChange
+// (ADR-023).
 func (s *Schema) New(counts map[string]int) (*Record, error) {
 	r := &Record{s: s}
 	if s.Variable() {
@@ -146,7 +150,7 @@ func (s *Schema) New(counts map[string]int) (*Record, error) {
 		}
 	}
 	r.b = make([]byte, size)
-	if err := r.initRef(Ref{Item: s.root}, InitOptions{ToValue: true}); err != nil {
+	if err := r.initRef(Ref{Item: s.root}, InitOptions{ToValue: true, fresh: true}); err != nil {
 		return nil, err
 	}
 	for obj, v := range r.odo {
