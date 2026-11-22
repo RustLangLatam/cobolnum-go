@@ -42,6 +42,10 @@ func (p Pic) Validate() error {
 type Dec struct {
 	pic Pic
 	u   *big.Int
+	// bin is the byte width of the binary item that produced the Dec (set by
+	// StoreBinaryAs); zero for every other Dec. It lets Binary encode a widened
+	// TRUNC(BIN) value at the width it was stored with.
+	bin int
 }
 
 // Valid reports whether d was produced for a valid picture.
@@ -194,8 +198,13 @@ func (p Pic) StoreBinary(n Num, mode Rounding, size int, t TruncMode) (Dec, bool
 	if wide.Digits > MaxDigits { // an 8-byte item is 20 digits: always within range
 		return Dec{}, true
 	}
-	return Dec{pic: wide, u: scaled}, n.sizeErr || (mode == Prohibited && dropped)
+	return Dec{pic: wide, u: scaled, bin: size}, n.sizeErr || (mode == Prohibited && dropped)
 }
 
 // ErrFormat is returned for malformed decimal text or bytes.
 var ErrFormat = errors.New("cobolnum: malformed numeric")
+
+// ErrSizeError is returned (wrapped) when a value does not fit the target of an
+// encoder or a decoder: a binary item too narrow, a float outside its range, a
+// decoded value with more than MaxDigits digit positions.
+var ErrSizeError = errors.New("cobolnum: size error")

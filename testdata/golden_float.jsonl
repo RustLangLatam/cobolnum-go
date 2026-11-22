@@ -1,0 +1,208 @@
+{"family":"float","id":1,"usage":"COMP-1","args":["0"],"want":"000 000 000 000  "}
+{"family":"float","id":2,"usage":"COMP-2","args":["0"],"want":"000 000 000 000 000 000 000 000  "}
+{"family":"float","id":3,"usage":"COMP-1","args":["1"],"want":"000 000 128 063  "}
+{"family":"float","id":4,"usage":"COMP-2","args":["1"],"want":"000 000 000 000 000 000 240 063  "}
+{"family":"float","id":5,"usage":"COMP-1","args":["-1"],"want":"000 000 128 191  "}
+{"family":"float","id":6,"usage":"COMP-2","args":["-1"],"want":"000 000 000 000 000 000 240 191  "}
+{"family":"float","id":7,"usage":"COMP-1","args":["0.5"],"want":"000 000 000 063  "}
+{"family":"float","id":8,"usage":"COMP-2","args":["0.5"],"want":"000 000 000 000 000 000 224 063  "}
+{"family":"float","id":9,"usage":"COMP-1","args":["0.1"],"want":"205 204 204 061  "}
+{"family":"float","id":10,"usage":"COMP-2","args":["0.1"],"want":"153 153 153 153 153 153 185 063  "}
+{"family":"float","id":11,"usage":"COMP-1","args":["-0.1"],"want":"205 204 204 189  "}
+{"family":"float","id":12,"usage":"COMP-2","args":["-0.1"],"want":"153 153 153 153 153 153 185 191  "}
+{"family":"float","id":13,"usage":"COMP-1","args":["0.2"],"want":"205 204 076 062  "}
+{"family":"float","id":14,"usage":"COMP-2","args":["0.2"],"want":"153 153 153 153 153 153 201 063  "}
+{"family":"float","id":15,"usage":"COMP-1","args":["0.3"],"want":"154 153 153 062  "}
+{"family":"float","id":16,"usage":"COMP-2","args":["0.3"],"want":"051 051 051 051 051 051 211 063  "}
+{"family":"float","id":17,"usage":"COMP-1","args":["1.5"],"want":"000 000 192 063  "}
+{"family":"float","id":18,"usage":"COMP-2","args":["1.5"],"want":"000 000 000 000 000 000 248 063  "}
+{"family":"float","id":19,"usage":"COMP-1","args":["100"],"want":"000 000 200 066  "}
+{"family":"float","id":20,"usage":"COMP-2","args":["100"],"want":"000 000 000 000 000 000 089 064  "}
+{"family":"float","id":21,"usage":"COMP-1","args":["123.456"],"want":"121 233 246 066  "}
+{"family":"float","id":22,"usage":"COMP-2","args":["123.456"],"want":"118 190 159 026 047 221 094 064  "}
+{"family":"float","id":23,"usage":"COMP-1","args":["-123.456"],"want":"121 233 246 194  "}
+{"family":"float","id":24,"usage":"COMP-2","args":["-123.456"],"want":"118 190 159 026 047 221 094 192  "}
+{"family":"float","id":25,"usage":"COMP-1","args":["3.14159265358979"],"want":"219 015 073 064  "}
+{"family":"float","id":26,"usage":"COMP-2","args":["3.14159265358979"],"want":"016 045 068 084 251 033 009 064  "}
+{"family":"float","id":27,"usage":"COMP-1","args":["0.000001"],"want":"189 055 134 053  "}
+{"family":"float","id":28,"usage":"COMP-2","args":["0.000001"],"want":"141 237 181 160 247 198 176 062  "}
+{"family":"float","id":29,"usage":"COMP-1","args":["16777216"],"want":"000 000 128 075  "}
+{"family":"float","id":30,"usage":"COMP-2","args":["16777216"],"want":"000 000 000 000 000 000 112 065  "}
+{"family":"float","id":31,"usage":"COMP-1","args":["16777217"],"want":"000 000 128 075  "}
+{"family":"float","id":32,"usage":"COMP-2","args":["16777217"],"want":"000 000 000 016 000 000 112 065  "}
+{"family":"float","id":33,"usage":"COMP-1","args":["1.1"],"want":"205 204 140 063  "}
+{"family":"float","id":34,"usage":"COMP-2","args":["1.1"],"want":"153 153 153 153 153 153 241 063  "}
+{"family":"float","id":35,"usage":"COMP-1","args":["2.5"],"want":"000 000 032 064  "}
+{"family":"float","id":36,"usage":"COMP-2","args":["2.5"],"want":"000 000 000 000 000 000 004 064  "}
+{"family":"float","id":37,"usage":"COMP-1","args":["0.75"],"want":"000 000 064 063  "}
+{"family":"float","id":38,"usage":"COMP-2","args":["0.75"],"want":"000 000 000 000 000 000 232 063  "}
+{"family":"float","id":39,"usage":"COMP-1","args":["1234567.89"],"want":"063 180 150 073  "}
+{"family":"float","id":40,"usage":"COMP-2","args":["1234567.89"],"want":"061 010 215 227 135 214 050 065  "}
+{"family":"float","id":41,"usage":"COMP-1","args":["99999999999999.5"],"want":"033 230 181 086  "}
+{"family":"float","id":42,"usage":"COMP-2","args":["99999999999999.5"],"want":"224 255 143 030 196 188 214 066  "}
+{"family":"float","id":43,"usage":"COMP-1","args":["0.3333333333333333"],"want":"171 170 170 062  "}
+{"family":"float","id":44,"usage":"COMP-2","args":["0.3333333333333333"],"want":"084 085 085 085 085 085 213 063  "}
+{"family":"float","id":45,"usage":"COMP-1","args":["100000000000000"],"want":"033 230 181 086  "}
+{"family":"float","id":46,"usage":"COMP-2","args":["100000000000000"],"want":"000 000 144 030 196 188 214 066  "}
+{"family":"float","id":47,"usage":"COMP-1","args":["4294967296.5"],"want":"000 000 128 079  "}
+{"family":"float","id":48,"usage":"COMP-2","args":["4294967296.5"],"want":"000 000 008 000 000 000 240 065  "}
+{"family":"float","id":49,"usage":"COMP-1","args":["-606.539651914"],"want":"138 162 023 196  "}
+{"family":"float","id":50,"usage":"COMP-2","args":["4.9259"],"want":"049 119 045 033 031 180 019 064  "}
+{"family":"float","id":51,"usage":"COMP-1","args":["26292.1"],"want":"051 104 205 070  "}
+{"family":"float","id":52,"usage":"COMP-2","args":["-174.215"],"want":"122 020 174 071 225 198 101 192  "}
+{"family":"float","id":53,"usage":"COMP-1","args":["-5465052.4"],"want":"185 199 166 202  "}
+{"family":"float","id":54,"usage":"COMP-2","args":["1611170.7041"],"want":"201 229 063 180 162 149 056 065  "}
+{"family":"float","id":55,"usage":"COMP-1","args":["89.68752144"],"want":"003 096 179 066  "}
+{"family":"float","id":56,"usage":"COMP-2","args":["-7.201442138"],"want":"059 252 010 217 070 206 028 192  "}
+{"family":"float","id":57,"usage":"COMP-1","args":["6.3"],"want":"154 153 201 064  "}
+{"family":"float","id":58,"usage":"COMP-2","args":["2.36"],"want":"225 122 020 174 071 225 002 064  "}
+{"family":"float","id":59,"usage":"COMP-1","args":["-5.9224"],"want":"077 132 189 192  "}
+{"family":"float","id":60,"usage":"COMP-2","args":["5.6"],"want":"102 102 102 102 102 102 022 064  "}
+{"family":"float","id":61,"usage":"COMP-1","args":["21.836235"],"want":"156 176 174 065  "}
+{"family":"float","id":62,"usage":"COMP-2","args":["-9190"],"want":"000 000 000 000 000 243 193 192  "}
+{"family":"float","id":63,"usage":"COMP-1","args":["-324697.468492"],"want":"047 139 158 200  "}
+{"family":"float","id":64,"usage":"COMP-2","args":["9.66"],"want":"081 184 030 133 235 081 035 064  "}
+{"family":"float","id":65,"usage":"COMP-1","args":["8.5370"],"want":"141 151 008 065  "}
+{"family":"float","id":66,"usage":"COMP-2","args":["0.14186978"],"want":"241 002 178 248 201 040 194 063  "}
+{"family":"float","id":67,"usage":"COMP-1","args":["74.891332226"],"want":"093 200 149 066  "}
+{"family":"float","id":68,"usage":"COMP-2","args":["-28.39069"],"want":"206 223 132 066 004 100 060 192  "}
+{"family":"float","id":69,"usage":"COMP-1","args":["113.92"],"want":"010 215 227 066  "}
+{"family":"float","id":70,"usage":"COMP-2","args":["999043731.7"],"want":"153 153 217 073 025 198 205 065  "}
+{"family":"float","id":71,"usage":"COMP-1","args":["27.799568385"],"want":"132 101 222 065  "}
+{"family":"float","id":72,"usage":"COMP-2","args":["174.99"],"want":"071 225 122 020 174 223 101 064  "}
+{"family":"float","id":73,"usage":"COMP-1","args":["-22922.9085"],"want":"209 021 179 198  "}
+{"family":"float","id":74,"usage":"COMP-2","args":["4.861418744"],"want":"202 144 086 193 023 114 019 064  "}
+{"family":"float","id":75,"usage":"COMP-1","args":["703"],"want":"000 192 047 068  "}
+{"family":"float","id":76,"usage":"COMP-2","args":["24575.87553"],"want":"042 251 174 008 248 255 215 064  "}
+{"family":"float","id":77,"usage":"COMP-1","args":["-82.6"],"want":"051 051 165 194  "}
+{"family":"float","id":78,"usage":"COMP-2","args":["4191.9433"],"want":"081 218 027 124 241 095 176 064  "}
+{"family":"float","id":79,"usage":"COMP-1","args":["-1.25196082"],"want":"065 064 160 191  "}
+{"family":"float","id":80,"usage":"COMP-2","args":["1.89687"],"want":"096 055 108 091 148 089 254 063  "}
+{"family":"float","id":81,"usage":"COMP-1","args":["9947.8624"],"want":"115 111 027 070  "}
+{"family":"float","id":82,"usage":"COMP-2","args":["7.797298"],"want":"050 170 012 227 110 048 031 064  "}
+{"family":"float","id":83,"usage":"COMP-1","args":["-41.971674331"],"want":"255 226 039 194  "}
+{"family":"float","id":84,"usage":"COMP-2","args":["-132.330974928"],"want":"202 113 187 088 151 138 096 192  "}
+{"family":"float","id":85,"usage":"COMP-1","args":["0.5351"],"want":"080 252 008 063  "}
+{"family":"float","id":86,"usage":"COMP-2","args":["1.938"],"want":"053 094 186 073 012 002 255 063  "}
+{"family":"float","id":87,"usage":"COMP-1","args":["-76.557"],"want":"047 029 153 194  "}
+{"family":"float","id":88,"usage":"COMP-2","args":["-98874"],"want":"000 000 000 000 160 035 248 192  "}
+{"family":"float","id":89,"usage":"COMP-1","args":["-1249159.35828286"],"want":"059 124 152 201  "}
+{"family":"float","id":90,"usage":"COMP-2","args":["-16800295.9"],"want":"102 102 102 126 162 005 112 193  "}
+{"family":"float","id":91,"usage":"COMP-1","args":["-3.6"],"want":"102 102 102 192  "}
+{"family":"float","id":92,"usage":"COMP-2","args":["191759.13012512"],"want":"246 009 127 010 121 104 007 065  "}
+{"family":"float","id":93,"usage":"COMP-1","args":["-50037641"],"want":"226 224 062 204  "}
+{"family":"float","id":94,"usage":"COMP-2","args":["-1.625861"],"want":"061 120 237 210 134 003 250 191  "}
+{"family":"float","id":95,"usage":"COMP-1","args":["-480.43"],"want":"010 055 240 195  "}
+{"family":"float","id":96,"usage":"COMP-2","args":["1.418779851"],"want":"207 076 068 128 082 179 246 063  "}
+{"family":"float","id":97,"usage":"COMP-1","args":["-661.68650526"],"want":"240 107 037 196  "}
+{"family":"float","id":98,"usage":"COMP-2","args":["0.19506444"],"want":"147 206 052 031 223 247 200 063  "}
+{"family":"float","id":99,"usage":"COMP-1","args":["1989.4514160"],"want":"114 174 248 068  "}
+{"family":"float","id":100,"usage":"COMP-2","args":["-2399847937.30354080"],"want":"155 182 041 192 088 225 225 193  "}
+{"family":"float","id":101,"usage":"COMP-1","args":["1474682.14754690"],"want":"209 003 180 073  "}
+{"family":"float","id":102,"usage":"COMP-2","args":["3.270"],"want":"040 092 143 194 245 040 010 064  "}
+{"family":"float","id":103,"usage":"COMP-1","args":["59.579250"],"want":"039 081 110 066  "}
+{"family":"float","id":104,"usage":"COMP-2","args":["-1288.5"],"want":"000 000 000 000 000 034 148 192  "}
+{"family":"float","id":105,"usage":"COMP-1","args":["2.0"],"want":"000 000 000 064  "}
+{"family":"float","id":106,"usage":"COMP-2","args":["-33.606"],"want":"032 176 114 104 145 205 064 192  "}
+{"family":"float","id":107,"usage":"COMP-1","args":["-104.216"],"want":"152 110 208 194  "}
+{"family":"float","id":108,"usage":"COMP-2","args":["6.66808"],"want":"092 114 220 041 029 172 026 064  "}
+{"family":"float","id":109,"usage":"COMP-1","args":["19.837"],"want":"045 178 158 065  "}
+{"family":"float","id":110,"usage":"COMP-2","args":["9.6"],"want":"051 051 051 051 051 051 035 064  "}
+{"family":"float","id":111,"usage":"COMP-1","args":["-1539.346452904"],"want":"022 107 192 196  "}
+{"family":"float","id":112,"usage":"COMP-2","args":["-246825958.1125"],"want":"153 153 057 204 135 108 173 193  "}
+{"family":"float","id":113,"usage":"COMP-1","args":["-875.2826"],"want":"022 210 090 196  "}
+{"family":"float","id":114,"usage":"COMP-2","args":["9430.72472"],"want":"096 253 159 195 092 107 194 064  "}
+{"family":"float","id":115,"usage":"COMP-1","args":["-488.060"],"want":"174 007 244 195  "}
+{"family":"float","id":116,"usage":"COMP-2","args":["54906645.1660040"],"want":"231 249 083 169 120 046 138 065  "}
+{"family":"float","id":117,"usage":"COMP-1","args":["-6.252808994"],"want":"003 023 200 192  "}
+{"family":"float","id":118,"usage":"COMP-2","args":["-3790451.3457"],"want":"201 229 063 172 057 235 076 193  "}
+{"family":"float","id":119,"usage":"COMP-1","args":["8391.1"],"want":"102 028 003 070  "}
+{"family":"float","id":120,"usage":"COMP-2","args":["139869.38"],"want":"163 112 061 010 235 018 001 065  "}
+{"family":"float","id":121,"usage":"COMP-1","args":["-2748.6"],"want":"154 201 043 197  "}
+{"family":"float","id":122,"usage":"COMP-2","args":["-911660.844960"],"want":"220 152 158 176 089 210 043 193  "}
+{"family":"float","id":123,"usage":"COMP-1","args":["4733999.084762"],"want":"094 120 144 074  "}
+{"family":"float","id":124,"usage":"COMP-2","args":["156011.0"],"want":"000 000 000 000 088 011 003 065  "}
+{"family":"float","id":125,"usage":"COMP-1","args":["3575885.383783912"],"want":"054 065 090 074  "}
+{"family":"float","id":126,"usage":"COMP-2","args":["-8.9458632"],"want":"213 250 108 046 072 228 033 192  "}
+{"family":"float","id":127,"usage":"COMP-1","args":["0.73661"],"want":"121 146 060 063  "}
+{"family":"float","id":128,"usage":"COMP-2","args":["-7.74079"],"want":"187 208 092 167 145 246 030 192  "}
+{"family":"float","id":129,"usage":"COMP-1","args":["97.556"],"want":"172 028 195 066  "}
+{"family":"float","id":130,"usage":"COMP-2","args":["5.872"],"want":"176 114 104 145 237 124 023 064  "}
+{"family":"float","id":131,"usage":"COMP-1","args":["-4.496223"],"want":"015 225 143 192  "}
+{"family":"float","id":132,"usage":"COMP-2","args":["187.26066666"],"want":"113 123 155 097 087 104 103 064  "}
+{"family":"float","id":133,"usage":"COMP-1","args":["9.194566918"],"want":"242 028 019 065  "}
+{"family":"float","id":134,"usage":"COMP-2","args":["705660950"],"want":"000 000 000 011 196 007 197 065  "}
+{"family":"float","id":135,"usage":"COMP-1","args":["-60.6"],"want":"102 102 114 194  "}
+{"family":"float","id":136,"usage":"COMP-2","args":["413"],"want":"000 000 000 000 000 208 121 064  "}
+{"family":"float","id":137,"usage":"COMP-1","args":["110.8973896"],"want":"119 203 221 066  "}
+{"family":"float","id":138,"usage":"COMP-2","args":["-25.725890"],"want":"082 126 082 237 211 185 057 192  "}
+{"family":"float","id":139,"usage":"COMP-1","args":["41.9076"],"want":"098 161 039 066  "}
+{"family":"float","id":140,"usage":"COMP-2","args":["-2281"],"want":"000 000 000 000 000 210 161 192  "}
+{"family":"float","id":141,"usage":"COMP-1","args":["1.77993813"],"want":"003 213 227 063  "}
+{"family":"float","id":142,"usage":"COMP-2","args":["2.255"],"want":"010 215 163 112 061 010 002 064  "}
+{"family":"float","id":143,"usage":"COMP-1","args":["-73.593237413"],"want":"189 047 147 194  "}
+{"family":"float","id":144,"usage":"COMP-2","args":["-37.05536572"],"want":"024 092 082 057 022 135 066 192  "}
+{"family":"float","id":145,"usage":"COMP-1","args":["-8.8567253"],"want":"038 181 013 193  "}
+{"family":"float","id":146,"usage":"COMP-2","args":["71.63"],"want":"184 030 133 235 081 232 081 064  "}
+{"family":"float","id":147,"usage":"COMP-1","args":["-602214.0087"],"want":"096 006 019 201  "}
+{"family":"float","id":148,"usage":"COMP-2","args":["-31.291"],"want":"208 034 219 249 126 074 063 192  "}
+{"family":"float","id":149,"usage":"COMP-1","args":["6110542795.795"],"want":"190 027 182 079  "}
+{"family":"float","id":150,"usage":"COMP-2","args":["-9559.75612540"],"want":"086 148 183 200 224 171 194 192  "}
+{"family":"float","id":151,"usage":"COMP-1","args":["-7.96"],"want":"082 184 254 192  "}
+{"family":"float","id":152,"usage":"COMP-2","args":["-30681213.48822015"],"want":"238 191 207 215 135 066 125 193  "}
+{"family":"float","id":153,"usage":"COMP-1","args":["-3231.3391981"],"want":"109 245 073 197  "}
+{"family":"float","id":154,"usage":"COMP-2","args":["8298.8130244"],"want":"108 252 046 017 104 053 192 064  "}
+{"family":"float","id":155,"usage":"COMP-1","args":["159.4924"],"want":"014 126 031 067  "}
+{"family":"float","id":156,"usage":"COMP-2","args":["-0.534253"],"want":"195 070 089 191 153 024 225 191  "}
+{"family":"float","id":157,"usage":"COMP-1","args":["80663059"],"want":"066 218 153 076  "}
+{"family":"float","id":158,"usage":"COMP-2","args":["-464885.1495674"],"want":"078 050 040 153 212 095 028 193  "}
+{"family":"float","id":159,"usage":"COMP-1","args":["-9.332445998"],"want":"179 081 021 193  "}
+{"family":"float","id":160,"usage":"COMP-2","args":["-9.52"],"want":"010 215 163 112 061 010 035 192  "}
+{"family":"float","id":161,"usage":"COMP-1","args":["-17.844718946"],"want":"252 193 142 193  "}
+{"family":"float","id":162,"usage":"COMP-2","args":["1.538"],"want":"206 247 083 227 165 155 248 063  "}
+{"family":"float","id":163,"usage":"COMP-1","args":["-1.40528"],"want":"055 224 179 191  "}
+{"family":"float","id":164,"usage":"COMP-2","args":["-1.455306968"],"want":"246 054 147 245 239 072 247 191  "}
+{"family":"float","id":165,"usage":"COMP-1","args":["-371.1"],"want":"205 140 185 195  "}
+{"family":"float","id":166,"usage":"COMP-2","args":["-6.72923879"],"want":"051 025 200 146 189 234 026 192  "}
+{"family":"float","id":167,"usage":"COMP-1","args":["-2.47412818"],"want":"030 088 030 192  "}
+{"family":"float","id":168,"usage":"COMP-2","args":["4.57431724"],"want":"224 080 141 209 025 076 018 064  "}
+{"family":"float","id":169,"usage":"COMP-1","args":["-51.584758425"],"want":"203 086 078 194  "}
+{"family":"float","id":170,"usage":"COMP-2","args":["-2.03"],"want":"061 010 215 163 112 061 000 192  "}
+{"family":"float","id":171,"usage":"COMP-1","args":["-5.8042"],"want":"002 188 185 192  "}
+{"family":"float","id":172,"usage":"COMP-2","args":["-44.3197665"],"want":"157 237 209 027 238 040 070 192  "}
+{"family":"float","id":173,"usage":"COMP-1","args":["-12.08551"],"want":"064 094 065 193  "}
+{"family":"float","id":174,"usage":"COMP-2","args":["874.9"],"want":"051 051 051 051 051 087 139 064  "}
+{"family":"float","id":175,"usage":"COMP-1","args":["-9.729879"],"want":"150 173 027 193  "}
+{"family":"float","id":176,"usage":"COMP-2","args":["-6.34789"],"want":"248 107 178 070 061 100 025 192  "}
+{"family":"float","id":177,"usage":"COMP-1","args":["8.596583327"],"want":"155 139 009 065  "}
+{"family":"float","id":178,"usage":"COMP-2","args":["3.271369"],"want":"144 047 161 130 195 043 010 064  "}
+{"family":"float","id":179,"usage":"COMP-1","args":["-369.500"],"want":"000 192 184 195  "}
+{"family":"float","id":180,"usage":"COMP-2","args":["62477"],"want":"000 000 000 000 160 129 238 064  "}
+{"family":"float","id":181,"usage":"COMP-1","args":["-29.954088200"],"want":"249 161 239 193  "}
+{"family":"float","id":182,"usage":"COMP-2","args":["-45"],"want":"000 000 000 000 000 128 070 192  "}
+{"family":"float","id":183,"usage":"COMP-1","args":["1180.7290494"],"want":"084 151 147 068  "}
+{"family":"float","id":184,"usage":"COMP-2","args":["-26.6693"],"want":"122 054 171 062 087 171 058 192  "}
+{"family":"float","id":185,"usage":"COMP-1","args":["-3238586.124885772"],"want":"232 170 069 202  "}
+{"family":"float","id":186,"usage":"COMP-2","args":["-856107"],"want":"000 000 000 000 086 032 042 193  "}
+{"family":"float","id":187,"usage":"COMP-1","args":["-0.47202655"],"want":"119 173 241 190  "}
+{"family":"float","id":188,"usage":"COMP-2","args":["1.679838"],"want":"175 063 137 207 157 224 250 063  "}
+{"family":"float","id":189,"usage":"COMP-1","args":["370.07169"],"want":"045 009 185 067  "}
+{"family":"float","id":190,"usage":"COMP-2","args":["-3.8917"],"want":"223 190 014 156 051 034 015 192  "}
+{"family":"float","id":191,"usage":"COMP-1","args":["-26.4395714"],"want":"062 132 211 193  "}
+{"family":"float","id":192,"usage":"COMP-2","args":["60.4"],"want":"051 051 051 051 051 051 078 064  "}
+{"family":"float","id":193,"usage":"COMP-1","args":["-3814.188"],"want":"002 099 110 197  "}
+{"family":"float","id":194,"usage":"COMP-2","args":["3.210580"],"want":"143 136 041 145 068 175 009 064  "}
+{"family":"float","id":195,"usage":"COMP-1","args":["-4.320517"],"want":"173 065 138 192  "}
+{"family":"float","id":196,"usage":"COMP-2","args":["-1.05204763"],"want":"237 242 074 229 047 213 240 191  "}
+{"family":"float","id":197,"usage":"COMP-1","args":["-245.6489"],"want":"030 166 117 195  "}
+{"family":"float","id":198,"usage":"COMP-2","args":["-4157.93200"],"want":"223 079 141 151 238 061 176 192  "}
+{"family":"float","id":199,"usage":"COMP-1","args":["-34424888.86794211"],"want":"014 082 003 204  "}
+{"family":"float","id":200,"usage":"COMP-2","args":["9.147"],"want":"036 006 129 149 067 075 034 064  "}
+{"family":"float","id":201,"usage":"COMP-1","args":["-2722.49"],"want":"215 039 042 197  "}
+{"family":"float","id":202,"usage":"COMP-2","args":["-51612.5174828"],"want":"199 022 056 143 144 051 233 192  "}
+{"family":"float","id":203,"usage":"COMP-1","args":["-9210249321.46562"],"want":"080 062 009 208  "}
+{"family":"float","id":204,"usage":"COMP-2","args":["55647.6774991"],"want":"178 151 018 174 245 043 235 064  "}
+{"family":"float","id":205,"usage":"COMP-1","args":["-99.53939"],"want":"043 020 199 194  "}
+{"family":"float","id":206,"usage":"COMP-2","args":["-1701.8"],"want":"051 051 051 051 051 151 154 192  "}
+{"family":"float","id":207,"usage":"COMP-1","args":["-6087844.97325"],"want":"074 201 185 202  "}
+{"family":"float","id":208,"usage":"COMP-2","args":["2711730.77504755"],"want":"020 194 052 099 089 176 068 065  "}
