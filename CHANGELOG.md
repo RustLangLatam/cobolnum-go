@@ -6,6 +6,10 @@ All notable changes to this module are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-22
+
+First public release.
+
 ### Fixed
 
 - `copybook`: the children of a table whose count is 0 no longer add bytes to
@@ -141,3 +145,6 @@ All notable changes to this module are recorded here. The format follows
   declared picture of a TRUNC(BIN) receiver.
 - A lenient all-blank zoned field is no longer NUMERIC.
 - The `ebcdic` reader keeps the capacity of its output buffer.
+
+[Unreleased]: https://github.com/RustLangLatam/cobolnum-go/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/RustLangLatam/cobolnum-go/releases/tag/v0.1.0
