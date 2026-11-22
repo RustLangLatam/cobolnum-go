@@ -8,6 +8,7 @@
   - [IBM ILE COBOL](./dialects/ibm-ile.md)
 - [Rounding and size errors](./rounding-and-size-error.md)
 - [Codecs](./codecs.md)
+- [EBCDIC code pages](./ebcdic.md)
 - [Fidelity](./fidelity.md)
 - [Golden files](./golden-files.md)
 - [Architecture](./architecture/overview.md)
@@ -16,3 +17,4 @@
     - [ADR-002: Dialects are explicit values](./architecture/decisions/ADR-002-explicit-dialects.md)
     - [ADR-003: Go 1.17 floor](./architecture/decisions/ADR-003-go-floor.md)
     - [ADR-004: No third-party decimal package](./architecture/decisions/ADR-004-no-third-party-decimal.md)
+    - [ADR-005: EBCDIC table provenance](./architecture/decisions/ADR-005-ebcdic-table-provenance.md)
