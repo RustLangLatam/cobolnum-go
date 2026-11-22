@@ -372,14 +372,11 @@ func classicCases() []candidate {
 	pics := []string{"$$$,$$9.99", "$$$,$$$,$$9.99", "ZZZ,ZZ9.99", "ZZ,ZZ9.99-", "ZZ,ZZ9.99CR", "ZZ,ZZ9.99+", "***,***,**9.99",
 		"**,**9.99-", "+++,++9.99", "---,--9.99", "+9(5).99", "-9(5).99", "9(5).99+", "$9(5).99", "9(7).99", "99/99/99",
 		"Z(7)9.99", "ZZZZZZ9", "$ZZZ,ZZ9.99", "$***,**9.99", "9,999,999.99", "ZZZ,ZZZ,ZZ9", "$$$,$$9.99CR", "$$$,$$9.99-",
-		"ZZ9.99-", "99B99B99", "$$$$$$9", "ZZZ9.ZZ", "***9", "ZZ9PP", "9(5)V99", "-ZZ,ZZ9.99", "+ZZ,ZZ9.99", "ZZ,ZZ9.99DB"}
+		"ZZ9.99-", "99B99B99", "$$$$$$9", "ZZZ.ZZ", "***9", "ZZ9PP", "-ZZ,ZZ9.99", "+ZZ,ZZ9.99", "ZZ,ZZ9.99DB", "9(3)09(3)", "ZZ9V99", "9,999,999", "9(3)B9(3)"}
 	vals := []string{"0", "1.5", "12345.67", "-0.01", "999999.99", "-999999.99", "-1234567.89", "0.05", "-42", "7"}
 	var out []candidate
 	for _, g := range []envGroup{{false, ""}, {true, ""}, {false, "#"}} {
 		for _, p := range pics {
-			if strings.Contains(p, "9(5)V99") {
-				continue
-			}
 			for _, v := range vals {
 				c := goldenCase{Op: "DEEDIT", Pic: g.forGroup(p), Src: "S9(7)V99", Val: v, To: "S9(9)V99"}
 				c.Dpc, c.Cur = g.dpc, g.cur
