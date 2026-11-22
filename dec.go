@@ -44,11 +44,11 @@ type Dec struct {
 	pic Pic
 	u   *big.Int
 	// bin is the byte width of the binary item that produced the Dec (set by
-	// StoreBinaryAs and UnpackBinary); zero for every other Dec. It lets Binary
+	// StoreBinaryAs and UnpackBinaryAs); zero for every other Dec. It lets Binary
 	// encode a widened TRUNC(BIN) value at the width it was stored with.
 	bin int
 	// declared is the digit count of the picture the item was declared with, when
-	// TRUNC(BIN) widened pic; zero when pic is the declared picture. SetBinary
+	// TRUNC(BIN) widened pic; zero when pic is the declared picture. SetBinaryAs
 	// stores into the declared picture, as a COBOL receiver would.
 	declared int
 }

@@ -224,7 +224,7 @@ func buildBinaryDecode(r *rand.Rand) []numCase {
 				if se {
 					d, _ = p.StoreBinaryAs(MustNum("0"), Truncation, f)
 				}
-				raw, _ = d.Binary(f)
+				raw, _ = d.BinaryAs(f)
 			}
 			c.Args = []string{fmt.Sprintf("%X", raw)}
 			out = append(out, c)

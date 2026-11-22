@@ -66,8 +66,8 @@ func classOf(d Dec) Class {
 	return ClassZero
 }
 
-// ClassifyPacked runs the class tests on a COMP-3 image under pol.
-func (p Pic) ClassifyPacked(b []byte, pol SignPolicy) Class {
+// ClassifyPackedAs runs the class tests on a COMP-3 image under pol.
+func (p Pic) ClassifyPackedAs(b []byte, pol SignPolicy) Class {
 	d, err := p.UnpackPackedAs(b, pol)
 	if err != nil {
 		return ClassNotNumeric
@@ -75,9 +75,9 @@ func (p Pic) ClassifyPacked(b []byte, pol SignPolicy) Class {
 	return classOf(d)
 }
 
-// ClassifyZoned runs the class tests on a USAGE DISPLAY image under f, including
+// ClassifyZonedAs runs the class tests on a USAGE DISPLAY image under f, including
 // f.Policy.
-func (p Pic) ClassifyZoned(b []byte, f ZonedFormat) Class {
+func (p Pic) ClassifyZonedAs(b []byte, f ZonedFormat) Class {
 	d, err := p.UnpackZonedAs(b, f)
 	if err != nil {
 		return ClassNotNumeric

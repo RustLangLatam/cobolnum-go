@@ -146,22 +146,22 @@ func TestSetBinaryMatchesStoreBinaryAs(t *testing.T) {
 	for _, f := range []BinaryFormat{{}, {Trunc: TruncBIN}, {Size: 4}, {Size: 4, Trunc: TruncBIN}, {Trunc: TruncBIN, Little: true}} {
 		for _, v := range []string{"12345", "9999", "65535", "65536", "-1", "99999"} {
 			want, wse := p.StoreBinaryAs(MustNum(v), Truncation, withWidth(f, recv.bin))
-			got, gse := recv.SetBinary(MustNum(v), Truncation, f, false)
+			got, gse := recv.SetBinaryAs(MustNum(v), Truncation, f, false)
 			if gse != wse || got.Valid() != want.Valid() || got.Plain() != want.Plain() || got.Pic() != want.Pic() {
-				t.Errorf("SetBinary(%s, %+v) = %s se=%v pic=%+v; StoreBinaryAs gives %s se=%v pic=%+v",
+				t.Errorf("SetBinaryAs(%s, %+v) = %s se=%v pic=%+v; StoreBinaryAs gives %s se=%v pic=%+v",
 					v, f, got.Plain(), gse, got.Pic(), want.Plain(), wse, want.Pic())
 			}
 		}
 	}
 	// ON SIZE ERROR keeps the receiver.
-	if got, se := recv.SetBinary(MustNum("12345"), Truncation, BinaryFormat{}, true); !se || got.Plain() != "1234" {
+	if got, se := recv.SetBinaryAs(MustNum("12345"), Truncation, BinaryFormat{}, true); !se || got.Plain() != "1234" {
 		t.Errorf("ON SIZE ERROR keeps the receiver, got %s %v", got.Plain(), se)
 	}
 	// A receiver that was never a binary item takes the picture's own width.
 	plain, _ := p.Zero().Set(FromInt64(7), Truncation, false)
 	want, _ := p.StoreBinaryAs(MustNum("42"), Truncation, BinaryFormat{})
-	if got, _ := plain.SetBinary(MustNum("42"), Truncation, BinaryFormat{}, false); got.Plain() != want.Plain() || got.Pic() != want.Pic() {
-		t.Error("SetBinary on a plain Dec follows the picture")
+	if got, _ := plain.SetBinaryAs(MustNum("42"), Truncation, BinaryFormat{}, false); got.Plain() != want.Plain() || got.Pic() != want.Pic() {
+		t.Error("SetBinaryAs on a plain Dec follows the picture")
 	}
 }
 
@@ -185,7 +185,7 @@ func TestLenientZonedBlankFieldIsNotNumeric(t *testing.T) {
 				if _, err := p.UnpackZonedAs(b, f); !errors.Is(err, ErrFormat) {
 					t.Errorf("%+v %+v: an all-blank field must not decode, err=%v", p, f, err)
 				}
-				if cl := p.ClassifyZoned(b, f); cl.Numeric() {
+				if cl := p.ClassifyZonedAs(b, f); cl.Numeric() {
 					t.Errorf("%+v %+v: an all-blank field is not NUMERIC, got %v", p, f, cl)
 				}
 			}

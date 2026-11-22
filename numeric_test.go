@@ -62,11 +62,11 @@ func TestBinaryImages(t *testing.T) {
 			t.Errorf("%s %s: size error", c.pic, c.val)
 			continue
 		}
-		b, err := d.Binary(c.f)
+		b, err := d.BinaryAs(c.f)
 		if err != nil || hexSpaced(b) != c.want {
 			t.Errorf("%s %s: %X %v, want %s", c.pic, c.val, b, err, c.want)
 		}
-		back, err := p.UnpackBinary(b, c.f)
+		back, err := p.UnpackBinaryAs(b, c.f)
 		if err != nil || back.Num().Cmp(d.Num()) != 0 {
 			t.Errorf("%s %s: decode gave %v %v", c.pic, c.val, back.Plain(), err)
 		}
@@ -75,29 +75,29 @@ func TestBinaryImages(t *testing.T) {
 
 func TestBinaryErrors(t *testing.T) {
 	p := Pic{Digits: 4}
-	if _, err := (Dec{}).Binary(BinaryFormat{}); err == nil {
+	if _, err := (Dec{}).BinaryAs(BinaryFormat{}); err == nil {
 		t.Error("invalid Dec must not encode")
 	}
 	d, _ := p.Store(MustNum("12"), Truncation)
-	if _, err := d.Binary(BinaryFormat{Size: 9}); err == nil {
+	if _, err := d.BinaryAs(BinaryFormat{Size: 9}); err == nil {
 		t.Error("width 9 does not exist")
 	}
 	big4 := Pic{Digits: 9}
 	d, _ = big4.Store(MustNum("100000"), Truncation)
-	if _, err := d.Binary(BinaryFormat{Size: 2}); !errors.Is(err, ErrSizeError) {
+	if _, err := d.BinaryAs(BinaryFormat{Size: 2}); !errors.Is(err, ErrSizeError) {
 		t.Errorf("100000 in 2 bytes: %v", err)
 	}
-	if _, err := p.UnpackBinary([]byte{1}, BinaryFormat{}); !errors.Is(err, ErrFormat) {
+	if _, err := p.UnpackBinaryAs([]byte{1}, BinaryFormat{}); !errors.Is(err, ErrFormat) {
 		t.Errorf("wrong length: %v", err)
 	}
-	if _, err := (Pic{Digits: 19}).UnpackBinary(make([]byte, 8), BinaryFormat{}); err == nil {
+	if _, err := (Pic{Digits: 19}).UnpackBinaryAs(make([]byte, 8), BinaryFormat{}); err == nil {
 		t.Error("19 digits has no binary width")
 	}
 	// Chosen: under TRUNC(STD) a value beyond the picture is refused; under BIN it is read.
-	if _, err := p.UnpackBinary([]byte{0x30, 0x39}, BinaryFormat{}); !errors.Is(err, ErrFormat) {
+	if _, err := p.UnpackBinaryAs([]byte{0x30, 0x39}, BinaryFormat{}); !errors.Is(err, ErrFormat) {
 		t.Errorf("12345 in PIC 9(4) under STD: %v", err)
 	}
-	if v, err := p.UnpackBinary([]byte{0x30, 0x39}, BinaryFormat{Trunc: TruncBIN}); err != nil || v.Plain() != "12345" {
+	if v, err := p.UnpackBinaryAs([]byte{0x30, 0x39}, BinaryFormat{Trunc: TruncBIN}); err != nil || v.Plain() != "12345" {
 		t.Errorf("12345 under BIN: %v %v", v.Plain(), err)
 	}
 	if d, se := p.StoreBinaryAs(MustNum("1"), Truncation, BinaryFormat{Size: 3, Trunc: TruncBIN}); se || d.bin != 3 {
@@ -111,21 +111,21 @@ func TestBinaryErrors(t *testing.T) {
 	}
 }
 
-// SetBinary: ON SIZE ERROR keeps the receiver; without it the wrapped value is
+// SetBinaryAs: ON SIZE ERROR keeps the receiver; without it the wrapped value is
 // stored (GnuCOBOL, Verified by the golden cases).
 func TestSetBinary(t *testing.T) {
 	f := BinaryFormat{Trunc: TruncBIN}
 	p := Pic{Digits: 4}
 	old, _ := p.StoreBinaryAs(MustNum("7"), Truncation, f)
-	kept, se := old.SetBinary(MustNum("70000"), Truncation, f, true)
+	kept, se := old.SetBinaryAs(MustNum("70000"), Truncation, f, true)
 	if !se || kept.Plain() != "7" {
 		t.Errorf("ON SIZE ERROR: %s %v", kept.Plain(), se)
 	}
-	wrapped, se := old.SetBinary(MustNum("70000"), Truncation, f, false)
+	wrapped, se := old.SetBinaryAs(MustNum("70000"), Truncation, f, false)
 	if !se || wrapped.Plain() != "4464" { // 70000 - 65536
 		t.Errorf("no phrase: %s %v", wrapped.Plain(), se)
 	}
-	if b, err := wrapped.Binary(f); err != nil || hexSpaced(b) != "11 70" {
+	if b, err := wrapped.BinaryAs(f); err != nil || hexSpaced(b) != "11 70" {
 		t.Errorf("wrapped image: %X %v", b, err)
 	}
 	s := Pic{Digits: 4, Signed: true}
@@ -133,7 +133,7 @@ func TestSetBinary(t *testing.T) {
 	if !se || neg.Plain() != "-25536" {
 		t.Errorf("signed wrap: %s %v", neg.Plain(), se)
 	}
-	if v, se := old.SetBinary(GnuExtend.Div(MustNum("1"), MustNum("0")), Truncation, f, false); !se || v.Plain() != "7" {
+	if v, se := old.SetBinaryAs(GnuExtend.Div(MustNum("1"), MustNum("0")), Truncation, f, false); !se || v.Plain() != "7" {
 		t.Errorf("zero divisor: %s %v", v.Plain(), se)
 	}
 	if ab, _ := (Pic{Digits: 4}).StoreBinaryAs(MustNum("-5"), Truncation, f); ab.Plain() != "5" {
@@ -158,11 +158,11 @@ func TestBinaryRoundTripProperty(t *testing.T) {
 		if se {
 			t.Fatalf("%+v %v: unexpected size error", p, u)
 		}
-		b, err := d.Binary(f)
+		b, err := d.BinaryAs(f)
 		if err != nil {
 			t.Fatal(err)
 		}
-		back, err := p.UnpackBinary(b, f)
+		back, err := p.UnpackBinaryAs(b, f)
 		if err != nil || back.Num().Cmp(d.Num()) != 0 {
 			t.Fatalf("%+v %v f=%+v: %v %v", p, u, f, back.Plain(), err)
 		}
@@ -649,15 +649,15 @@ func TestPackedPolicies(t *testing.T) {
 	}
 	for nib, w := range want {
 		img := []byte{0x01, 0x20 | nib}
-		got := row{signed.ClassifyPacked(img, SignLenient), signed.ClassifyPacked(img, SignStrict), unsigned.ClassifyPacked(img, SignLenient), unsigned.ClassifyPacked(img, SignStrict)}
+		got := row{signed.ClassifyPackedAs(img, SignLenient), signed.ClassifyPackedAs(img, SignStrict), unsigned.ClassifyPackedAs(img, SignLenient), unsigned.ClassifyPackedAs(img, SignStrict)}
 		if got != w {
 			t.Errorf("sign nibble %X: got %v want %v", nib, got, w)
 		}
 	}
-	if signed.ClassifyPacked([]byte{0x00, 0x0D}, SignStrict) != ClassZero {
+	if signed.ClassifyPackedAs([]byte{0x00, 0x0D}, SignStrict) != ClassZero {
 		t.Error("negative zero is ZERO, not NEGATIVE")
 	}
-	if signed.ClassifyPacked([]byte{0xA1, 0x2C}, SignStrict) != ClassNotNumeric || signed.ClassifyPacked([]byte{0x01}, SignStrict) != ClassNotNumeric {
+	if signed.ClassifyPackedAs([]byte{0xA1, 0x2C}, SignStrict) != ClassNotNumeric || signed.ClassifyPackedAs([]byte{0x01}, SignStrict) != ClassNotNumeric {
 		t.Error("bad digit nibble or length")
 	}
 	if _, err := signed.UnpackPackedAs([]byte{0x12, 0x3A}, SignStrict); !errors.Is(err, ErrFormat) {
@@ -681,10 +681,10 @@ func TestZonedPolicies(t *testing.T) {
 		lenient, str Class
 	}{{0xC3, ClassPositive, ClassPositive}, {0xD3, ClassNegative, ClassNegative}, {0xF3, ClassPositive, ClassNotNumeric}, {0xA3, ClassPositive, ClassNotNumeric}, {0xB3, ClassNegative, ClassNotNumeric}, {0xE3, ClassPositive, ClassNotNumeric}, {0x43, ClassNotNumeric, ClassNotNumeric}} {
 		img := []byte{0xF1, 0xF2, c.last}
-		if got := signed.ClassifyZoned(img, e); got != c.lenient {
+		if got := signed.ClassifyZonedAs(img, e); got != c.lenient {
 			t.Errorf("EBCDIC lenient %02X: %v", c.last, got)
 		}
-		if got := signed.ClassifyZoned(img, strict); got != c.str {
+		if got := signed.ClassifyZonedAs(img, strict); got != c.str {
 			t.Errorf("EBCDIC strict %02X: %v", c.last, got)
 		}
 	}
@@ -692,11 +692,11 @@ func TestZonedPolicies(t *testing.T) {
 	a, as := ZonedFormat{Charset: ASCII}, ZonedFormat{Charset: ASCII, Policy: SignStrict}
 	for _, last := range []byte{'3', 's', 'C', '{', 0x00} {
 		img := []byte{'1', '2', last}
-		if signed.ClassifyZoned(img, a) != signed.ClassifyZoned(img, as) {
+		if signed.ClassifyZonedAs(img, a) != signed.ClassifyZonedAs(img, as) {
 			t.Errorf("ASCII policies disagree on %q", last)
 		}
 	}
-	if (Pic{Digits: 3}).ClassifyZoned([]byte{'1', '2', 's'}, a) != ClassNotNumeric {
+	if (Pic{Digits: 3}).ClassifyZonedAs([]byte{'1', '2', 's'}, a) != ClassNotNumeric {
 		t.Error("an unsigned item has no overpunch")
 	}
 }

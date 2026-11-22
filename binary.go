@@ -139,7 +139,7 @@ func (p Pic) wideBinary(w int) Pic {
 // value sets the size error and the returned Dec holds the value wrapped to the
 // width in two's complement, which is what GnuCOBOL stores when the statement has
 // no ON SIZE ERROR phrase (Verified). The Dec then carries a widened picture, as
-// UnpackBinary's does. An unsigned item stores the absolute value. Use SetBinary
+// UnpackBinaryAs's does. An unsigned item stores the absolute value. Use SetBinaryAs
 // for the ON SIZE ERROR behaviour. This is the module's only binary store.
 //
 // An invalid picture, a width outside 1..8, more than 18 digits, or a zero
@@ -171,13 +171,13 @@ func (p Pic) StoreBinaryAs(n Num, mode Rounding, f BinaryFormat) (Dec, bool) {
 	return Dec{pic: p.wideBinary(w), u: scaled, bin: w, declared: p.Digits}, se
 }
 
-// SetBinary is StoreBinaryAs with ON SIZE ERROR handling, like Dec.Set: a zero
+// SetBinaryAs is StoreBinaryAs with ON SIZE ERROR handling, like Dec.Set: a zero
 // divisor never stores, and with onSizeError a size error keeps d unchanged. It
 // stores into the receiver's declared picture and keeps the width the receiver was
-// stored with (unless f.Size says otherwise), so SetBinary gives exactly what
+// stored with (unless f.Size says otherwise), so SetBinaryAs gives exactly what
 // StoreBinaryAs gives for that picture and width; under TRUNC(STD) a receiver
 // that TRUNC(BIN) widened is still truncated to its declared digits.
-func (d Dec) SetBinary(n Num, mode Rounding, f BinaryFormat, onSizeError bool) (Dec, bool) {
+func (d Dec) SetBinaryAs(n Num, mode Rounding, f BinaryFormat, onSizeError bool) (Dec, bool) {
 	if n.divZero {
 		return d, true
 	}
@@ -195,12 +195,12 @@ func (d Dec) SetBinary(n Num, mode Rounding, f BinaryFormat, onSizeError bool) (
 	return v, se
 }
 
-// Binary encodes d as a binary item: two's complement for a signed picture,
+// BinaryAs encodes d as a binary item: two's complement for a signed picture,
 // unsigned otherwise, f.Size bytes (or the width d was stored with, or the width
 // the picture gives under f.Rule), big-endian unless f.Little. It returns an
 // error wrapping ErrSizeError when the value does not fit the width, and an error
 // for an invalid Dec.
-func (d Dec) Binary(f BinaryFormat) ([]byte, error) {
+func (d Dec) BinaryAs(f BinaryFormat) ([]byte, error) {
 	if !d.Valid() {
 		return nil, fmt.Errorf("%w: invalid Dec", ErrFormat)
 	}
@@ -235,13 +235,13 @@ func reverse(b []byte) {
 	}
 }
 
-// UnpackBinary decodes a binary item. The length of b must equal the width
+// UnpackBinaryAs decodes a binary item. The length of b must equal the width
 // (f.Size, or the picture's width under f.Rule). Under TruncBIN the whole binary
 // range is accepted and the Dec carries the widened picture of StoreBinaryAs.
 // Under TruncSTD a value with more digits than the picture is an error wrapping
 // ErrFormat (Chosen: GnuCOBOL reads such a field as the full binary value in a
 // MOVE and as the truncated value in DISPLAY, so there is no single answer).
-func (p Pic) UnpackBinary(b []byte, f BinaryFormat) (Dec, error) {
+func (p Pic) UnpackBinaryAs(b []byte, f BinaryFormat) (Dec, error) {
 	if err := p.Validate(); err != nil {
 		return Dec{}, err
 	}
