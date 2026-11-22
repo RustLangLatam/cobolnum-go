@@ -165,9 +165,10 @@ Manuals: *Enterprise COBOL for z/OS 6.4 Programming Guide*, SC27-8714-03
 
 | Rule | Source | Status | Evidence |
 |---|---|---|---|
-| Field values, bytes and sizes of DISPLAY (every sign form), P scaling, COMP, COMP-5, COMP-3 (4 sizes, 31 digits), COMP-1, COMP-2, text and JUSTIFIED RIGHT in a record | GnuCOBOL | Verified | 405 golden records in 11 copybooks |
+| Field values, bytes and sizes of DISPLAY (every sign form), P scaling, COMP, COMP-5, COMP-3 (4 sizes, 31 digits), COMP-1, COMP-2, text and JUSTIFIED RIGHT in a record | GnuCOBOL | Verified | 575 golden records in 15 copybooks |
 | Offsets of nested groups, FILLER, OCCURS in OCCURS, qualified names | GnuCOBOL | Verified | `nested`, `occurs` golden cases |
-| OCCURS DEPENDING ON record length, and items sliding after a table (`-fodoslide`) | GnuCOBOL | Verified | `odo`, `odo_slide` golden cases (80 records) |
+| OCCURS DEPENDING ON record length, and items sliding after a table (`-fodoslide`) | GnuCOBOL | Verified | `odo`, `odo_slide` golden cases (80 records), and `odo0_end`, `odo0_mid_long`, `odo0_mid_short`, `odo0_two` (170 records, 60 with a count of 0) |
+| A table with a count of 0 (`OCCURS 0 TO n`): the length of the record, the slide of the items after it and the absence of its children | GnuCOBOL | Verified | 60 zero-count golden records in 4 cases, with and without `-fodoslide` |
 | REDEFINES overlays and the views that choose them | GnuCOBOL | Verified | `redefines` golden case |
 | SYNCHRONIZED offsets, slack bytes and padding of a group with OCCURS, GnuCOBOL dialect | GnuCOBOL | Verified | `sync` golden case, binary 2, 4, 8, COMP-1, COMP-2, COMP-5, group in a table |
 | SYNCHRONIZED offsets, IBM dialect | Language Reference SC27-8713-03, pp. 231 to 235 | Documented | `TestSyncIBM` reproduces the manual's example |

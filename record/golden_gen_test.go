@@ -54,6 +54,11 @@ var goldCases = []goldCase{
 	{name: "cond88", records: 60},
 	{name: "renames", records: 15},
 	{name: "lines", records: 20, file: "line"},
+	// OCCURS 0 TO n: a count of 0 makes the children of the table disappear
+	{name: "odo0_end", records: 40},
+	{name: "odo0_mid_long", records: 40, flags: "-fodoslide"},
+	{name: "odo0_mid_short", records: 40, flags: "-fodoslide"},
+	{name: "odo0_two", records: 50, flags: "-fodoslide"},
 }
 
 func TestGenerateRecordGolden(t *testing.T) {

@@ -353,3 +353,52 @@ func TestM8ZeroCountRecord(t *testing.T) {
 		t.Errorf("min size %d", lenient.MinSize())
 	}
 }
+
+// H4: a record whose table has count 0 is as long as the counts say, in Wrap,
+// New, MinSize, SchemaReader and the trees.
+func TestH4ZeroCountRecords(t *testing.T) {
+	for _, opt := range []copybook.Options{{}, {OmittedMinZero: true}} {
+		for _, src := range []string{
+			"01 R.\n 05 N PIC 9.\n 05 T OCCURS 0 TO 3 DEPENDING ON N.\n  10 A PIC X(4).\n 05 TAIL PIC X.\n",
+			"01 R.\n 05 N PIC 9.\n 05 T OCCURS 0 TO 3 DEPENDING ON N.\n  10 G.\n   15 A PIC X(4).\n   15 B PIC 99.\n 05 TAIL PIC X.\n",
+		} {
+			s := schemaOf(t, src, opt, record.GnuCOBOL())
+			if s.MinSize() != 2 {
+				t.Errorf("MinSize %d, want 2", s.MinSize())
+			}
+			r, err := s.Wrap([]byte("0Z"))
+			if err != nil {
+				t.Fatalf("Wrap: %v", err)
+			}
+			if f, err := r.Field("TAIL"); err != nil || f.Offset() != 1 {
+				t.Errorf("TAIL: %v", err)
+			}
+			if tr, err := r.Tree(); err != nil || len(tr.Root.Children) != 2 || !bytes.Equal(tr.Bytes(), []byte("0Z")) {
+				t.Errorf("Tree: %v", err)
+			}
+			if bad, err := r.Validate(); err != nil || len(bad) != 0 {
+				t.Errorf("Validate: %v %v", bad, err)
+			}
+			nr, err := s.New(map[string]int{"N": 0})
+			if err != nil || nr.Len() != 2 || string(nr.Bytes()[:1]) != "0" {
+				t.Errorf("New: %v %d", err, nr.Len())
+			}
+			if _, err := s.Wrap([]byte("0Z0Z")); !errors.Is(err, record.ErrLength) {
+				t.Errorf("a longer record: %v", err)
+			}
+			// SchemaReader: the second record is "1" + 4 or 6 bytes + TAIL
+			sr := record.NewSchemaReader(strings.NewReader("0Z0Z"), s)
+			a, err := sr.Next()
+			if err != nil || string(a) != "0Z" {
+				t.Errorf("SchemaReader first: %q %v", a, err)
+			}
+			b, err := sr.Next()
+			if err != nil || string(b) != "0Z" {
+				t.Errorf("SchemaReader second: %q %v", b, err)
+			}
+			if _, err := sr.Next(); err != io.EOF {
+				t.Errorf("end: %v", err)
+			}
+		}
+	}
+}

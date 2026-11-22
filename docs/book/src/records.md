@@ -173,8 +173,8 @@ only, which is how files usually arrive after a transfer that keeps the RDW.
 
 ## Golden records
 
-`record/testdata/golden_record.jsonl` has 405 records written by GnuCOBOL
-3.1.2 from 11 copybooks (`record/testdata/*.cpy`). The copybook and a program
+`record/testdata/golden_record.jsonl` has 575 records written by GnuCOBOL
+3.1.2 from 15 copybooks (`record/testdata/*.cpy`). The copybook and a program
 that fills seeded random values with MOVE are compiled with `cobc`; the
 program prints the bytes of each record. A line holds the values moved, the
 bytes, the result of every condition name and the bytes of every RENAMES item.
@@ -188,6 +188,11 @@ The replay in `golden_test.go` needs no compiler. For each record it checks:
 - the EBCDIC image of the same values, made by this module, decodes to the
   same values, and its text and unsigned display digits are the ASCII bytes
   transcoded with package `ebcdic`.
+
+A count of 0 makes the table and everything inside it disappear: the
+`odo0_*` cases check the length of the record, the slid positions after the
+table and the tail, for a table at the end, a table in the middle with a tail
+longer and shorter than an element, nested element groups and two tables.
 
 Bytes that no field covers (slack bytes, the part of an overlay that the view
 does not use) are not compared. `golden_flat.dat` and `golden_lines.txt` are

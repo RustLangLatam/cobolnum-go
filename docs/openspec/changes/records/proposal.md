@@ -29,7 +29,7 @@ de-editing. Values never pass through floats.
 
 ## Evidence
 
-405 records written by GnuCOBOL 3.1.2 from 11 copybooks, replayed without a
+575 records written by GnuCOBOL 3.1.2 from 15 copybooks, replayed without a
 compiler (`record/testdata/golden_record.jsonl`), plus the fixed and line
 sequential files GnuCOBOL wrote. A public corpus of 30 copybooks (AWS CardDemo,
 Apache-2.0) as a parse-only test. Fuzz tests for the parser, the REPLACING

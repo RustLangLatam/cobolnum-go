@@ -120,7 +120,7 @@ decimals; the replay truncates the same way.
 
 ## Record golden files
 
-`record/testdata/golden_record.jsonl` (405 records of 11 copybooks) and the two
+`record/testdata/golden_record.jsonl` (575 records of 15 copybooks) and the two
 file images `golden_flat.dat` and `golden_lines.txt` are written by GnuCOBOL
 3.1.2 from the copybooks in `record/testdata`. They are regenerated with
 `COBC_BIN=... go test -tags cobc -run TestGenerateRecordGolden ./record`. The seed

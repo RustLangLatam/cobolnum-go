@@ -12,7 +12,7 @@ read. No value MAY pass through float32 or float64.
 
 #### Scenario: golden records
 
-- For each of the 405 records written by GnuCOBOL 3.1.2, every field decodes to the
+- For each of the 575 records written by GnuCOBOL 3.1.2, every field decodes to the
   value that was moved into it.
 
 ## Requirement: floating-point values

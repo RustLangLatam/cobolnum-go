@@ -675,8 +675,31 @@ func (it *Item) ActualSize(c Counts) (int, error) {
 	return sz, nil
 }
 
-// ActualTotal returns the bytes the item takes: ActualSize times its count.
+// absent reports whether a table that holds the item has a count of 0, so the
+// item has no occurrence at all.
+func (it *Item) absent(c Counts) (bool, error) {
+	for p := it.Parent; p != nil; p = p.Parent {
+		if p.Occurs == nil {
+			continue
+		}
+		n, err := p.count(c)
+		if err != nil {
+			return false, err
+		}
+		if n == 0 {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+// ActualTotal returns the bytes the item takes: ActualSize times its own count.
+// An item inside a table that has a count of 0 takes none, because none of its
+// occurrences exist.
 func (it *Item) ActualTotal(c Counts) (int, error) {
+	if gone, err := it.absent(c); gone || err != nil {
+		return 0, err
+	}
 	sz, err := it.ActualSize(c)
 	if err != nil {
 		return 0, err
@@ -689,12 +712,20 @@ func (it *Item) ActualTotal(c Counts) (int, error) {
 }
 
 // RecordSize returns the length of a record whose variable tables hold the
-// counts c gives: the end of the last byte any item uses.
+// counts c gives: the end of the last byte any item uses. Items inside a table
+// with a count of 0 do not exist and use no bytes.
 func (r *Item) RecordSize(c Counts) (int, error) {
 	end := 0
 	var err error
 	r.Root.Walk(func(x *Item) bool {
 		var off, tot int
+		var gone bool
+		if gone, err = x.absent(c); err != nil {
+			return false
+		}
+		if gone {
+			return true
+		}
 		if off, err = x.ActualOffset(c); err != nil {
 			return false
 		}

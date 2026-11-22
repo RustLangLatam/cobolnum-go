@@ -6,6 +6,16 @@ All notable changes to this module are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `copybook`: the children of a table whose count is 0 no longer add bytes to
+  the record. `RecordSize`, `MinSize`, `ActualTotal`, `Record.Wrap`,
+  `Schema.New` and `SchemaReader` gave a length of 5 instead of 2 for
+  `OCCURS 0 TO 3 DEPENDING ON` with a child. 60 GnuCOBOL golden records with a
+  count of 0 cover it. The `ebcdic` image of the 25 `nested` golden records
+  changed because `Schema.New` now fills FILLER; their ASCII bytes and values are
+  unchanged.
+
 ### Added
 
 - Pre-release review of `record` and `copybook`:
@@ -45,7 +55,7 @@ All notable changes to this module are recorded here. The format follows
   conditions, REDEFINES views chosen by name, group and elementary MOVE and
   INITIALIZE (on package `edit`), per-field validation under the sign policy, and
   readers and writers for RECFM F, FB, V and VB, line sequential and flat files,
-  with framing by OCCURS DEPENDING ON counts. 405 golden records written by
+  with framing by OCCURS DEPENDING ON counts. 575 golden records written by
   GnuCOBOL 3.1.2 replay without a compiler.
 
 - `ebcdic` package: exact conversion between EBCDIC single-byte code pages

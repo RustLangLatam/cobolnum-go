@@ -127,3 +127,48 @@ func TestLayoutConcurrentReads(t *testing.T) {
 		<-done
 	}
 }
+
+// H4: the children of a table whose count is 0 do not exist, so they add
+// nothing to the length of the record or to the actual size of anything.
+func TestH4ZeroCountTableChildren(t *testing.T) {
+	for _, opt := range []Options{{Format: Free}, {Format: Free, OmittedMinZero: true}} {
+		for _, c := range []struct {
+			src            string
+			min, max, zero int
+		}{
+			{"01 R.\n 05 N PIC 9.\n 05 T OCCURS 0 TO 3 DEPENDING ON N.\n  10 A PIC X(4).\n 05 TAIL PIC X.\n", 2, 14, 2},
+			// the tail is longer than an element
+			{"01 R.\n 05 N PIC 9.\n 05 T OCCURS 0 TO 3 DEPENDING ON N PIC XX.\n 05 TAIL PIC X(9).\n", 10, 16, 10},
+			// the tail is shorter than a nested element
+			{"01 R.\n 05 N PIC 9.\n 05 T OCCURS 0 TO 3 DEPENDING ON N.\n  10 G.\n   15 A PIC X(4).\n   15 B PIC 99.\n 05 TAIL PIC X.\n", 2, 20, 2},
+			// the table is the end of the record
+			{"01 R.\n 05 N PIC 9.\n 05 T OCCURS 0 TO 3 DEPENDING ON N.\n  10 G.\n   15 A PIC X(4).\n   15 B PIC S9(3) COMP-3.\n", 1, 19, 1},
+		} {
+			l, err := ParseString(c.src, opt)
+			if err != nil {
+				t.Fatal(err)
+			}
+			r := l.Roots[0]
+			zero := func(*Item) (int, error) { return 0, nil }
+			got, err := r.RecordSize(zero)
+			if err != nil || got != c.zero || r.MinSize != c.min || r.Size != c.max {
+				t.Errorf("%q: size at 0 = %d (%v), want %d; min %d, want %d; max %d, want %d", c.src, got, err, c.zero, r.MinSize, c.min, r.Size, c.max)
+			}
+			r.Walk(func(x *Item) bool {
+				if tot, err := x.ActualTotal(zero); err != nil || (x.Parent != nil && x.Parent.Occurs != nil && tot != 0) {
+					t.Errorf("%s: actual total at count 0 is %d (%v)", x.Path(), tot, err)
+				}
+				return true
+			})
+		}
+	}
+	// a nested element group does not keep its table's extent either
+	l, _ := ParseString("01 R.\n 05 N PIC 9.\n 05 T OCCURS 0 TO 3 DEPENDING ON N.\n  10 G.\n   15 A PIC X(4).\n 05 TAIL PIC X.\n", Options{Format: Free})
+	g, _ := l.Roots[0].Lookup("G")
+	if tot, _ := g.ActualTotal(func(*Item) (int, error) { return 0, nil }); tot != 0 {
+		t.Errorf("G actual total %d", tot)
+	}
+	if off, _ := g.Parent.ActualSize(func(*Item) (int, error) { return 0, nil }); off != 4 {
+		t.Errorf("T actual size of one element %d", off)
+	}
+}

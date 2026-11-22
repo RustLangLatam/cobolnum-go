@@ -14,7 +14,7 @@
       wired directly.
 - [x] Conditions, trees, REDEFINES views, validation per field.
 - [x] Streams: F, FB, V, VB, line sequential, flat, framing by counts.
-- [x] Golden generator (build tag `cobc`) and replay: 405 records, 11 copybooks,
+- [x] Golden generator (build tag `cobc`) and replay: 575 records, 15 copybooks,
       fixed and line sequential files.
 - [x] EBCDIC images from this module's encoders, cross-checked with `ebcdic`.
 - [x] Fuzz tests: `FuzzRecord`, `FuzzStreams`. Benchmark: 1 million fixed records.
@@ -27,6 +27,7 @@
       with the fuzz regression, M3 token budget, M4 streaming `Validate` and
       documented `Tree` memory, M5 huge record lengths, M6 sentinels, M7 comment
       text in REPLACING, M8 `OmittedMinZero`, and the LOW items.
+- [x] H4: a count of 0 removes the children of a table (`absent`, `ActualTotal`, `RecordSize`); 4 golden cases with count 0.
 - [ ] Run IBM Enterprise COBOL on the SYNC, larger REDEFINES and ODO cases, and read
       a real VB file from z/OS, to move the IBM rows to Verified.
 - [ ] Spanned records (VS, VBS) and undefined format.

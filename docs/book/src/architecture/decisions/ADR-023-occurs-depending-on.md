@@ -54,3 +54,9 @@ maximum (to size buffers) and, for given counts, the actual positions.
   the first count, then the rest.
 - A record that needs several variable tables works as long as each count comes
   before its table. The second count may itself be at a slid position.
+- **A count of 0 removes the children.** The items inside a table whose count is
+  0 have no occurrence, so they take no bytes: `ActualTotal` is 0 for them and
+  `RecordSize` skips them. The first version applied the count to the table item
+  only, so `OCCURS 0 TO 3 DEPENDING ON` with a child kept the child's size in the
+  record length (5 bytes where GnuCOBOL writes 2). GnuCOBOL accepts `OCCURS 0 TO n`
+  with and without `-fodoslide` (Verified, 60 golden records).
