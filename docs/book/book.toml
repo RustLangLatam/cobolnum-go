@@ -1,0 +1,21 @@
+[book]
+title = "cobolnum-go"
+description = "COBOL fixed-point decimal arithmetic for Go."
+authors = ["RustLangLatam"]
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "default-dark"
+preferred-dark-theme = "default-dark"
+git-repository-url = "https://github.com/RustLangLatam/cobolnum-go"
+edit-url-template = "https://github.com/RustLangLatam/cobolnum-go/edit/main/docs/book/{path}"
+site-url = "/"
+
+[output.html.search]
+enable = true
+limit-results = 30
+use-boolean-and = true
+
+[output.html.print]
+enable = false

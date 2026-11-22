@@ -1,0 +1,18 @@
+# Summary
+
+- [Introduction](./introduction.md)
+- [Getting Started](./getting-started.md)
+- [Dialects](./dialects/index.md)
+  - [GnuCOBOL](./dialects/gnucobol.md)
+  - [IBM Enterprise COBOL](./dialects/ibm-enterprise.md)
+  - [IBM ILE COBOL](./dialects/ibm-ile.md)
+- [Rounding and size errors](./rounding-and-size-error.md)
+- [Codecs](./codecs.md)
+- [Fidelity](./fidelity.md)
+- [Golden files](./golden-files.md)
+- [Architecture](./architecture/overview.md)
+  - [Architecture Decision Records](./architecture/decisions/index.md)
+    - [ADR-001: A scaled big.Int, not a floating decimal](./architecture/decisions/ADR-001-scaled-big-int.md)
+    - [ADR-002: Dialects are explicit values](./architecture/decisions/ADR-002-explicit-dialects.md)
+    - [ADR-003: Go 1.17 floor](./architecture/decisions/ADR-003-go-floor.md)
+    - [ADR-004: No third-party decimal package](./architecture/decisions/ADR-004-no-third-party-decimal.md)
