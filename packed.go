@@ -66,7 +66,11 @@ func (d Dec) Packed() []byte {
 // unsigned picture accepts only F and C, so a corrupt or negative image is not
 // silently read as an amount (A and E are alternate plus signs that IBM accepts on
 // input of a signed item; there is no reason to take them for an unsigned one).
-func (p Pic) UnpackPacked(b []byte) (Dec, error) {
+func (p Pic) UnpackPacked(b []byte) (Dec, error) { return p.UnpackPackedWith(b, SignLenient) }
+
+// UnpackPackedWith is UnpackPacked under an explicit invalid-sign policy (see
+// SignPolicy).
+func (p Pic) UnpackPackedWith(b []byte, pol SignPolicy) (Dec, error) {
 	if err := p.Validate(); err != nil {
 		return Dec{}, err
 	}
@@ -81,8 +85,11 @@ func (p Pic) UnpackPacked(b []byte) (Dec, error) {
 		}
 		sb.WriteByte('0' + hi)
 		if i == len(b)-1 {
-			if !p.Signed && lo != 0xF && lo != 0xC {
+			if !p.Signed && lo != 0xF && (lo != 0xC || pol == SignStrict) {
 				return Dec{}, fmt.Errorf("%w: sign nibble %X on an unsigned item", ErrFormat, lo)
+			}
+			if pol == SignStrict && p.Signed && lo != 0xC && lo != 0xD {
+				return Dec{}, fmt.Errorf("%w: sign nibble %X is not C or D", ErrFormat, lo)
 			}
 			return p.finishSigned(sb.String(), lo)
 		}

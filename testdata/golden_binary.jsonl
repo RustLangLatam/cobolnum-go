@@ -1,0 +1,350 @@
+{"family":"binary","id":1,"pic":"9","usage":"COMP-4","init":"0","args":["-549755813888"],"want":"008 |0"}
+{"family":"binary","id":2,"pic":"S9(5)","usage":"COMP","init":"-67","args":["16777215"],"want":"000 001 045 159 |0"}
+{"family":"binary","id":3,"pic":"S9V9","usage":"COMP","init":"9.8","args":["8388608.5"],"want":"085 |0"}
+{"family":"binary","id":4,"pic":"S9(3)V9(2)","usage":"COMP","init":"-52.15","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["7.64"],"want":"000 000 002 252 |0"}
+{"family":"binary","id":5,"pic":"S9(2)","usage":"COMP","init":"17","mode":"ROUNDED MODE TOWARD-LESSER","args":["549755813887"],"want":"087 |0"}
+{"family":"binary","id":6,"pic":"9(15)","usage":"COMP-4","init":"5061685456319","mode":"ROUNDED MODE TRUNCATION","se":true,"args":["-141484.4"],"want":"000 000 000 000 000 002 040 172 |0"}
+{"family":"binary","id":7,"pic":"9(6)","usage":"BINARY","init":"3","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["-6"],"want":"000 000 000 006 |0"}
+{"family":"binary","id":8,"pic":"9(3)V9","usage":"COMP","init":"158.1","se":true,"args":["127.5"],"want":"004 251 |0"}
+{"family":"binary","id":9,"pic":"S9(9)","usage":"COMP-5","init":"0","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["-9612"],"want":"116 218 255 255 |0"}
+{"family":"binary","id":10,"pic":"9(11)V9(2)","usage":"BINARY","init":"40232.54","mode":"ROUNDED MODE TOWARD-GREATER","args":["-460318.965"],"want":"000 000 000 000 002 190 100 024 |0"}
+{"family":"binary","id":11,"pic":"S9(7)","usage":"COMP-4","init":"-78460","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","se":true,"args":["-128"],"want":"255 255 255 128 |0"}
+{"family":"binary","id":12,"pic":"9(18)","usage":"COMP","init":"0","args":["116.4"],"want":"000 000 000 000 000 000 000 116 |0"}
+{"family":"binary","id":13,"pic":"S9(9)V9(2)","usage":"COMP","init":"192.19","se":true,"args":["48258.847"],"want":"000 000 000 000 000 073 163 028 |0"}
+{"family":"binary","id":14,"pic":"9(10)","usage":"BINARY","init":"4940692","args":["256"],"want":"000 000 000 000 000 000 001 000 |0"}
+{"family":"binary","id":15,"pic":"9(18)","usage":"COMP","init":"31866","se":true,"args":["3"],"want":"000 000 000 000 000 000 000 003 |0"}
+{"family":"binary","id":16,"pic":"9(16)","usage":"COMP-4","init":"34889826555","se":true,"args":["-33"],"want":"000 000 000 000 000 000 000 033 |0"}
+{"family":"binary","id":17,"pic":"SV9(2)","usage":"COMP","init":"0","args":["0.305"],"want":"030 |0"}
+{"family":"binary","id":18,"pic":"9(3)","usage":"BINARY","init":"29","se":true,"args":["-55"],"want":"000 055 |0"}
+{"family":"binary","id":19,"pic":"S9V9(2)","usage":"COMP","init":"0","se":true,"args":["-73.04"],"want":"000 000 |1"}
+{"family":"binary","id":20,"pic":"9(3)","usage":"BINARY","init":"0","se":true,"args":["-1464.7"],"want":"000 000 |1"}
+{"family":"binary","id":21,"pic":"S9V9(2)","usage":"COMP-4","init":"0","mode":"ROUNDED MODE TRUNCATION","se":true,"args":["255.55"],"want":"000 000 |1"}
+{"family":"binary","id":22,"pic":"9(16)","usage":"COMP","init":"384742939","se":true,"args":["8711863211320526"],"want":"000 030 243 100 184 010 228 206 |0"}
+{"family":"binary","id":23,"pic":"S9(8)","usage":"COMP-5","init":"-70062574","args":["124.9"],"want":"124 000 000 000 |0"}
+{"family":"binary","id":24,"pic":"9(4)","usage":"COMP","init":"50","se":true,"args":["-18446744073709551615"],"want":"000 050 |1"}
+{"family":"binary","id":25,"pic":"S9V9(2)","usage":"COMP","init":"2.37","se":true,"args":["89.026"],"want":"000 237 |1"}
+{"family":"binary","id":26,"pic":"9(5)V9","usage":"BINARY","init":"549.2","mode":"ROUNDED","se":true,"args":["-56810.43"],"want":"000 008 171 040 |0"}
+{"family":"binary","id":27,"pic":"S9(15)V9(2)","usage":"BINARY","init":"24244520.43","se":true,"args":["-235465.52"],"want":"255 255 255 255 254 152 181 072 |0"}
+{"family":"binary","id":28,"pic":"9(9)V9","usage":"BINARY","init":"248.1","mode":"ROUNDED MODE NEAREST-EVEN","args":["8224769643.61"],"want":"000 000 000 000 133 249 032 052 |0"}
+{"family":"binary","id":29,"pic":"S9(11)V9","usage":"COMP","init":"-13784.1","mode":"ROUNDED MODE TRUNCATION","args":["935284.4"],"want":"000 000 000 000 000 142 182 140 |0"}
+{"family":"binary","id":30,"pic":"9(9)","usage":"COMP-5","init":"492249","args":["64644.1"],"want":"132 252 000 000 |0"}
+{"family":"binary","id":31,"pic":"S9","usage":"COMP","init":"0","se":true,"args":["-255"],"want":"000 |1"}
+{"family":"binary","id":32,"pic":"9(2)V9","usage":"COMP-5","init":"98.7","args":["13.02"],"want":"130 000 |0"}
+{"family":"binary","id":33,"pic":"S9(7)","usage":"COMP-4","init":"1597050","mode":"ROUNDED","args":["8"],"want":"000 000 000 008 |0"}
+{"family":"binary","id":34,"pic":"9(6)V9(2)","usage":"COMP-4","init":"733.95","se":true,"args":["-460.12"],"want":"000 000 179 188 |0"}
+{"family":"binary","id":35,"pic":"S9(5)V9","usage":"BINARY","init":"-92722.4","args":["32768.5"],"want":"000 005 000 005 |0"}
+{"family":"binary","id":36,"pic":"S9(15)V9(2)","usage":"COMP","init":"0","args":["99.00"],"want":"000 000 000 000 000 000 038 172 |0"}
+{"family":"binary","id":37,"pic":"S9(4)V9(2)","usage":"COMP-4","init":"0","se":true,"args":["663.05"],"want":"000 001 003 001 |0"}
+{"family":"binary","id":38,"pic":"S9(5)","usage":"COMP","init":"-6","args":["0"],"want":"000 000 000 000 |0"}
+{"family":"binary","id":39,"pic":"S9(5)","usage":"COMP-5","init":"17449","args":["93764"],"want":"068 110 001 000 |0"}
+{"family":"binary","id":40,"pic":"S9(12)V9","usage":"COMP","init":"66.3","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["-25627.54"],"want":"255 255 255 255 255 252 022 237 |0"}
+{"family":"binary","id":41,"pic":"9(6)V9(2)","usage":"COMP","init":"0","se":true,"args":["-733730.36"],"want":"004 095 149 108 |0"}
+{"family":"binary","id":42,"pic":"S9(13)V9(2)","usage":"BINARY","init":"-6920170.34","args":["62729010483.98"],"want":"000 000 005 180 134 009 232 078 |0"}
+{"family":"binary","id":43,"pic":"S9V9(2)","usage":"COMP-4","init":"0","args":["-2147483647.55"],"want":"253 013 |0"}
+{"family":"binary","id":44,"pic":"S9(18)","usage":"COMP","init":"60037709654973","args":["-7195472019"],"want":"255 255 255 254 083 029 207 109 |0"}
+{"family":"binary","id":45,"pic":"S9(3)V9","usage":"BINARY","init":"0.2","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["973.5"],"want":"038 007 |0"}
+{"family":"binary","id":46,"pic":"V9(2)","usage":"COMP","init":"0","mode":"ROUNDED MODE AWAY-FROM-ZERO","args":["1.74"],"want":"074 |0"}
+{"family":"binary","id":47,"pic":"9","usage":"COMP","init":"3","se":true,"args":["-549755813888"],"want":"003 |1"}
+{"family":"binary","id":48,"pic":"S9(6)","usage":"COMP-5","init":"-62002","se":true,"args":["65562.4"],"want":"026 000 001 000 |0"}
+{"family":"binary","id":49,"pic":"S9(4)V9","usage":"BINARY","init":"65.6","mode":"ROUNDED MODE TRUNCATION","se":true,"args":["4021.6"],"want":"000 000 157 024 |0"}
+{"family":"binary","id":50,"pic":"S9(5)","usage":"COMP-5","init":"7331","args":["-9"],"want":"247 255 255 255 |0"}
+{"family":"binary","id":51,"pic":"S9(11)V9(2)","usage":"COMP-4","init":"453306576.56","se":true,"args":["-10585918208619.61"],"want":"000 000 000 010 141 234 241 120 |1"}
+{"family":"binary","id":52,"pic":"9(5)","usage":"COMP","init":"7700","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["199705"],"want":"000 000 030 020 |1"}
+{"family":"binary","id":53,"pic":"9(8)V9","usage":"COMP-5","init":"43.5","se":true,"args":["-16777216.5"],"want":"005 000 000 010 |0"}
+{"family":"binary","id":54,"pic":"9(17)V9","usage":"COMP-4","init":"87748008834569.2","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["3819721788.65"],"want":"000 000 000 008 228 187 074 095 |0"}
+{"family":"binary","id":55,"pic":"S9(17)V9","usage":"COMP","init":"-7914336.4","mode":"ROUNDED","se":true,"args":["-461023779.8"],"want":"255 255 255 254 237 053 090 154 |0"}
+{"family":"binary","id":56,"pic":"9(7)V9(2)","usage":"COMP","init":"1.77","se":true,"args":["-4970175.37"],"want":"029 159 226 193 |0"}
+{"family":"binary","id":57,"pic":"9(6)","usage":"COMP-4","init":"0","mode":"ROUNDED MODE NEAREST-EVEN","args":["11726.7"],"want":"000 000 045 207 |0"}
+{"family":"binary","id":58,"pic":"S9(2)","usage":"BINARY","init":"0","se":true,"args":["7"],"want":"007 |0"}
+{"family":"binary","id":59,"pic":"S9V9","usage":"COMP","init":"0","se":true,"args":["85.1"],"want":"000 |1"}
+{"family":"binary","id":60,"pic":"S9(9)V9(2)","usage":"COMP-5","init":"565820845.17","args":["9357.755"],"want":"095 071 014 000 000 000 000 000 |0"}
+{"family":"binary","id":61,"pic":"9(16)V9","usage":"COMP","init":"15409565.6","mode":"ROUNDED MODE TRUNCATION","se":true,"args":["-7.1"],"want":"000 000 000 000 000 000 000 071 |0"}
+{"family":"binary","id":62,"pic":"9(10)V9","usage":"COMP","init":"572087.3","args":["9.70"],"want":"000 000 000 000 000 000 000 097 |0"}
+{"family":"binary","id":63,"pic":"9(11)","usage":"COMP","init":"614988","se":true,"args":["6249"],"want":"000 000 000 000 000 000 024 105 |0"}
+{"family":"binary","id":64,"pic":"S9(3)V9","usage":"COMP","init":"-5.8","args":["-16777215.5"],"want":"247 149 |0"}
+{"family":"binary","id":65,"pic":"S9(5)","usage":"COMP","init":"5","se":true,"args":["68330"],"want":"000 001 010 234 |0"}
+{"family":"binary","id":66,"pic":"9(7)","usage":"COMP-5","init":"192","se":true,"args":["15471779"],"want":"163 020 236 000 |0"}
+{"family":"binary","id":67,"pic":"9(9)","usage":"COMP","init":"616774","se":true,"args":["1416691"],"want":"000 021 157 243 |0"}
+{"family":"binary","id":68,"pic":"S9(5)","usage":"COMP-4","init":"97910","se":true,"args":["86533"],"want":"000 001 082 005 |0"}
+{"family":"binary","id":69,"pic":"9(8)V9","usage":"COMP-5","init":"15445.2","se":true,"args":["127.5"],"want":"251 004 000 000 |0"}
+{"family":"binary","id":70,"pic":"S9(5)","usage":"BINARY","init":"599","mode":"ROUNDED MODE TOWARD-LESSER","args":["66221"],"want":"000 001 002 173 |0"}
+{"family":"binary","id":71,"flags":"-fnotrunc","pic":"S9(7)V9(2)","usage":"COMP","init":"-67086.03","args":["1076.26"],"want":"000 001 164 106 |0"}
+{"family":"binary","id":72,"flags":"-fnotrunc","pic":"9(4)V9(2)","usage":"COMP","init":"9406.00","se":true,"args":["-60823.299"],"want":"000 092 207 025 |0"}
+{"family":"binary","id":73,"flags":"-fnotrunc","pic":"S9(4)","usage":"COMP","init":"-139","mode":"ROUNDED MODE NEAREST-EVEN","args":["9055"],"want":"035 095 |0"}
+{"family":"binary","id":74,"flags":"-fnotrunc","pic":"S9(17)V9","usage":"COMP-5","init":"846.7","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-90480112.14"],"want":"159 212 017 202 255 255 255 255 |0"}
+{"family":"binary","id":75,"flags":"-fnotrunc","pic":"S9(6)V9(2)","usage":"BINARY","init":"0","args":["22604.11"],"want":"000 034 125 187 |0"}
+{"family":"binary","id":76,"flags":"-fnotrunc","pic":"V9(2)","usage":"COMP-4","init":"0","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["32768.55"],"want":"055 |0"}
+{"family":"binary","id":77,"flags":"-fnotrunc","pic":"S9(10)V9","usage":"COMP","init":"33.2","se":true,"args":["3276.8"],"want":"000 000 000 000 000 000 128 000 |0"}
+{"family":"binary","id":78,"flags":"-fnotrunc","pic":"9(5)V9(2)","usage":"BINARY","init":"5.37","args":["8388608.55"],"want":"050 000 000 055 |0"}
+{"family":"binary","id":79,"flags":"-fnotrunc","pic":"9(9)V9(2)","usage":"COMP","init":"0.29","se":true,"args":["-2520915447.833"],"want":"000 000 000 058 177 211 180 207 |0"}
+{"family":"binary","id":80,"flags":"-fnotrunc","pic":"9(6)","usage":"COMP","init":"61","args":["-6487717"],"want":"000 098 254 165 |0"}
+{"family":"binary","id":81,"flags":"-fnotrunc","pic":"S9(2)V9(2)","usage":"COMP-4","init":"0","se":true,"args":["5770.96"],"want":"000 000 |1"}
+{"family":"binary","id":82,"flags":"-fnotrunc","pic":"9","usage":"COMP","init":"0","se":true,"args":["36"],"want":"036 |0"}
+{"family":"binary","id":83,"flags":"-fnotrunc","pic":"9(10)","usage":"COMP-5","init":"23","args":["10673035713"],"want":"193 153 041 124 002 000 000 000 |0"}
+{"family":"binary","id":84,"flags":"-fnotrunc","pic":"9(6)","usage":"BINARY","init":"7","se":true,"args":["7297.3"],"want":"000 000 028 129 |0"}
+{"family":"binary","id":85,"flags":"-fnotrunc","pic":"9(14)V9(2)","usage":"COMP-4","init":"8273728.45","args":["807134506168.96"],"want":"000 000 073 104 144 141 120 064 |0"}
+{"family":"binary","id":86,"flags":"-fnotrunc","pic":"9(8)V9(2)","usage":"COMP-4","init":"417134.54","args":["488215.99"],"want":"000 000 000 000 002 232 245 095 |0"}
+{"family":"binary","id":87,"flags":"-fnotrunc","pic":"9(17)","usage":"COMP","init":"855840704735","args":["10850698807456"],"want":"000 000 009 222 096 012 072 160 |0"}
+{"family":"binary","id":88,"flags":"-fnotrunc","pic":"9","usage":"COMP","init":"8","mode":"ROUNDED","args":["-9"],"want":"009 |0"}
+{"family":"binary","id":89,"flags":"-fnotrunc","pic":"9(4)V9","usage":"COMP","init":"99.1","se":true,"args":["-64.86"],"want":"000 000 002 136 |0"}
+{"family":"binary","id":90,"flags":"-fnotrunc","pic":"S9V9(2)","usage":"COMP","init":"0","se":true,"args":["7.07"],"want":"002 195 |0"}
+{"family":"binary","id":91,"flags":"-fnotrunc","pic":"9(15)V9(2)","usage":"BINARY","init":"552708.24","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["549755813887.55"],"want":"000 000 049 255 255 255 255 211 |0"}
+{"family":"binary","id":92,"flags":"-fnotrunc","pic":"9(13)","usage":"COMP-4","init":"3917891","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["-6590769"],"want":"000 000 000 000 000 100 145 049 |0"}
+{"family":"binary","id":93,"flags":"-fnotrunc","pic":"S9V9","usage":"COMP-5","init":"7.6","args":["-17.93"],"want":"077 |0"}
+{"family":"binary","id":94,"flags":"-fnotrunc","pic":"9(8)V9(2)","usage":"COMP","init":"11.25","args":["16777216.55"],"want":"000 000 000 000 100 000 000 055 |0"}
+{"family":"binary","id":95,"flags":"-fnotrunc","pic":"9(14)","usage":"COMP","init":"4569205810","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["-839370"],"want":"000 000 000 000 000 012 206 202 |0"}
+{"family":"binary","id":96,"flags":"-fnotrunc","pic":"S9(6)V9","usage":"COMP-4","init":"4888.1","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-128.5"],"want":"255 255 250 251 |0"}
+{"family":"binary","id":97,"flags":"-fnotrunc","pic":"9(2)V9","usage":"COMP","init":"57.3","args":["25.19"],"want":"000 251 |0"}
+{"family":"binary","id":98,"flags":"-fnotrunc","pic":"9(14)","usage":"COMP","init":"785708","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["88898090"],"want":"000 000 000 000 005 076 122 042 |0"}
+{"family":"binary","id":99,"flags":"-fnotrunc","pic":"S9(5)V9(2)","usage":"COMP","init":"2.24","mode":"ROUNDED MODE TOWARD-GREATER","args":["41781.07"],"want":"000 063 192 187 |0"}
+{"family":"binary","id":100,"flags":"-fnotrunc","pic":"9(6)V9(2)","usage":"COMP-4","init":"16533.45","se":true,"args":["41592967.70"],"want":"247 233 213 002 |0"}
+{"family":"binary","id":101,"flags":"-fnotrunc","pic":"S9(2)","usage":"COMP","init":"-2","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-0.3"],"want":"000 |0"}
+{"family":"binary","id":102,"flags":"-fnotrunc","pic":"9(10)V9(2)","usage":"COMP-5","init":"3327662.05","mode":"ROUNDED MODE TOWARD-LESSER","args":["2693194.165"],"want":"248 124 013 016 000 000 000 000 |0"}
+{"family":"binary","id":103,"flags":"-fnotrunc","pic":"S9(11)V9(2)","usage":"COMP","init":"-95511.48","args":["255.55"],"want":"000 000 000 000 000 000 099 211 |0"}
+{"family":"binary","id":104,"flags":"-fnotrunc","pic":"9(3)V9","usage":"COMP","init":"377.3","args":["65536.5"],"want":"000 005 |0"}
+{"family":"binary","id":105,"flags":"-fnotrunc","pic":"S9(6)V9(2)","usage":"BINARY","init":"208225.75","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["65535.55"],"want":"000 099 255 211 |0"}
+{"family":"binary","id":106,"flags":"-fnotrunc","pic":"S9(6)V9(2)","usage":"COMP-4","init":"0","se":true,"args":["530904.36"],"want":"003 042 024 132 |0"}
+{"family":"binary","id":107,"flags":"-fnotrunc","pic":"S9(2)V9","usage":"COMP","init":"0","mode":"ROUNDED","se":true,"args":["-13.7"],"want":"255 119 |0"}
+{"family":"binary","id":108,"flags":"-fnotrunc","pic":"S9(5)V9","usage":"COMP-4","init":"5114.2","args":["18446744073709551615.5"],"want":"255 255 255 251 |0"}
+{"family":"binary","id":109,"flags":"-fnotrunc","pic":"9(2)V9(2)","usage":"COMP-5","init":"0.89","args":["-55744.42"],"want":"042 015 |0"}
+{"family":"binary","id":110,"flags":"-fnotrunc","pic":"9(3)V9","usage":"COMP","init":"771.4","mode":"ROUNDED MODE TOWARD-GREATER","args":["-10.6"],"want":"000 106 |0"}
+{"family":"binary","id":111,"flags":"-fnotrunc","pic":"S9(3)","usage":"COMP-4","init":"0","se":true,"args":["-7063"],"want":"228 105 |0"}
+{"family":"binary","id":112,"flags":"-fnotrunc","pic":"S9(9)","usage":"BINARY","init":"148596239","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["128501"],"want":"000 001 245 245 |0"}
+{"family":"binary","id":113,"flags":"-fnotrunc","pic":"9","usage":"COMP-4","init":"1","mode":"ROUNDED MODE TRUNCATION","args":["32767"],"want":"255 |0"}
+{"family":"binary","id":114,"flags":"-fnotrunc","pic":"S9(4)V9","usage":"COMP-5","init":"7.6","args":["78.86"],"want":"020 003 000 000 |0"}
+{"family":"binary","id":115,"flags":"-fnotrunc","pic":"S9(14)V9(2)","usage":"BINARY","init":"0","args":["78.049"],"want":"000 000 000 000 000 000 030 124 |0"}
+{"family":"binary","id":116,"flags":"-fnotrunc","pic":"9(2)V9(2)","usage":"COMP-4","init":"9.39","args":["-70519.64"],"want":"154 188 |0"}
+{"family":"binary","id":117,"flags":"-fnotrunc","pic":"9(4)V9(2)","usage":"COMP-4","init":"0","se":true,"args":["790.77"],"want":"000 001 052 229 |0"}
+{"family":"binary","id":118,"flags":"-fnotrunc","pic":"S9(4)V9(2)","usage":"COMP-5","init":"-1972.94","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["256.55"],"want":"055 100 000 000 |0"}
+{"family":"binary","id":119,"flags":"-fnotrunc","pic":"9(6)V9(2)","usage":"COMP","init":"4253.46","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["8669593.36"],"want":"051 172 191 232 |0"}
+{"family":"binary","id":120,"flags":"-fnotrunc","pic":"9(15)","usage":"COMP","init":"52935","args":["18446744073709551616"],"want":"000 000 000 000 000 000 000 000 |0"}
+{"family":"binary","id":121,"flags":"-fnotrunc","pic":"9(6)","usage":"COMP","init":"76298","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["12.6"],"want":"000 000 000 013 |0"}
+{"family":"binary","id":122,"flags":"-fnotrunc","pic":"9(16)","usage":"COMP-4","init":"72276","mode":"ROUNDED","se":true,"args":["-33078914377568.0"],"want":"000 000 030 021 200 240 231 096 |0"}
+{"family":"binary","id":123,"flags":"-fnotrunc","pic":"V9","usage":"COMP-4","init":"0","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["4.8"],"want":"048 |0"}
+{"family":"binary","id":124,"flags":"-fnotrunc","pic":"S9(15)V9","usage":"COMP","init":"-17695676.0","mode":"ROUNDED MODE NEAREST-EVEN","args":["884921.97"],"want":"000 000 000 000 000 135 007 068 |0"}
+{"family":"binary","id":125,"flags":"-fnotrunc","pic":"S9(9)","usage":"COMP-5","init":"912","args":["-943"],"want":"081 252 255 255 |0"}
+{"family":"binary","id":126,"flags":"-fnotrunc","pic":"S9(6)V9(2)","usage":"COMP","init":"16741.09","args":["-364165.26"],"want":"253 212 083 242 |0"}
+{"family":"binary","id":127,"flags":"-fnotrunc","pic":"V9","usage":"COMP","init":"0","se":true,"args":["6.94"],"want":"069 |0"}
+{"family":"binary","id":128,"flags":"-fnotrunc","pic":"9(4)V9(2)","usage":"BINARY","init":"3.34","mode":"ROUNDED MODE NEAREST-EVEN","args":["3.51"],"want":"000 000 001 095 |0"}
+{"family":"binary","id":129,"flags":"-fnotrunc","pic":"S9(4)","usage":"BINARY","init":"0","mode":"ROUNDED MODE TOWARD-LESSER","se":true,"args":["-852.3"],"want":"252 171 |0"}
+{"family":"binary","id":130,"flags":"-fnotrunc","pic":"9(6)","usage":"COMP","init":"0","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","se":true,"args":["3.5"],"want":"000 000 000 003 |0"}
+{"family":"binary","id":131,"flags":"-fnotrunc","pic":"9(7)","usage":"BINARY","init":"731","mode":"ROUNDED MODE TOWARD-LESSER","args":["-65536"],"want":"000 001 000 000 |0"}
+{"family":"binary","id":132,"flags":"-fnotrunc","pic":"S9(3)","usage":"COMP-4","init":"0","se":true,"args":["676"],"want":"002 164 |0"}
+{"family":"binary","id":133,"flags":"-fnotrunc","pic":"S9(16)","usage":"COMP-4","init":"-9487344","se":true,"args":["65535"],"want":"000 000 000 000 000 000 255 255 |0"}
+{"family":"binary","id":134,"flags":"-fnotrunc","pic":"S9(5)V9","usage":"COMP-5","init":"-32565.9","args":["2.3"],"want":"023 000 000 000 |0"}
+{"family":"binary","id":135,"flags":"-fnotrunc","pic":"9(8)","usage":"COMP","init":"6399156","se":true,"args":["-2147483647"],"want":"127 255 255 255 |0"}
+{"family":"binary","id":136,"flags":"-fnotrunc","pic":"9(16)","usage":"COMP","init":"23395026580527","args":["-574941431.1"],"want":"000 000 000 000 034 068 232 247 |0"}
+{"family":"binary","id":137,"flags":"-fnotrunc","pic":"9(2)V9","usage":"COMP-4","init":"1.9","se":true,"args":["1.7"],"want":"000 017 |0"}
+{"family":"binary","id":138,"flags":"-fnotrunc","pic":"S9(14)V9","usage":"COMP","init":"75832010545.7","mode":"ROUNDED","se":true,"args":["35629997.17"],"want":"000 000 000 000 021 060 180 196 |0"}
+{"family":"binary","id":139,"flags":"-fnotrunc","pic":"9V9(2)","usage":"COMP","init":"0","se":true,"args":["94.49"],"want":"036 233 |0"}
+{"family":"binary","id":140,"flags":"-fnotrunc","pic":"S9(6)","usage":"COMP","init":"97812","mode":"ROUNDED","args":["-2147483648"],"want":"128 000 000 000 |0"}
+{"family":"binary","id":141,"flags":"-std=rm","pic":"S9","usage":"COMP-5","init":"0","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["9.1"],"want":"010 |0"}
+{"family":"binary","id":142,"flags":"-std=rm","pic":"S9V9(2)","usage":"COMP","init":"0","se":true,"args":["3.791"],"want":"001 123 |0"}
+{"family":"binary","id":143,"flags":"-std=rm","pic":"9","usage":"BINARY","init":"7","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["29"],"want":"000 009 |0"}
+{"family":"binary","id":144,"flags":"-std=rm","pic":"V9(2)","usage":"COMP","init":"0","args":["-9223372036854775807.55"],"want":"000 055 |0"}
+{"family":"binary","id":145,"flags":"-std=rm","pic":"9(3)V9","usage":"COMP-4","init":"672.9","args":["829.9"],"want":"032 107 |0"}
+{"family":"binary","id":146,"flags":"-std=rm","pic":"S9(15)","usage":"COMP","init":"-747847","mode":"ROUNDED MODE TRUNCATION","se":true,"args":["549755813888"],"want":"000 000 000 128 000 000 000 000 |0"}
+{"family":"binary","id":147,"flags":"-std=rm","pic":"S9(4)","usage":"COMP","init":"8","se":true,"args":["18446744073709551615"],"want":"000 008 |1"}
+{"family":"binary","id":148,"flags":"-std=rm","pic":"S9(7)V9(2)","usage":"COMP-4","init":"4.43","args":["12688.670"],"want":"000 019 092 131 |0"}
+{"family":"binary","id":149,"flags":"-std=rm","pic":"S9(11)","usage":"COMP","init":"-2","args":["-3542173462.8"],"want":"255 255 255 255 044 222 184 234 |0"}
+{"family":"binary","id":150,"flags":"-std=rm","pic":"9(6)V9(2)","usage":"COMP-5","init":"98010.81","mode":"ROUNDED","args":["9223372036854775808.55"],"want":"055 000 000 000 |0"}
+{"family":"binary","id":151,"flags":"-std=rm","pic":"S9(6)","usage":"COMP","init":"-14","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","se":true,"args":["589740"],"want":"000 008 255 172 |0"}
+{"family":"binary","id":152,"flags":"-std=rm","pic":"9(17)V9","usage":"BINARY","init":"41763679067.7","mode":"ROUNDED","args":["908621127.1"],"want":"000 000 000 002 029 148 148 199 |0"}
+{"family":"binary","id":153,"flags":"-std=rm","pic":"S9(7)V9(2)","usage":"COMP","init":"0","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["44472.921"],"want":"000 067 220 061 |0"}
+{"family":"binary","id":154,"flags":"-std=rm","pic":"9(5)","usage":"COMP","init":"575","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["134.9"],"want":"000 000 000 135 |0"}
+{"family":"binary","id":155,"flags":"-std=rm","pic":"9(18)","usage":"BINARY","init":"94541349","se":true,"args":["-959222485531033323"],"want":"013 079 215 196 182 164 254 235 |0"}
+{"family":"binary","id":156,"flags":"-std=rm","pic":"9V9","usage":"BINARY","init":"0","args":["74.1"],"want":"000 041 |0"}
+{"family":"binary","id":157,"flags":"-std=rm","pic":"9(3)","usage":"COMP","init":"0","se":true,"args":["2147483648"],"want":"000 000 |1"}
+{"family":"binary","id":158,"flags":"-std=rm","pic":"9(2)V9","usage":"COMP","init":"0","se":true,"args":["-759.83"],"want":"000 000 |1"}
+{"family":"binary","id":159,"flags":"-std=rm","pic":"9(12)V9","usage":"COMP","init":"28060025433.4","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["-85.1"],"want":"000 000 000 000 000 000 003 083 |0"}
+{"family":"binary","id":160,"flags":"-std=rm","pic":"9(5)","usage":"COMP","init":"15459","mode":"ROUNDED MODE TRUNCATION","args":["-180"],"want":"000 000 000 180 |0"}
+{"family":"binary","id":161,"flags":"-std=rm","pic":"S9(8)","usage":"COMP-5","init":"85798106","se":true,"args":["549755813888"],"want":"218 044 029 005 |1"}
+{"family":"binary","id":162,"flags":"-std=rm","pic":"S9(5)","usage":"COMP","init":"0","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["4294967295"],"want":"000 001 006 223 |0"}
+{"family":"binary","id":163,"flags":"-std=rm","pic":"9(15)V9(2)","usage":"BINARY","init":"1.37","args":["-255.55"],"want":"000 000 000 000 000 000 099 211 |0"}
+{"family":"binary","id":164,"flags":"-std=rm","pic":"9(3)V9(2)","usage":"BINARY","init":"57.93","args":["20.646"],"want":"000 000 008 016 |0"}
+{"family":"binary","id":165,"flags":"-std=rm","pic":"V9","usage":"COMP","init":"0","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["-19.1"],"want":"000 000 |1"}
+{"family":"binary","id":166,"flags":"-std=rm","pic":"S9(11)","usage":"COMP","init":"0","args":["16777215"],"want":"000 000 000 000 000 255 255 255 |0"}
+{"family":"binary","id":167,"flags":"-std=rm","pic":"S9(7)V9(2)","usage":"COMP","init":"-8511.55","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["-87470.25"],"want":"255 122 135 239 |0"}
+{"family":"binary","id":168,"flags":"-std=rm","pic":"S9(16)V9","usage":"COMP","init":"-9728234.5","args":["393297302653057275.7"],"want":"000 117 036 202 253 134 057 213 |0"}
+{"family":"binary","id":169,"flags":"-std=rm","pic":"9(8)V9(2)","usage":"COMP-4","init":"6520.45","args":["-195.398"],"want":"000 000 000 000 000 000 076 083 |0"}
+{"family":"binary","id":170,"flags":"-std=rm","pic":"V9","usage":"COMP-4","init":"0","se":true,"args":["-2.7"],"want":"000 000 |1"}
+{"family":"binary","id":171,"flags":"-std=rm","pic":"V9","usage":"BINARY","init":"0","mode":"ROUNDED MODE NEAREST-EVEN","args":["-9223372036854775808.5"],"want":"000 005 |0"}
+{"family":"binary","id":172,"flags":"-std=rm","pic":"9(4)V9","usage":"COMP-5","init":"60.3","mode":"ROUNDED MODE TRUNCATION","args":["-6.81"],"want":"068 000 000 000 |0"}
+{"family":"binary","id":173,"flags":"-std=rm","pic":"S9(9)V9","usage":"COMP","init":"-1745183.1","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["527.85"],"want":"000 000 000 000 000 000 020 159 |0"}
+{"family":"binary","id":174,"flags":"-std=rm","pic":"9V9","usage":"COMP","init":"0","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-90.6"],"want":"000 000 |1"}
+{"family":"binary","id":175,"flags":"-std=rm","pic":"S9","usage":"COMP","init":"0","args":["8"],"want":"000 008 |0"}
+{"family":"binary","id":176,"flags":"-std=rm","pic":"9(2)V9","usage":"BINARY","init":"45.3","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["-6.3"],"want":"000 063 |0"}
+{"family":"binary","id":177,"flags":"-std=rm","pic":"9(7)V9","usage":"COMP","init":"28.8","args":["32768.5"],"want":"000 005 000 005 |0"}
+{"family":"binary","id":178,"flags":"-std=rm","pic":"9(5)V9","usage":"COMP","init":"3548.3","mode":"ROUNDED MODE TOWARD-LESSER","args":["-604382.22"],"want":"000 000 171 047 |0"}
+{"family":"binary","id":179,"flags":"-std=rm","pic":"S9(7)","usage":"COMP","init":"3","args":["16777215"],"want":"000 103 105 127 |0"}
+{"family":"binary","id":180,"flags":"-std=rm","pic":"S9(6)","usage":"COMP","init":"15","mode":"ROUNDED MODE TOWARD-LESSER","args":["4294967296"],"want":"000 014 194 128 |0"}
+{"family":"binary","id":181,"flags":"-std=rm","pic":"S9(10)V9(2)","usage":"COMP-5","init":"304096.97","args":["-322.966"],"want":"216 129 255 255 255 255 255 255 |0"}
+{"family":"binary","id":182,"flags":"-std=rm","pic":"S9(6)V9(2)","usage":"BINARY","init":"536700.95","se":true,"args":["2.689"],"want":"000 000 001 012 |0"}
+{"family":"binary","id":183,"flags":"-std=rm","pic":"S9(4)V9","usage":"COMP","init":"-427.1","se":true,"args":["-32767.5"],"want":"255 255 239 081 |1"}
+{"family":"binary","id":184,"flags":"-std=rm","pic":"S9(6)","usage":"COMP-5","init":"-251","se":true,"args":["255"],"want":"255 000 000 000 |0"}
+{"family":"binary","id":185,"flags":"-std=rm","pic":"9(3)","usage":"COMP","init":"595","args":["-2147483647"],"want":"002 135 |0"}
+{"family":"binary","id":186,"flags":"-std=rm","pic":"9(9)","usage":"COMP-4","init":"51666270","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["-129.3"],"want":"000 000 000 129 |0"}
+{"family":"binary","id":187,"flags":"-std=rm","pic":"9(5)V9(2)","usage":"COMP","init":"0.81","mode":"ROUNDED MODE TOWARD-LESSER","args":["-98016.75"],"want":"000 149 143 203 |0"}
+{"family":"binary","id":188,"flags":"-std=rm","pic":"9(4)V9(2)","usage":"BINARY","init":"14.17","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["92.867"],"want":"000 000 036 071 |0"}
+{"family":"binary","id":189,"flags":"-std=rm","pic":"9(7)V9","usage":"COMP","init":"0","mode":"ROUNDED MODE TOWARD-LESSER","args":["4438978.0"],"want":"002 165 085 148 |0"}
+{"family":"binary","id":190,"flags":"-std=rm","pic":"S9(16)V9(2)","usage":"COMP-5","init":"-779902783.00","mode":"ROUNDED MODE TOWARD-GREATER","args":["1753257348.49"],"want":"193 103 058 210 040 000 000 000 |0"}
+{"family":"binary","id":191,"flags":"-std=rm","pic":"S9(10)","usage":"COMP","init":"-4033311605","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-2701"],"want":"255 255 255 255 255 255 245 115 |0"}
+{"family":"binary","id":192,"flags":"-std=rm","pic":"S9(5)V9","usage":"COMP","init":"55688.5","mode":"ROUNDED","se":true,"args":["32768.5"],"want":"000 005 000 005 |0"}
+{"family":"binary","id":193,"flags":"-std=rm","pic":"S9(7)V9(2)","usage":"COMP-4","init":"0","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["-61145.407"],"want":"255 162 179 020 |0"}
+{"family":"binary","id":194,"flags":"-std=rm","pic":"9(6)","usage":"COMP","init":"5441","args":["2804"],"want":"000 000 010 244 |0"}
+{"family":"binary","id":195,"flags":"-std=rm","pic":"S9(5)V9(2)","usage":"COMP","init":"-1.23","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-2.923"],"want":"255 255 254 220 |0"}
+{"family":"binary","id":196,"flags":"-std=rm","pic":"9(15)V9(2)","usage":"COMP","init":"710803907912.03","args":["11169.474"],"want":"000 000 000 000 000 017 011 019 |0"}
+{"family":"binary","id":197,"flags":"-std=rm","pic":"9(6)V9","usage":"BINARY","init":"374250.9","args":["18446744073709551615.5"],"want":"000 084 043 123 |0"}
+{"family":"binary","id":198,"flags":"-std=rm","pic":"9(7)V9(2)","usage":"COMP-4","init":"8066.90","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["128.55"],"want":"000 000 050 055 |0"}
+{"family":"binary","id":199,"flags":"-std=rm","pic":"9(16)V9","usage":"COMP","init":"4112853393505965.2","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["18446744073709551615.5"],"want":"000 146 030 047 007 084 242 196 |1"}
+{"family":"binary","id":200,"flags":"-std=rm","pic":"9(13)V9","usage":"BINARY","init":"6.3","args":["779196905260.1"],"want":"000 000 007 022 053 140 039 185 |0"}
+{"family":"binary","id":201,"flags":"-std=rm","pic":"S9(2)V9(2)","usage":"COMP","init":"0","se":true,"args":["256.55"],"want":"000 000 |1"}
+{"family":"binary","id":202,"flags":"-std=rm","pic":"S9(7)V9","usage":"COMP","init":"7028.8","se":true,"args":["8388608.5"],"want":"005 000 000 005 |0"}
+{"family":"binary","id":203,"flags":"-std=rm","pic":"9(7)V9","usage":"BINARY","init":"0","args":["686466.25"],"want":"000 104 191 022 |0"}
+{"family":"binary","id":204,"flags":"-std=rm","pic":"9(4)V9(2)","usage":"COMP","init":"148.07","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["32767.55"],"want":"000 000 057 215 |1"}
+{"family":"binary","id":205,"flags":"-std=rm","pic":"S9V9(2)","usage":"BINARY","init":"9.16","se":true,"args":["4.15"],"want":"001 159 |0"}
+{"family":"binary","id":206,"flags":"-std=rm","pic":"9(13)","usage":"BINARY","init":"7044127583433","se":true,"args":["5271"],"want":"000 000 000 000 000 000 020 151 |0"}
+{"family":"binary","id":207,"flags":"-std=rm","pic":"S9(6)V9","usage":"COMP","init":"-368665.3","se":true,"args":["1.1"],"want":"000 000 000 011 |0"}
+{"family":"binary","id":208,"flags":"-std=rm","pic":"9(8)V9","usage":"COMP","init":"804470.6","se":true,"args":["-0.2"],"want":"000 000 000 002 |0"}
+{"family":"binary","id":209,"flags":"-std=rm","pic":"9V9(2)","usage":"COMP","init":"0","args":["-55.11"],"want":"001 255 |0"}
+{"family":"binary","id":210,"flags":"-std=rm","pic":"SV9(2)","usage":"COMP","init":"0","args":["-3.90"],"want":"255 166 |0"}
+{"family":"binary","id":211,"flags":"-std=ibm","pic":"S9(16)V9","usage":"COMP","init":"298845204.9","mode":"ROUNDED","se":true,"args":["-207318304501331.7"],"want":"255 248 162 115 117 012 048 187 |0"}
+{"family":"binary","id":212,"flags":"-std=ibm","pic":"S9(4)V9","usage":"BINARY","init":"16.0","se":true,"args":["-3.4"],"want":"255 255 255 222 |0"}
+{"family":"binary","id":213,"flags":"-std=ibm","pic":"9V9","usage":"COMP","init":"4.6","mode":"ROUNDED","args":["8.95"],"want":"000 090 |0"}
+{"family":"binary","id":214,"flags":"-std=ibm","pic":"9(16)","usage":"COMP","init":"35377014304","se":true,"args":["167320121417"],"want":"000 000 000 038 245 014 112 073 |0"}
+{"family":"binary","id":215,"flags":"-std=ibm","pic":"9(7)","usage":"BINARY","init":"512","args":["-334"],"want":"000 000 001 078 |0"}
+{"family":"binary","id":216,"flags":"-std=ibm","pic":"S9(4)V9(2)","usage":"COMP-4","init":"-69.32","args":["-2.837"],"want":"255 255 254 229 |0"}
+{"family":"binary","id":217,"flags":"-std=ibm","pic":"9(3)V9","usage":"BINARY","init":"24.9","mode":"ROUNDED MODE TOWARD-GREATER","args":["95.1"],"want":"003 183 |0"}
+{"family":"binary","id":218,"flags":"-std=ibm","pic":"9(10)V9(2)","usage":"COMP-5","init":"2215165.37","se":true,"args":["5279.28"],"want":"056 014 008 000 000 000 000 000 |0"}
+{"family":"binary","id":219,"flags":"-std=ibm","pic":"S9(8)V9(2)","usage":"COMP-5","init":"19265.70","args":["7.825"],"want":"014 003 000 000 000 000 000 000 |0"}
+{"family":"binary","id":220,"flags":"-std=ibm","pic":"S9V9","usage":"COMP-5","init":"0","args":["2.60"],"want":"026 |0"}
+{"family":"binary","id":221,"flags":"-std=ibm","pic":"S9(3)","usage":"COMP-5","init":"-529","mode":"ROUNDED MODE TOWARD-LESSER","args":["-6"],"want":"250 255 |0"}
+{"family":"binary","id":222,"flags":"-std=ibm","pic":"9(14)V9(2)","usage":"COMP-4","init":"355589101.50","mode":"ROUNDED MODE TRUNCATION","args":["-15259.65"],"want":"000 000 000 000 000 023 072 205 |0"}
+{"family":"binary","id":223,"flags":"-std=ibm","pic":"9V9(2)","usage":"COMP","init":"3.31","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["9829.26"],"want":"001 075 |1"}
+{"family":"binary","id":224,"flags":"-std=ibm","pic":"9(15)V9(2)","usage":"COMP","init":"1715238183.76","args":["92.45"],"want":"000 000 000 000 000 000 036 029 |0"}
+{"family":"binary","id":225,"flags":"-std=ibm","pic":"SV9(2)","usage":"COMP-4","init":"0","mode":"ROUNDED MODE TRUNCATION","se":true,"args":["4.20"],"want":"001 164 |0"}
+{"family":"binary","id":226,"flags":"-std=ibm","pic":"S9(5)","usage":"COMP-5","init":"-8","se":true,"args":["-132389"],"want":"219 250 253 255 |0"}
+{"family":"binary","id":227,"flags":"-std=ibm","pic":"9(5)","usage":"COMP","init":"0","mode":"ROUNDED MODE NEAREST-EVEN","args":["7"],"want":"000 000 000 007 |0"}
+{"family":"binary","id":228,"flags":"-std=ibm","pic":"9(3)V9","usage":"BINARY","init":"43.1","mode":"ROUNDED MODE TRUNCATION","args":["65536.5"],"want":"000 005 |0"}
+{"family":"binary","id":229,"flags":"-std=ibm","pic":"S9(2)V9(2)","usage":"BINARY","init":"0","mode":"ROUNDED MODE TOWARD-LESSER","args":["646.37"],"want":"252 125 |0"}
+{"family":"binary","id":230,"flags":"-std=ibm","pic":"9(17)","usage":"COMP-5","init":"1830419118","se":true,"args":["8262441"],"want":"041 019 126 000 000 000 000 000 |0"}
+{"family":"binary","id":231,"flags":"-std=ibm","pic":"S9(10)V9","usage":"COMP","init":"2.6","mode":"ROUNDED","args":["-383684175.5"],"want":"255 255 255 255 027 078 112 229 |0"}
+{"family":"binary","id":232,"flags":"-std=ibm","pic":"S9(4)V9","usage":"COMP-5","init":"-1.2","args":["256.5"],"want":"005 010 000 000 |0"}
+{"family":"binary","id":233,"flags":"-std=ibm","pic":"S9(6)","usage":"COMP-4","init":"-938144","mode":"ROUNDED","args":["65536"],"want":"000 001 000 000 |0"}
+{"family":"binary","id":234,"flags":"-std=ibm","pic":"S9(5)V9(2)","usage":"COMP-4","init":"-2450.61","se":true,"args":["31.60"],"want":"000 000 012 088 |0"}
+{"family":"binary","id":235,"flags":"-std=ibm","pic":"9(2)","usage":"COMP","init":"67","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["27"],"want":"000 027 |0"}
+{"family":"binary","id":236,"flags":"-std=ibm","pic":"9(16)V9","usage":"COMP","init":"773.3","mode":"ROUNDED","args":["14160558880594.6"],"want":"000 000 128 202 030 209 169 058 |0"}
+{"family":"binary","id":237,"flags":"-std=ibm","pic":"9(6)V9(2)","usage":"COMP-5","init":"7.15","args":["17.66"],"want":"230 006 000 000 |0"}
+{"family":"binary","id":238,"flags":"-std=ibm","pic":"S9(15)V9(2)","usage":"BINARY","init":"-9.51","se":true,"args":["1271762833079997.789"],"want":"001 195 210 039 230 109 130 034 |0"}
+{"family":"binary","id":239,"flags":"-std=ibm","pic":"9(8)V9","usage":"COMP","init":"109.2","se":true,"args":["4437.3"],"want":"000 000 173 085 |0"}
+{"family":"binary","id":240,"flags":"-std=ibm","pic":"9(17)V9","usage":"COMP-4","init":"19.8","mode":"ROUNDED MODE TRUNCATION","args":["-1759675.7"],"want":"000 000 000 000 001 012 129 085 |0"}
+{"family":"binary","id":241,"flags":"-std=ibm","pic":"9(8)V9","usage":"COMP","init":"17.0","se":true,"args":["-1912.31"],"want":"000 000 074 179 |0"}
+{"family":"binary","id":242,"flags":"-std=ibm","pic":"9(16)V9(2)","usage":"BINARY","init":"52882683220120.05","se":true,"args":["-14186336718.237"],"want":"000 000 001 074 077 039 244 143 |0"}
+{"family":"binary","id":243,"flags":"-std=ibm","pic":"S9(12)V9(2)","usage":"COMP","init":"771439012194.42","mode":"ROUNDED MODE AWAY-FROM-ZERO","args":["920.85"],"want":"000 000 000 000 000 001 103 181 |0"}
+{"family":"binary","id":244,"flags":"-std=ibm","pic":"V9(2)","usage":"COMP","init":"0","se":true,"args":["-1.552"],"want":"000 155 |0"}
+{"family":"binary","id":245,"flags":"-std=ibm","pic":"9(2)V9","usage":"COMP-4","init":"5.8","mode":"ROUNDED","se":true,"args":["976.8"],"want":"038 040 |0"}
+{"family":"binary","id":246,"flags":"-std=ibm","pic":"S9(3)V9","usage":"COMP-5","init":"76.1","args":["-47.9"],"want":"033 254 |0"}
+{"family":"binary","id":247,"flags":"-std=ibm","pic":"9(8)","usage":"BINARY","init":"40","mode":"ROUNDED MODE TRUNCATION","args":["-648465482"],"want":"038 166 204 074 |0"}
+{"family":"binary","id":248,"flags":"-std=ibm","pic":"S9(15)V9(2)","usage":"BINARY","init":"9.19","se":true,"args":["9223372036854775807.55"],"want":"000 000 000 000 000 000 003 151 |1"}
+{"family":"binary","id":249,"flags":"-std=ibm","pic":"S9V9","usage":"COMP","init":"-1.5","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","se":true,"args":["13.8"],"want":"000 138 |0"}
+{"family":"binary","id":250,"flags":"-std=ibm","pic":"9(7)V9","usage":"COMP-5","init":"4951119.5","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","args":["-365040.2"],"want":"098 179 055 000 |0"}
+{"family":"binary","id":251,"flags":"-std=ibm","pic":"S9(9)","usage":"COMP","init":"-297649","se":true,"args":["-2048856161.5"],"want":"133 224 239 159 |0"}
+{"family":"binary","id":252,"flags":"-std=ibm","pic":"S9(14)","usage":"BINARY","init":"514228","mode":"ROUNDED MODE TRUNCATION","args":["354.3"],"want":"000 000 000 000 000 000 001 098 |0"}
+{"family":"binary","id":253,"flags":"-std=ibm","pic":"S9(6)V9(2)","usage":"COMP","init":"143.43","mode":"ROUNDED MODE TOWARD-LESSER","se":true,"args":["789524.62"],"want":"004 180 184 014 |0"}
+{"family":"binary","id":254,"flags":"-std=ibm","pic":"V9","usage":"COMP-4","init":"0","se":true,"args":["93.5"],"want":"003 167 |0"}
+{"family":"binary","id":255,"flags":"-std=ibm","pic":"S9(14)V9","usage":"COMP","init":"-4759930626.6","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["-901304682.7"],"want":"255 255 255 253 230 199 209 213 |0"}
+{"family":"binary","id":256,"flags":"-std=ibm","pic":"S9(5)V9","usage":"BINARY","init":"6.4","mode":"ROUNDED MODE TOWARD-LESSER","args":["-65535.5"],"want":"255 246 000 005 |0"}
+{"family":"binary","id":257,"flags":"-std=ibm","pic":"S9(10)V9(2)","usage":"COMP-4","init":"19.58","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["-290.46"],"want":"255 255 255 255 255 255 142 138 |0"}
+{"family":"binary","id":258,"flags":"-std=ibm","pic":"9(5)V9","usage":"COMP-4","init":"8104.8","args":["5467.2"],"want":"000 000 213 144 |0"}
+{"family":"binary","id":259,"flags":"-std=ibm","pic":"S9(8)V9","usage":"COMP-5","init":"-104802.1","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["9233.92"],"want":"180 104 001 000 |0"}
+{"family":"binary","id":260,"flags":"-std=ibm","pic":"9(6)V9(2)","usage":"COMP-5","init":"186057.27","se":true,"args":["-5627260.47"],"want":"159 132 138 033 |0"}
+{"family":"binary","id":261,"flags":"-std=ibm","pic":"9(11)V9(2)","usage":"COMP","init":"194457.06","args":["-706103021649.85"],"want":"000 000 064 056 061 250 095 249 |0"}
+{"family":"binary","id":262,"flags":"-std=ibm","pic":"9V9","usage":"COMP","init":"2.5","mode":"ROUNDED MODE TRUNCATION","args":["78.9"],"want":"003 021 |0"}
+{"family":"binary","id":263,"flags":"-std=ibm","pic":"9(7)V9","usage":"COMP","init":"0","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["86051676.75"],"want":"051 074 113 160 |0"}
+{"family":"binary","id":264,"flags":"-std=ibm","pic":"9(7)V9","usage":"BINARY","init":"23316.1","se":true,"args":["4294967295.5"],"want":"000 003 142 201 |1"}
+{"family":"binary","id":265,"flags":"-std=ibm","pic":"9(4)","usage":"COMP","init":"3","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["8"],"want":"000 008 |0"}
+{"family":"binary","id":266,"flags":"-std=ibm","pic":"S9(5)V9","usage":"COMP-4","init":"92.2","mode":"ROUNDED MODE AWAY-FROM-ZERO","args":["65973.3"],"want":"000 010 017 021 |0"}
+{"family":"binary","id":267,"flags":"-std=ibm","pic":"S9(3)V9","usage":"COMP-4","init":"6.1","mode":"ROUNDED MODE TOWARD-LESSER","args":["-1.3"],"want":"255 243 |0"}
+{"family":"binary","id":268,"flags":"-std=ibm","pic":"9(7)","usage":"COMP","init":"480","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["65535"],"want":"000 000 255 255 |0"}
+{"family":"binary","id":269,"flags":"-std=ibm","pic":"S9(5)","usage":"COMP-5","init":"939","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["255"],"want":"255 000 000 000 |0"}
+{"family":"binary","id":270,"flags":"-std=ibm","pic":"S9(7)V9(2)","usage":"COMP-4","init":"8462.65","mode":"ROUNDED MODE TOWARD-GREATER","args":["-4294967295.55"],"want":"000 000 000 045 |0"}
+{"family":"binary","id":271,"flags":"-std=ibm","pic":"9V9(2)","usage":"BINARY","init":"0","mode":"ROUNDED MODE TOWARD-LESSER","args":["604.86"],"want":"236 070 |0"}
+{"family":"binary","id":272,"flags":"-std=ibm","pic":"S9(3)","usage":"COMP","init":"0","se":true,"args":["18446744073709551616"],"want":"000 000 |1"}
+{"family":"binary","id":273,"flags":"-std=ibm","pic":"S9(9)V9(2)","usage":"COMP","init":"12951286.18","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["10.86"],"want":"000 000 000 000 000 000 004 062 |0"}
+{"family":"binary","id":274,"flags":"-std=ibm","pic":"9(5)V9","usage":"BINARY","init":"8.2","args":["-18446744073709551616.5"],"want":"000 000 000 005 |0"}
+{"family":"binary","id":275,"flags":"-std=ibm","pic":"S9V9(2)","usage":"COMP-5","init":"0","se":true,"args":["699.28"],"want":"000 000 |1"}
+{"family":"binary","id":276,"flags":"-std=ibm","pic":"9(6)V9","usage":"COMP-5","init":"0","mode":"ROUNDED MODE TRUNCATION","se":true,"args":["4294967295.5"],"want":"000 000 000 000 |1"}
+{"family":"binary","id":277,"flags":"-std=ibm","pic":"S9(16)V9(2)","usage":"COMP-4","init":"-50372106482.49","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["84796.012"],"want":"000 000 000 000 000 129 099 114 |0"}
+{"family":"binary","id":278,"flags":"-std=ibm","pic":"9(6)V9","usage":"COMP","init":"26.4","se":true,"args":["65536.5"],"want":"000 010 000 005 |0"}
+{"family":"binary","id":279,"flags":"-std=ibm","pic":"9(16)V9(2)","usage":"COMP-4","init":"0","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["-16777215.55"],"want":"000 000 000 000 099 255 255 211 |0"}
+{"family":"binary","id":280,"flags":"-std=ibm","pic":"9(3)V9","usage":"BINARY","init":"94.6","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-8388607.5"],"want":"003 178 |1"}
+{"family":"binary","id":281,"flags":"-std=mf","pic":"9V9(2)","usage":"COMP","init":"9.69","args":["8137.47"],"want":"106 179 |0"}
+{"family":"binary","id":282,"flags":"-std=mf","pic":"S9(12)V9(2)","usage":"COMP","init":"-14617057823.79","mode":"ROUNDED MODE TOWARD-LESSER","se":true,"args":["255.55"],"want":"000 000 000 000 099 211 |0"}
+{"family":"binary","id":283,"flags":"-std=mf","pic":"9(6)V9","usage":"COMP-5","init":"8.3","args":["193260.92"],"want":"065 125 029 |0"}
+{"family":"binary","id":284,"flags":"-std=mf","pic":"9(2)V9","usage":"COMP-5","init":"0","args":["190.96"],"want":"117 007 |0"}
+{"family":"binary","id":285,"flags":"-std=mf","pic":"S9(3)","usage":"COMP","init":"2","mode":"ROUNDED MODE TOWARD-GREATER","args":["99"],"want":"000 099 |0"}
+{"family":"binary","id":286,"flags":"-std=mf","pic":"9(3)","usage":"BINARY","init":"0","mode":"ROUNDED","args":["65535"],"want":"255 255 |0"}
+{"family":"binary","id":287,"flags":"-std=mf","pic":"9(4)","usage":"COMP-4","init":"0","args":["71.2"],"want":"000 071 |0"}
+{"family":"binary","id":288,"flags":"-std=mf","pic":"9(6)V9(2)","usage":"COMP-4","init":"3.54","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["21684449.09"],"want":"129 063 215 237 |0"}
+{"family":"binary","id":289,"flags":"-std=mf","pic":"9(8)V9","usage":"COMP","init":"55621221.2","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["77280.29"],"want":"000 011 202 195 |0"}
+{"family":"binary","id":290,"flags":"-std=mf","pic":"S9V9(2)","usage":"COMP","init":"2.53","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["-2.468"],"want":"255 009 |0"}
+{"family":"binary","id":291,"flags":"-std=mf","pic":"V9(2)","usage":"COMP","init":"0","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["6.73"],"want":"000 |1"}
+{"family":"binary","id":292,"flags":"-std=mf","pic":"S9(8)","usage":"COMP-4","init":"0","args":["-9556942"],"want":"255 110 044 050 |0"}
+{"family":"binary","id":293,"flags":"-std=mf","pic":"9(17)V9","usage":"COMP-5","init":"2401773764.7","se":true,"args":["77364258590.13"],"want":"045 007 177 032 180 000 000 000 |0"}
+{"family":"binary","id":294,"flags":"-std=mf","pic":"9(3)","usage":"COMP","init":"0","args":["4038"],"want":"015 198 |0"}
+{"family":"binary","id":295,"flags":"-std=mf","pic":"S9","usage":"BINARY","init":"0","se":true,"args":["-41"],"want":"215 |0"}
+{"family":"binary","id":296,"flags":"-std=mf","pic":"9(7)","usage":"COMP-4","init":"17425","se":true,"args":["2827154"],"want":"043 035 146 |0"}
+{"family":"binary","id":297,"flags":"-std=mf","pic":"S9(15)V9(2)","usage":"COMP","init":"44715421020506.29","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["549755813888.55"],"want":"000 000 050 000 000 000 000 055 |0"}
+{"family":"binary","id":298,"flags":"-std=mf","pic":"S9(2)V9","usage":"COMP","init":"0","se":true,"args":["-7.5"],"want":"255 181 |0"}
+{"family":"binary","id":299,"flags":"-std=mf","pic":"9(15)","usage":"COMP-4","init":"9264111","args":["8396"],"want":"000 000 000 000 000 032 204 |0"}
+{"family":"binary","id":300,"flags":"-std=mf","pic":"S9(2)V9","usage":"COMP-4","init":"0.4","mode":"ROUNDED MODE TOWARD-GREATER","args":["-16777215.5"],"want":"000 005 |0"}
+{"family":"binary","id":301,"flags":"-std=mf","pic":"9(9)","usage":"COMP-5","init":"73346","se":true,"args":["-3027071.5"],"want":"127 048 046 000 |0"}
+{"family":"binary","id":302,"flags":"-std=mf","pic":"S9V9(2)","usage":"COMP-5","init":"1.22","se":true,"args":["-32768.55"],"want":"122 000 |1"}
+{"family":"binary","id":303,"flags":"-std=mf","pic":"V9(2)","usage":"BINARY","init":"0","args":["549755813887.55"],"want":"211 |0"}
+{"family":"binary","id":304,"flags":"-std=mf","pic":"9(7)","usage":"COMP","init":"4599165","se":true,"args":["-255"],"want":"000 000 255 |0"}
+{"family":"binary","id":305,"flags":"-std=mf","pic":"9(10)","usage":"COMP-5","init":"0","args":["549755813887"],"want":"255 255 255 255 127 |0"}
+{"family":"binary","id":306,"flags":"-std=mf","pic":"S9(9)V9(2)","usage":"COMP","init":"-3.47","se":true,"args":["7905542678.78"],"want":"255 255 255 254 165 |1"}
+{"family":"binary","id":307,"flags":"-std=mf","pic":"9(2)V9","usage":"COMP","init":"7.5","se":true,"args":["63.3"],"want":"002 121 |0"}
+{"family":"binary","id":308,"flags":"-std=mf","pic":"S9(3)","usage":"COMP","init":"-6","se":true,"args":["478"],"want":"001 222 |0"}
+{"family":"binary","id":309,"flags":"-std=mf","pic":"9V9(2)","usage":"COMP","init":"1.62","mode":"ROUNDED MODE TOWARD-GREATER","se":true,"args":["668.03"],"want":"000 162 |1"}
+{"family":"binary","id":310,"flags":"-std=mf","pic":"SV9(2)","usage":"BINARY","init":"0","mode":"ROUNDED MODE TOWARD-LESSER","args":["5.016"],"want":"245 |0"}
+{"family":"binary","id":311,"flags":"-std=mf","pic":"S9(14)","usage":"COMP","init":"361","se":true,"args":["-8.0"],"want":"255 255 255 255 255 248 |0"}
+{"family":"binary","id":312,"flags":"-std=mf","pic":"9(3)V9","usage":"COMP-4","init":"6.9","args":["-16777215.5"],"want":"255 251 |0"}
+{"family":"binary","id":313,"flags":"-std=mf","pic":"9(3)V9(2)","usage":"COMP","init":"60.90","args":["35.80"],"want":"000 013 252 |0"}
+{"family":"binary","id":314,"flags":"-std=mf","pic":"9(4)","usage":"COMP","init":"0","args":["-8388608"],"want":"000 000 |0"}
+{"family":"binary","id":315,"flags":"-std=mf","pic":"9(5)V9(2)","usage":"COMP-4","init":"552.21","mode":"ROUNDED MODE NEAREST-AWAY-FROM-ZERO","se":true,"args":["453.03"],"want":"000 176 247 |0"}
+{"family":"binary","id":316,"flags":"-std=mf","pic":"9(4)V9(2)","usage":"COMP","init":"175.89","se":true,"args":["462864.21"],"want":"000 068 181 |1"}
+{"family":"binary","id":317,"flags":"-std=mf","pic":"S9(4)V9(2)","usage":"COMP-4","init":"511.20","mode":"ROUNDED MODE NEAREST-EVEN","args":["246278.22"],"want":"119 202 110 |0"}
+{"family":"binary","id":318,"flags":"-std=mf","pic":"9(15)","usage":"COMP-4","init":"64530715838","args":["-13027.2"],"want":"000 000 000 000 000 050 227 |0"}
+{"family":"binary","id":319,"flags":"-std=mf","pic":"S9(9)","usage":"COMP-5","init":"90278048","se":true,"args":["4"],"want":"004 000 000 000 |0"}
+{"family":"binary","id":320,"flags":"-std=mf","pic":"S9(4)V9","usage":"COMP","init":"-7839.9","mode":"ROUNDED MODE TOWARD-GREATER","args":["4.37"],"want":"000 000 044 |0"}
+{"family":"binary","id":321,"flags":"-std=mf","pic":"S9(15)V9","usage":"COMP","init":"486.6","mode":"ROUNDED","se":true,"args":["4587810914358.0"],"want":"000 041 185 212 102 002 028 |0"}
+{"family":"binary","id":322,"flags":"-std=mf","pic":"9(6)V9","usage":"COMP","init":"42197.9","args":["8392.4"],"want":"001 071 212 |0"}
+{"family":"binary","id":323,"flags":"-std=mf","pic":"S9(5)","usage":"COMP","init":"0","se":true,"args":["59.5"],"want":"000 000 059 |0"}
+{"family":"binary","id":324,"flags":"-std=mf","pic":"S9(7)","usage":"COMP","init":"46","mode":"ROUNDED","se":true,"args":["1451033.0"],"want":"000 022 036 025 |0"}
+{"family":"binary","id":325,"flags":"-std=mf","pic":"S9(2)V9(2)","usage":"COMP-5","init":"0","mode":"ROUNDED MODE AWAY-FROM-ZERO","args":["9223372036854775808.55"],"want":"055 000 |0"}
+{"family":"binary","id":326,"flags":"-std=mf","pic":"SV9(2)","usage":"COMP","init":"0","se":true,"args":["-7.809"],"want":"000 |1"}
+{"family":"binary","id":327,"flags":"-std=mf","pic":"S9(15)","usage":"COMP-5","init":"-81327289636","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["-738235"],"want":"069 188 244 255 255 255 255 |0"}
+{"family":"binary","id":328,"flags":"-std=mf","pic":"9(13)","usage":"COMP-5","init":"8","args":["882"],"want":"114 003 000 000 000 000 |0"}
+{"family":"binary","id":329,"flags":"-std=mf","pic":"9(7)","usage":"COMP","init":"4290","mode":"ROUNDED","se":true,"args":["40004213.7"],"want":"000 016 194 |1"}
+{"family":"binary","id":330,"flags":"-std=mf","pic":"S9(3)","usage":"COMP","init":"-490","args":["127"],"want":"000 127 |0"}
+{"family":"binary","id":331,"flags":"-std=mf","pic":"S9(4)","usage":"COMP","init":"-12","mode":"ROUNDED MODE AWAY-FROM-ZERO","se":true,"args":["-128"],"want":"255 128 |0"}
+{"family":"binary","id":332,"flags":"-std=mf","pic":"9(5)V9","usage":"COMP-5","init":"91333.7","mode":"ROUNDED","se":true,"args":["-5575.3"],"want":"201 217 000 |0"}
+{"family":"binary","id":333,"flags":"-std=mf","pic":"9(8)V9(2)","usage":"BINARY","init":"19673351.21","args":["0.565"],"want":"000 000 000 000 056 |0"}
+{"family":"binary","id":334,"flags":"-std=mf","pic":"S9(4)V9(2)","usage":"COMP-4","init":"-1696.28","se":true,"args":["8.65"],"want":"000 003 097 |0"}
+{"family":"binary","id":335,"flags":"-std=mf","pic":"S9(2)","usage":"BINARY","init":"55","args":["-128"],"want":"128 |0"}
+{"family":"binary","id":336,"flags":"-std=mf","pic":"9(17)V9","usage":"BINARY","init":"1935.1","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-565952768824617319.08"],"want":"078 138 174 114 110 102 158 007 |0"}
+{"family":"binary","id":337,"flags":"-std=mf","pic":"9(6)","usage":"BINARY","init":"0","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["-8"],"want":"000 000 008 |0"}
+{"family":"binary","id":338,"flags":"-std=mf","pic":"9(18)","usage":"COMP","init":"830","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["3634185686112534.5"],"want":"000 012 233 069 202 222 089 022 |0"}
+{"family":"binary","id":339,"flags":"-std=mf","pic":"S9(4)V9","usage":"BINARY","init":"-242.5","mode":"ROUNDED MODE TRUNCATION","se":true,"args":["-9575.12"],"want":"254 137 249 |0"}
+{"family":"binary","id":340,"flags":"-std=mf","pic":"9(16)V9","usage":"BINARY","init":"26.4","mode":"ROUNDED MODE NEAREST-EVEN","se":true,"args":["358366754.77"],"want":"000 000 000 000 213 154 109 092 |0"}
+{"family":"binary","id":341,"flags":"-std=mf","pic":"S9(7)V9(2)","usage":"COMP-5","init":"0","mode":"ROUNDED MODE AWAY-FROM-ZERO","args":["283.430"],"want":"183 110 000 000 |0"}
+{"family":"binary","id":342,"flags":"-std=mf","pic":"S9(2)V9(2)","usage":"COMP","init":"7.70","se":true,"args":["385.50"],"want":"003 002 |1"}
+{"family":"binary","id":343,"flags":"-std=mf","pic":"9(5)V9(2)","usage":"COMP-4","init":"7.28","mode":"ROUNDED MODE NEAREST-TOWARD-ZERO","args":["2147483648.55"],"want":"000 000 055 |0"}
+{"family":"binary","id":344,"flags":"-std=mf","pic":"9(2)V9","usage":"COMP","init":"32.7","mode":"ROUNDED MODE NEAREST-EVEN","args":["-84.2"],"want":"003 074 |0"}
+{"family":"binary","id":345,"flags":"-std=mf","pic":"9(12)V9(2)","usage":"COMP","init":"57170.41","args":["-65536.55"],"want":"000 000 000 100 000 055 |0"}
+{"family":"binary","id":346,"flags":"-std=mf","pic":"9V9","usage":"BINARY","init":"3.5","se":true,"args":["928.7"],"want":"035 |1"}
+{"family":"binary","id":347,"flags":"-std=mf","pic":"9V9(2)","usage":"BINARY","init":"0","se":true,"args":["9.124"],"want":"003 144 |0"}
+{"family":"binary","id":348,"flags":"-std=mf","pic":"S9(8)V9","usage":"COMP","init":"-62.7","se":true,"args":["66429.77"],"want":"000 010 034 233 |0"}
+{"family":"binary","id":349,"flags":"-std=mf","pic":"9(2)V9","usage":"COMP-5","init":"0","se":true,"args":["849.8"],"want":"050 033 |0"}
+{"family":"binary","id":350,"flags":"-std=mf","pic":"9(5)V9(2)","usage":"BINARY","init":"132.07","args":["853152.710"],"want":"021 206 199 |0"}

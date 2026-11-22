@@ -40,6 +40,9 @@ type ZonedFormat struct {
 	Sign     SignPlace // SIGN IS LEADING / TRAILING
 	Separate bool      // SIGN IS SEPARATE CHARACTER: one extra '+'/'-' byte, digits plain
 	Lenient  bool
+	// Policy is the invalid-sign policy of decoding and of class tests. The zero
+	// value SignLenient keeps the historical decoding.
+	Policy SignPolicy
 }
 
 func (f ZonedFormat) blank() byte {
@@ -98,10 +101,10 @@ func (f ZonedFormat) unpunch(x byte) (v byte, neg, ok bool) {
 	switch f.Charset {
 	case EBCDIC:
 		v = x & 0xF
-		switch x >> 4 {
-		case 0xC, 0xF, 0xA, 0xE:
+		switch zone := x >> 4; {
+		case zone == 0xC, zone == 0xF && f.Policy == SignLenient, zone == 0xA && f.Policy == SignLenient, zone == 0xE && f.Policy == SignLenient:
 			return v, false, v <= 9
-		case 0xD, 0xB:
+		case zone == 0xD, zone == 0xB && f.Policy == SignLenient:
 			return v, true, v <= 9
 		}
 		return 0, false, false

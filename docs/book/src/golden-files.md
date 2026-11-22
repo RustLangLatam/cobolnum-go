@@ -83,3 +83,37 @@ must still equal the GnuCOBOL output. The test also fails if the IBM and
 GnuCOBOL expectations differ in fewer than 5 cases, so the dialect cannot
 silently become the exact one. Today they differ in 10 (see
 [IBM Enterprise COBOL](./dialects/ibm-enterprise.md)).
+
+## testdata/golden_*.jsonl: the numeric surface
+
+Nine more files, all produced by GnuCOBOL 3.1.2 with
+`golden_numeric_gen_test.go` (build tag `cobc`) and replayed by
+`golden_numeric_test.go` without cobc. One JSON object per line: `family`,
+`flags` (extra cobc options), `pic`, `usage`, `init`, `mode`, `se`, `args`,
+`fn` and `want`, the text the program printed.
+
+| File | Cases | What it checks |
+|---|---|---|
+| `golden_pscale.jsonl` | 160 | stores into P pictures: DISPLAY bytes, COMP with trailing P, value read back |
+| `golden_binary.jsonl` | 350 | COMPUTE into COMP, COMP-4, BINARY, COMP-5, bytes and size error, five flag sets |
+| `golden_binary_decode.jsonl` | 200 | bytes read back through a MOVE |
+| `golden_pow.jsonl` | 154 | `**` with ON SIZE ERROR |
+| `golden_intrinsic.jsonl` | 392 | 14 functions, 28 cases each |
+| `golden_numval.jsonl` | 434 | NUMVAL, TEST-NUMVAL, NUMVAL-C, TEST-NUMVAL-C on each string |
+| `golden_class.jsonl` | 249 | IS NUMERIC, POSITIVE, NEGATIVE, ZERO on 152 packed and 97 zoned images |
+| `golden_float.jsonl` | 208 | decimals stored in COMP-1 and COMP-2, bytes printed |
+| `golden_float_decode.jsonl` | 200 | COMP-1 and COMP-2 bytes read as decimals |
+
+Regenerate with the same environment as above:
+
+```sh
+COBC_BIN=$(command -v cobc) go test -tags cobc -run TestGenerateNumericGolden .
+```
+
+The seed is `numericSeed`. The generator filters out the cases where GnuCOBOL
+3.1.2 is known to be wrong (see [P scaling](./pscale.md)) and keeps the cases
+where it is only different from this module's choice: those are counted in
+the replay test, and the Fidelity page lists each one.
+
+Programs read a float by moving it to `PIC S9(15)V9(16)`, which truncates to 16
+decimals; the replay truncates the same way.

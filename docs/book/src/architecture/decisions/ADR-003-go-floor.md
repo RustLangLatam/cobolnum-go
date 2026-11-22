@@ -20,6 +20,7 @@ and `sync`. The newest things the module uses are:
 |---|---|---|
 | `big.Int.CmpAbs` | Go 1.10 | `num.go`, `dec.go` |
 | `%w` in `fmt.Errorf` | Go 1.13 | `codec.go`, `packed.go`, `zoned.go` |
+| `big.Int.FillBytes` | Go 1.15 | `binary.go`, `float.go` |
 | `testing.T.TempDir` | Go 1.15 | `golden_gen_test.go` |
 | `os.WriteFile` | Go 1.16 | `golden_gen_test.go` |
 | `//go:build` constraint lines | Go 1.17 | `golden_gen_test.go` |

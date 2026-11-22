@@ -56,6 +56,20 @@
 // stores into COMP/BINARY items under TRUNC(STD) or TRUNC(BIN). [ParseNum],
 // [Pic.ParseDec] and [Dec.Plain] read and write plain decimal text.
 //
+// # Numeric surface
+//
+// [ParsePic] reads pictures with P scaling positions. [BinaryFormat],
+// [Pic.StoreBinaryAs], [Dec.SetBinary], [Dec.Binary] and [Pic.UnpackBinary]
+// cover COMP, COMP-4, BINARY and COMP-5 with the GnuCOBOL and IBM width rules,
+// TRUNC(STD) and TRUNC(BIN), and both byte orders. [Ctx.Pow] is the ** operator:
+// exact, or Invalid when the result is irrational. [Abs], [Mod], [Rem],
+// [Ctx.Mean], [Ctx.Median], [Numval] and the rest are the intrinsic functions
+// that are exact in fixed point; the transcendental and date functions are left
+// out on purpose. [DecodeFloat] and [EncodeFloat] convert COMP-1 and COMP-2 in
+// IBM hexadecimal or IEEE 754 form to and from exact decimals, with no float
+// arithmetic. [Pic.ClassifyPacked] and [Pic.ClassifyZoned] implement IS NUMERIC,
+// POSITIVE, NEGATIVE and ZERO under an explicit [SignPolicy].
+//
 // # Scope
 //
 // The package depends only on the standard library and needs no cgo. It is an

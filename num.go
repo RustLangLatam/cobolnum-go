@@ -321,25 +321,32 @@ func roundScale(u *big.Int, from, to int, mode Rounding) (*big.Int, bool) {
 		twice.Lsh(twice, 1)
 		half = twice.Cmp(div) // <0 below half, 0 exactly half, >0 above
 	}
-	inc := false
-	switch mode {
-	case NearestAwayFromZero:
-		inc = half >= 0
-	case AwayFromZero:
-		inc = true
-	case NearestEven:
-		inc = half > 0 || (half == 0 && q.Bit(0) == 1)
-	case NearestTowardZero:
-		inc = half > 0
-	case TowardGreater:
-		inc = sign > 0
-	case TowardLesser:
-		inc = sign < 0
-	}
+	inc := roundUp(mode, int(sign), half, q.Bit(0) == 1)
 	if inc {
 		q.Add(q, big.NewInt(sign))
 	}
 	return q, true
+}
+
+// roundUp says whether a truncated quotient moves one unit away from zero. half
+// is the comparison of the dropped part with one half (-1 below, 0 exactly half,
+// 1 above), sign the sign of the value, odd whether the truncated quotient is odd.
+func roundUp(mode Rounding, sign, half int, odd bool) bool {
+	switch mode {
+	case NearestAwayFromZero:
+		return half >= 0
+	case AwayFromZero:
+		return true
+	case NearestEven:
+		return half > 0 || (half == 0 && odd)
+	case NearestTowardZero:
+		return half > 0
+	case TowardGreater:
+		return sign > 0
+	case TowardLesser:
+		return sign < 0
+	}
+	return false
 }
 
 // inherit ORs the failure flags of the operands into a result, so a size error, a

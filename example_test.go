@@ -1,6 +1,7 @@
 package cobolnum_test
 
 import (
+	"errors"
 	"fmt"
 
 	cobolnum "github.com/RustLangLatam/cobolnum-go"
@@ -195,4 +196,122 @@ func ExampleParseNum() {
 	// -12.340 true
 	// 1e5 false
 	// 1,5 false
+}
+
+// PIC 9(3)PP stores three digits and means the stored value times 100.
+func ExampleParsePic() {
+	pic, _ := cobolnum.ParsePic("9(3)PP")
+	v, sizeErr := pic.Store(cobolnum.MustNum("4567"), cobolnum.Truncation)
+	fmt.Println(pic.Digits, pic.Scale, v.Plain(), sizeErr, string(v.Zoned(cobolnum.ASCII)))
+	// Output: 3 -2 4500 false 045
+}
+
+// MOVE 70000 TO a PIC 9(4) COMP-5 item: no ON SIZE ERROR phrase, so the value
+// wraps at two bytes and the size-error condition is raised.
+func ExamplePic_StoreBinaryAs() {
+	pic := cobolnum.Pic{Digits: 4}
+	comp5 := cobolnum.BinaryFormat{Trunc: cobolnum.TruncBIN, Little: true}
+	v, sizeErr := pic.StoreBinaryAs(cobolnum.MustNum("70000"), cobolnum.Truncation, comp5)
+	raw, _ := v.Binary(comp5)
+	fmt.Printf("%s %v % X\n", v.Plain(), sizeErr, raw)
+	// Output: 4464 true 70 11
+}
+
+func ExampleDec_Binary() {
+	pic := cobolnum.Pic{Digits: 9, Scale: 2, Signed: true}
+	v, _, _ := pic.ParseDec("-1234.56", cobolnum.Truncation)
+	be, _ := v.Binary(cobolnum.BinaryFormat{})
+	fmt.Printf("% X\n", be)
+	back, _ := pic.UnpackBinary(be, cobolnum.BinaryFormat{})
+	fmt.Println(back.Plain())
+	// Output:
+	// FF FE 1D C0
+	// -1234.56
+}
+
+// COMPUTE X = 100 ** 1.5 has an exact result; 2 ** 0.5 does not and is Invalid.
+func ExampleCtx_Pow() {
+	ctx := cobolnum.GnuExtend
+	fmt.Println(ctx.Pow(cobolnum.MustNum("2"), cobolnum.MustNum("-2")).Cmp(cobolnum.MustNum("0.25")) == 0)
+	fmt.Println(ctx.Pow(cobolnum.MustNum("100"), cobolnum.MustNum("1.5")).Cmp(cobolnum.MustNum("1000")) == 0)
+	fmt.Println(ctx.Pow(cobolnum.MustNum("2"), cobolnum.MustNum("0.5")).Invalid())
+	// Output:
+	// true
+	// true
+	// true
+}
+
+// FUNCTION MOD takes the sign of the divisor, FUNCTION REM the sign of the dividend.
+func ExampleMod() {
+	a, b := cobolnum.MustNum("-11"), cobolnum.MustNum("5")
+	pic := cobolnum.Pic{Digits: 3, Signed: true}
+	m, _ := pic.Store(cobolnum.Mod(a, b), cobolnum.Truncation)
+	r, _ := pic.Store(cobolnum.Rem(a, b), cobolnum.Truncation)
+	fmt.Println(m.Plain(), r.Plain())
+	// Output: 4 -1
+}
+
+func ExampleCtx_Median() {
+	ctx := cobolnum.GnuExtend
+	m := ctx.Median(cobolnum.MustNum("1"), cobolnum.MustNum("2"), cobolnum.MustNum("3"), cobolnum.MustNum("10"))
+	v, _ := cobolnum.Pic{Digits: 3, Scale: 1}.Store(m, cobolnum.Truncation)
+	fmt.Println(v.Plain())
+	// Output: 2.5
+}
+
+func ExampleNumval() {
+	for _, s := range []string{" -12.50 ", "7 CR", "1 2"} {
+		n, err := cobolnum.Numval(s)
+		fmt.Println(n.Sign(), err != nil, cobolnum.TestNumval(s))
+	}
+	// Output:
+	// -1 false 0
+	// -1 false 0
+	// 0 true 3
+}
+
+// Hexadecimal floating point 41 10 00 00 is 1.0; C2 76 A0 00 is -118.625.
+func ExampleDecodeFloat() {
+	n, _ := cobolnum.DecodeFloat([]byte{0xC2, 0x76, 0xA0, 0x00}, cobolnum.HFPShort)
+	pic := cobolnum.Pic{Digits: 6, Scale: 3, Signed: true}
+	v, _ := pic.Store(n, cobolnum.Truncation)
+	fmt.Println(v.Plain())
+	// Output: -118.625
+}
+
+// 0.00001 as binary32 has 38 digit positions: the exact value is kept and the
+// size error is reported. Choose the rounding to store it.
+func ExampleDecodeFloatRounded() {
+	raw := []byte{0x37, 0x27, 0xC5, 0xAC}
+	_, err := cobolnum.DecodeFloat(raw, cobolnum.IEEE32BE)
+	fmt.Println(errors.Is(err, cobolnum.ErrSizeError))
+	n, err := cobolnum.DecodeFloatRounded(raw, cobolnum.IEEE32BE, 10, cobolnum.Rounded)
+	fmt.Println(err, n.Cmp(cobolnum.MustNum("0.00001")) == 0)
+	// Output:
+	// true
+	// <nil> true
+}
+
+func ExampleEncodeFloat() {
+	tenth := cobolnum.MustNum("0.1")
+	nearest, _ := cobolnum.EncodeFloat(tenth, cobolnum.IEEE32BE, cobolnum.NearestEven)
+	towardZero, _ := cobolnum.EncodeFloat(tenth, cobolnum.IEEE32BE, cobolnum.Truncation)
+	_, err := cobolnum.EncodeFloat(tenth, cobolnum.IEEE32BE, cobolnum.Prohibited)
+	fmt.Printf("% X | % X | %v\n", nearest, towardZero, errors.Is(err, cobolnum.ErrSizeError))
+	// Output: 3D CC CC CD | 3D CC CC CC | true
+}
+
+// IS NUMERIC on a signed COMP-3 item: only the sign nibbles C and D pass under
+// SignStrict; F is the unsigned sign.
+func ExamplePic_ClassifyPacked() {
+	pic := cobolnum.Pic{Digits: 3, Signed: true}
+	for _, raw := range [][]byte{{0x12, 0x3C}, {0x12, 0x3D}, {0x12, 0x3F}, {0x00, 0x0D}} {
+		c := pic.ClassifyPacked(raw, cobolnum.SignStrict)
+		fmt.Println(c.Numeric(), c.Positive(), c.Negative(), c.Zero())
+	}
+	// Output:
+	// true true false false
+	// true false true false
+	// false false false false
+	// true false false true
 }
