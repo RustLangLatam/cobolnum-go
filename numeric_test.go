@@ -317,7 +317,7 @@ func TestIntrinsicEdgeCases(t *testing.T) {
 	}
 	// ties pick the first; empty argument lists are Invalid or 0
 	a := []Num{MustNum("3"), MustNum("3.0"), MustNum("1")}
-	if OrdMax(a...) != 1 || OrdMin(a...) != 3 || OrdMax() != 0 || OrdMin() != 0 {
+	if OrdMax(a...).Cmp(FromInt64(1)) != 0 || OrdMin(a...).Cmp(FromInt64(3)) != 0 || OrdMax().Cmp(FromInt64(0)) != 0 || OrdMin().Cmp(FromInt64(0)) != 0 {
 		t.Error("ORD-MAX / ORD-MIN")
 	}
 	if Max(a[0], a[1:]...).scale != 0 || Min(MustNum("1.0"), MustNum("1")).scale != 1 {
@@ -660,7 +660,7 @@ func TestPackedPolicies(t *testing.T) {
 	if signed.ClassifyPacked([]byte{0xA1, 0x2C}, SignStrict) != ClassNotNumeric || signed.ClassifyPacked([]byte{0x01}, SignStrict) != ClassNotNumeric {
 		t.Error("bad digit nibble or length")
 	}
-	if _, err := signed.UnpackPackedWith([]byte{0x12, 0x3A}, SignStrict); !errors.Is(err, ErrFormat) {
+	if _, err := signed.UnpackPackedAs([]byte{0x12, 0x3A}, SignStrict); !errors.Is(err, ErrFormat) {
 		t.Error("strict decode rejects A")
 	}
 	if d, err := signed.UnpackPacked([]byte{0x12, 0x3A}); err != nil || d.Plain() != "123" {

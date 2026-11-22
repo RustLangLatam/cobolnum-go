@@ -22,7 +22,7 @@ type Pic struct {
 	Signed bool
 }
 
-// Validate reports a picture the runtime cannot honour. Zero, Store, StoreBinary
+// Validate reports a picture the runtime cannot honour. Zero, Store, StoreBinaryAs
 // and ParseDec never panic on an invalid picture: they return the invalid Dec{}
 // (and a size error / error), so a bad constant cannot crash a program.
 func (p Pic) Validate() error {
@@ -38,14 +38,19 @@ func (p Pic) Validate() error {
 // Dec is a value of a Pic. Invariant: |unscaled| < 10^Digits, and it is
 // non-negative when the Pic is unsigned. The zero Dec is invalid (Valid reports
 // false); use Pic.Zero. A COMP item stored under TRUNC(BIN) carries the widened
-// picture of its binary capacity (see StoreBinary), so the invariant holds too.
+// picture of its binary capacity (see StoreBinaryAs), so the invariant holds too;
+// Dec.Pic then returns the widened picture.
 type Dec struct {
 	pic Pic
 	u   *big.Int
 	// bin is the byte width of the binary item that produced the Dec (set by
-	// StoreBinaryAs); zero for every other Dec. It lets Binary encode a widened
-	// TRUNC(BIN) value at the width it was stored with.
+	// StoreBinaryAs and UnpackBinary); zero for every other Dec. It lets Binary
+	// encode a widened TRUNC(BIN) value at the width it was stored with.
 	bin int
+	// declared is the digit count of the picture the item was declared with, when
+	// TRUNC(BIN) widened pic; zero when pic is the declared picture. SetBinary
+	// stores into the declared picture, as a COBOL receiver would.
+	declared int
 }
 
 // Valid reports whether d was produced for a valid picture.
@@ -63,20 +68,36 @@ func (p Pic) Zero() Dec {
 // Pic returns the picture.
 func (d Dec) Pic() Pic { return d.pic }
 
-// Num returns the value as an exact intermediate.
+// Num returns the value as an exact intermediate. An invalid Dec (the zero Dec{},
+// or the result of a refused store) has no value: its Num is Invalid, never a
+// clean zero, so the failure travels into whatever expression uses it.
 func (d Dec) Num() Num {
+	if d.u == nil {
+		return Num{sizeErr: true, divZero: true, invalid: true}
+	}
 	ip := d.pic.Digits - d.pic.Scale
 	if ip < 0 {
 		ip = 0
 	}
-	if d.u == nil {
-		return Num{scale: d.pic.Scale, ip: ip, ipSet: true}
-	}
 	return Num{u: d.u, scale: d.pic.Scale, ip: ip, ipSet: true}
 }
 
-// Cmp compares by numeric value.
-func (d Dec) Cmp(o Dec) int { return d.Num().Cmp(o.Num()) }
+// Cmp compares by numeric value and returns -1, 0 or 1. An invalid Dec has no
+// value, so Cmp orders it instead of pretending it is zero: an invalid Dec is
+// less than every valid one, and two invalid Decs are equal. The order is total
+// and consistent, so sorting a slice that holds invalid Decs is well defined; use
+// Valid to tell them apart.
+func (d Dec) Cmp(o Dec) int {
+	switch {
+	case !d.Valid() && !o.Valid():
+		return 0
+	case !d.Valid():
+		return -1
+	case !o.Valid():
+		return 1
+	}
+	return d.Num().Cmp(o.Num())
+}
 
 // Store is the COBOL store rule: round (default: truncate) to the picture's
 // scale, then drop high-order digits that do not fit. sizeErr is true when a
@@ -165,41 +186,6 @@ const (
 	// the same as BIN: the compiler may skip the truncation.
 	TruncBIN
 )
-
-// StoreBinary stores into a COMP/BINARY item of size bytes (1, 2, 4 or 8). Under
-// TruncBIN the returned Dec carries the widened picture of the storage capacity
-// (a halfword unsigned item is 5 digits wide), so the Dec invariant holds;
-// out-of-capacity values and invalid arguments return the invalid Dec{} and a
-// size error.
-func (p Pic) StoreBinary(n Num, mode Rounding, size int, t TruncMode) (Dec, bool) {
-	if t == TruncSTD {
-		return p.Store(n, mode)
-	}
-	if p.Validate() != nil || n.divZero || (size != 1 && size != 2 && size != 4 && size != 8) {
-		return Dec{}, true
-	}
-	scaled, dropped := roundScale(n.unscaled(), n.scale, p.Scale, mode)
-	bits := uint(size*8 - 1)
-	if !p.Signed {
-		bits++
-	}
-	hi := new(big.Int).Lsh(bigOne, bits) // exclusive upper bound
-	lo := new(big.Int)
-	if p.Signed {
-		lo.Neg(hi)
-	}
-	if scaled.Cmp(lo) < 0 || scaled.Cmp(hi) >= 0 {
-		return Dec{}, true
-	}
-	wide := p
-	if d := numDigits(new(big.Int).Sub(hi, bigOne)); d > wide.Digits {
-		wide.Digits = d
-	}
-	if wide.Digits > MaxDigits { // an 8-byte item is 20 digits: always within range
-		return Dec{}, true
-	}
-	return Dec{pic: wide, u: scaled, bin: size}, n.sizeErr || (mode == Prohibited && dropped)
-}
 
 // ErrFormat is returned for malformed decimal text or bytes.
 var ErrFormat = errors.New("cobolnum: malformed numeric")

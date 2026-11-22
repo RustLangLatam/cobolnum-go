@@ -172,14 +172,14 @@ func ExamplePic_UnpackZonedAs() {
 }
 
 // PIC 9(4) COMP (a halfword) under TRUNC(STD) and TRUNC(BIN).
-func ExamplePic_StoreBinary() {
+func ExamplePic_StoreBinaryAs_trunc() {
 	pic := cobolnum.Pic{Digits: 4}
 	v := cobolnum.MustNum("12345")
 
-	std, se := pic.StoreBinary(v, cobolnum.Truncation, 2, cobolnum.TruncSTD)
+	std, se := pic.StoreBinaryAs(v, cobolnum.Truncation, cobolnum.BinaryFormat{})
 	fmt.Println("TRUNC(STD):", std.Plain(), se)
 
-	bin, se := pic.StoreBinary(v, cobolnum.Truncation, 2, cobolnum.TruncBIN)
+	bin, se := pic.StoreBinaryAs(v, cobolnum.Truncation, cobolnum.BinaryFormat{Trunc: cobolnum.TruncBIN})
 	fmt.Println("TRUNC(BIN):", bin.Plain(), se, bin.Pic().Digits)
 	// Output:
 	// TRUNC(STD): 2345 true

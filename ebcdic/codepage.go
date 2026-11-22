@@ -26,6 +26,7 @@ type UnmappableError struct {
 	Invalid bool // the input byte was not valid UTF-8
 }
 
+// Error describes the character, its byte offset and the CCSID.
 func (e *UnmappableError) Error() string {
 	if e.Invalid {
 		return fmt.Sprintf("ebcdic: invalid UTF-8 at byte %d (CCSID %d)", e.Offset, e.CCSID)

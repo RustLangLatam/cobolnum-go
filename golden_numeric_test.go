@@ -245,9 +245,9 @@ func intrinsicResult(c Ctx, fn string, a []Num) (Num, bool) {
 	case "MEAN":
 		return c.Mean(a...), true
 	case "ORD-MAX":
-		return FromInt64(int64(OrdMax(a...))), true
+		return OrdMax(a...), true
 	case "ORD-MIN":
-		return FromInt64(int64(OrdMin(a...))), true
+		return OrdMin(a...), true
 	}
 	return Num{}, false
 }

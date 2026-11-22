@@ -139,14 +139,14 @@ func (p Pic) wideBinary(w int) Pic {
 // value sets the size error and the returned Dec holds the value wrapped to the
 // width in two's complement, which is what GnuCOBOL stores when the statement has
 // no ON SIZE ERROR phrase (Verified). The Dec then carries a widened picture, as
-// StoreBinary's does. An unsigned item stores the absolute value. Use SetBinary
-// for the ON SIZE ERROR behaviour.
+// UnpackBinary's does. An unsigned item stores the absolute value. Use SetBinary
+// for the ON SIZE ERROR behaviour. This is the module's only binary store.
 //
 // An invalid picture, a width outside 1..8, more than 18 digits, or a zero
 // divisor result return the invalid Dec{} and a size error.
 func (p Pic) StoreBinaryAs(n Num, mode Rounding, f BinaryFormat) (Dec, bool) {
 	w := f.width(p)
-	if w == 0 || n.divZero {
+	if p.Validate() != nil || w == 0 || n.divZero {
 		return Dec{}, true
 	}
 	if f.Trunc == TruncSTD {
@@ -168,11 +168,15 @@ func (p Pic) StoreBinaryAs(n Num, mode Rounding, f BinaryFormat) (Dec, bool) {
 			scaled.Sub(scaled, span)
 		}
 	}
-	return Dec{pic: p.wideBinary(w), u: scaled, bin: w}, se
+	return Dec{pic: p.wideBinary(w), u: scaled, bin: w, declared: p.Digits}, se
 }
 
 // SetBinary is StoreBinaryAs with ON SIZE ERROR handling, like Dec.Set: a zero
-// divisor never stores, and with onSizeError a size error keeps d unchanged.
+// divisor never stores, and with onSizeError a size error keeps d unchanged. It
+// stores into the receiver's declared picture and keeps the width the receiver was
+// stored with (unless f.Size says otherwise), so SetBinary gives exactly what
+// StoreBinaryAs gives for that picture and width; under TRUNC(STD) a receiver
+// that TRUNC(BIN) widened is still truncated to its declared digits.
 func (d Dec) SetBinary(n Num, mode Rounding, f BinaryFormat, onSizeError bool) (Dec, bool) {
 	if n.divZero {
 		return d, true
@@ -180,7 +184,11 @@ func (d Dec) SetBinary(n Num, mode Rounding, f BinaryFormat, onSizeError bool) (
 	if f.Size == 0 && d.bin != 0 {
 		f.Size = d.bin // keep the width the receiver was stored with
 	}
-	v, se := d.pic.StoreBinaryAs(n, mode, f)
+	p := d.pic
+	if d.declared != 0 {
+		p.Digits = d.declared
+	}
+	v, se := p.StoreBinaryAs(n, mode, f)
 	if se && onSizeError {
 		return d, true
 	}
@@ -259,5 +267,5 @@ func (p Pic) UnpackBinary(b []byte, f BinaryFormat) (Dec, error) {
 		}
 		return Dec{pic: p, u: v, bin: w}, nil
 	}
-	return Dec{pic: p.wideBinary(w), u: v, bin: w}, nil
+	return Dec{pic: p.wideBinary(w), u: v, bin: w, declared: p.Digits}, nil
 }

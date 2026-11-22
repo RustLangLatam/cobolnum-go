@@ -18,8 +18,8 @@ func TestInvalidPicNeverPanics(t *testing.T) {
 		if d, se := p.Store(MustNum("1"), Truncation); d.Valid() || !se {
 			t.Errorf("%+v: Store must refuse", p)
 		}
-		if _, se := p.StoreBinary(MustNum("1"), Truncation, 2, TruncBIN); !se {
-			t.Errorf("%+v: StoreBinary must refuse", p)
+		if _, se := p.StoreBinaryAs(MustNum("1"), Truncation, BinaryFormat{Size: 2, Trunc: TruncBIN}); !se {
+			t.Errorf("%+v: StoreBinaryAs must refuse", p)
 		}
 		if _, _, err := p.ParseDec("1", Truncation); err == nil {
 			t.Errorf("%+v: ParseDec must refuse", p)
@@ -31,21 +31,21 @@ func TestInvalidPicNeverPanics(t *testing.T) {
 			t.Errorf("%+v: Divide must refuse", p)
 		}
 	}
-	if _, se := (Pic{Digits: 4}).StoreBinary(MustNum("1"), Truncation, 3, TruncBIN); !se {
-		t.Error("a 3-byte binary item does not exist")
+	if _, se := (Pic{Digits: 4}).StoreBinaryAs(MustNum("1"), Truncation, BinaryFormat{Size: 9, Trunc: TruncBIN}); !se {
+		t.Error("a 9-byte binary item does not exist")
 	}
 }
 
 func TestBinaryBINKeepsTheDecInvariant(t *testing.T) {
 	p := Pic{Digits: 4}
-	d, se := p.StoreBinary(MustNum("65535"), Truncation, 2, TruncBIN)
+	d, se := p.StoreBinaryAs(MustNum("65535"), Truncation, BinaryFormat{Size: 2, Trunc: TruncBIN})
 	if se || d.Plain() != "65535" || d.Pic().Digits != 5 {
 		t.Fatalf("got %s digits=%d se=%v", d.Plain(), d.Pic().Digits, se)
 	}
 	if got := d.Packed(); len(got) != 3 { // 5 digits + sign: 3 bytes, no panic
 		t.Fatalf("% X", got)
 	}
-	if d, se := (Pic{Digits: 18}).StoreBinary(MustNum("18446744073709551615"), Truncation, 8, TruncBIN); se || d.Pic().Digits != 20 {
+	if d, se := (Pic{Digits: 18}).StoreBinaryAs(MustNum("18446744073709551615"), Truncation, BinaryFormat{Size: 8, Trunc: TruncBIN}); se || d.Pic().Digits != 20 {
 		t.Fatalf("doubleword: %s %v", d.Plain(), se)
 	}
 }

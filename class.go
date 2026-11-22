@@ -19,7 +19,10 @@ package cobolnum
 type SignPolicy int
 
 const (
+	// SignLenient accepts every sign nibble or overpunch zone the IBM hardware
+	// reads (the zero value).
 	SignLenient SignPolicy = iota
+	// SignStrict accepts only the signs this module writes.
 	SignStrict
 )
 
@@ -32,8 +35,11 @@ const (
 	// evaluates garbage bytes to an arbitrary sign, which is not a fact worth
 	// copying).
 	ClassNotNumeric Class = iota
+	// ClassZero: a valid number equal to zero, including a negative zero.
 	ClassZero
+	// ClassPositive: a valid number greater than zero.
 	ClassPositive
+	// ClassNegative: a valid number less than zero.
 	ClassNegative
 )
 
@@ -62,7 +68,7 @@ func classOf(d Dec) Class {
 
 // ClassifyPacked runs the class tests on a COMP-3 image under pol.
 func (p Pic) ClassifyPacked(b []byte, pol SignPolicy) Class {
-	d, err := p.UnpackPackedWith(b, pol)
+	d, err := p.UnpackPackedAs(b, pol)
 	if err != nil {
 		return ClassNotNumeric
 	}

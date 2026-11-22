@@ -10,12 +10,20 @@ import (
 type Rounding int
 
 const (
+	// Truncation drops the low-order digits (the default store).
 	Truncation Rounding = iota
+	// NearestAwayFromZero rounds to the nearest value; a tie goes away from zero
+	// (plain ROUNDED, see Rounded).
 	NearestAwayFromZero
+	// AwayFromZero rounds any dropped non-zero digit up in magnitude.
 	AwayFromZero
+	// NearestEven rounds to the nearest value; a tie goes to the even neighbour.
 	NearestEven
+	// NearestTowardZero rounds to the nearest value; a tie goes toward zero.
 	NearestTowardZero
+	// TowardGreater rounds toward positive infinity (ROUNDED MODE TOWARD-GREATER).
 	TowardGreater
+	// TowardLesser rounds toward negative infinity (ROUNDED MODE TOWARD-LESSER).
 	TowardLesser
 	// Prohibited raises a size error when any non-zero digit would be dropped.
 	Prohibited
@@ -76,9 +84,18 @@ func (n Num) SizeError() bool { return n.sizeErr }
 // Such a value must not be stored: Dec.Set leaves the receiver unchanged.
 func (n Num) DivideByZero() bool { return n.divZero && !n.invalid }
 
-// Invalid reports whether the value came from an IBM-family Ctx used without Stmt
-// (the statement's dmax was never set). It is never stored and reported as a size
-// error: a missing dmax is a programming error, not a silent 0.
+// Invalid reports whether the value is the result of a programming error rather
+// than of the data. It is never stored and is reported as a size error, but it is
+// not DivideByZero. The sources of an invalid value are:
+//
+//   - an IBM-family Ctx (IBMExtend, IBMCompat, ILE, or a literal with Dialect IBM
+//     or IBMILE) used without Stmt, because the statement's dmax was never set;
+//   - a zero or unusable Ctx (Digits below 1, including the zero Ctx{});
+//   - Ctx.Pow with an irrational result (2 ** 0.5), which this module never
+//     approximates, or an exponent too fine to test;
+//   - Ctx.Sum, Ctx.Mean, Ctx.Range or Ctx.Median called without arguments;
+//   - Dec.Num of an invalid Dec (the zero Dec{}, or a Dec from a refused store);
+//   - any value derived from an invalid one: the flag is sticky, like SizeError.
 func (n Num) Invalid() bool { return n.invalid }
 
 // Sign returns -1, 0 or 1.
@@ -162,13 +179,19 @@ const (
 // Ctx bounds intermediate results. IBM Enterprise COBOL keeps 31 digits under
 // ARITH(EXTEND) and 30 under ARITH(COMPAT) (SC27-8714-03 p. 793); digits beyond
 // the limit are dropped from the low-order end (never rounded) and an overflow of
-// the integer part is a size error. Dmax is the statement's largest decimal-place
-// count (see Dmax and Stmt); only the IBM dialect uses it.
+// the integer part is a size error. The statement's dmax (see Dmax and Stmt) is set
+// only through Stmt; only the IBM dialect uses it.
+//
+// A Ctx is usable when Digits is at least 1 and, for the IBM family, Stmt has been
+// called. Any other Ctx, including the zero Ctx{}, is a programming error: every
+// operation under it returns an Invalid Num (never stored, never a silent size
+// error or a silent zero). Use GnuExtend, GnuCompat, IBMExtend, IBMCompat and ILE,
+// or set Digits and Dialect, and call Stmt for the IBM family.
 type Ctx struct {
 	Digits  int
 	Dialect Dialect
-	Dmax    int
-	stmt    bool // Stmt was called: Dmax is the statement's, not an unset zero
+	dmax    int  // the statement's dmax, set only by Stmt
+	stmt    bool // Stmt was called: dmax is the statement's, not an unset zero
 }
 
 var (
@@ -240,6 +263,9 @@ func flags(a, b Num) (sizeErr, divZero bool) {
 }
 
 func (c Ctx) add(a, b Num) Num {
+	if bad, ok := c.misuse(); ok {
+		return bad
+	}
 	if c.Dialect != Exact {
 		return c.ibmAddSub(a, b)
 	}
@@ -262,6 +288,9 @@ func abs(v int) int {
 func (c Ctx) Sub(a, b Num) Num { return c.Add(a, b.Neg()) }
 
 func (c Ctx) mul(a, b Num) Num {
+	if bad, ok := c.misuse(); ok {
+		return bad
+	}
 	if c.Dialect != Exact {
 		return c.ibmMul(a, b)
 	}
@@ -273,6 +302,9 @@ func (c Ctx) mul(a, b Num) Num {
 // yields a value flagged DivideByZero (and size error): it has no value and Set
 // never stores it.
 func (c Ctx) div(a, b Num) Num {
+	if bad, ok := c.misuse(); ok {
+		return bad
+	}
 	if c.Dialect != Exact {
 		return c.ibmDiv(a, b)
 	}

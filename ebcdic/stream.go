@@ -11,15 +11,18 @@ type reader struct {
 	cp  CodePage
 	r   io.Reader
 	in  []byte
-	out []byte // decoded bytes not yet handed to the caller
+	buf []byte // decoded bytes of the current chunk; its capacity is kept for reuse
+	out []byte // the part of buf not yet handed to the caller
 	err error
 }
 
 // NewReader returns a reader that decodes the EBCDIC stream r to UTF-8.
 func NewReader(cp CodePage, r io.Reader) io.Reader {
-	return &reader{cp: cp, r: r, in: make([]byte, chunk), out: make([]byte, 0, utf8.UTFMax*chunk)}
+	buf := make([]byte, 0, utf8.UTFMax*chunk)
+	return &reader{cp: cp, r: r, in: make([]byte, chunk), buf: buf, out: buf}
 }
 
+// Read decodes the next chunk of the underlying stream into p.
 func (d *reader) Read(p []byte) (int, error) {
 	for {
 		if len(d.out) > 0 {
@@ -39,9 +42,10 @@ func (d *reader) Read(p []byte) (int, error) {
 			continue
 		}
 		var err error
-		if d.out, err = d.cp.AppendDecode(d.out[:0], d.in[:n]); err != nil {
+		if d.buf, err = d.cp.AppendDecode(d.buf[:0], d.in[:n]); err != nil {
 			d.err = err
 		}
+		d.out = d.buf
 	}
 }
 

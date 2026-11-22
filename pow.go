@@ -34,18 +34,11 @@ const (
 
 // Pow returns base raised to exp under the context.
 func (c Ctx) Pow(base, exp Num) Num {
-	if bad, ok := c.powMisuse(); ok {
-		return bad
+	if bad, ok := c.misuse(); ok {
+		return inherit(bad, base, exp)
 	}
 	r := c.pow(base, exp)
 	return inherit(r, base, exp)
-}
-
-func (c Ctx) powMisuse() (Num, bool) {
-	if c.Dialect != Exact {
-		return c.misuse()
-	}
-	return Num{}, false
 }
 
 func (c Ctx) pow(base, exp Num) Num {
