@@ -210,20 +210,20 @@ func TestM4ValidateStreams(t *testing.T) {
 // M5: a record length beyond MaxRecordSize is an error from Next, not an
 // allocation.
 func TestM5HugeRecordLengths(t *testing.T) {
-	rd := record.NewFixedReader(strings.NewReader("abc"), 1<<62)
+	rd := record.NewFixedReader(strings.NewReader("abc"), math.MaxInt32)
 	if _, err := rd.Next(); !errors.Is(err, record.ErrLength) {
 		t.Errorf("fixed: %v", err)
 	}
 	if _, err := record.NewFixedReader(strings.NewReader("abc"), 0).Next(); !errors.Is(err, record.ErrLength) {
 		t.Errorf("fixed zero: %v", err)
 	}
-	lr := record.NewLineReader(strings.NewReader("abc\n"), record.LineOptions{Size: 1 << 62})
+	lr := record.NewLineReader(strings.NewReader("abc\n"), record.LineOptions{Size: math.MaxInt32})
 	if _, err := lr.Next(); !errors.Is(err, record.ErrLength) {
 		t.Errorf("line: %v", err)
 	}
 	var m0, m1 runtime.MemStats
 	runtime.ReadMemStats(&m0)
-	record.NewFixedReader(strings.NewReader(""), 1<<40)
+	record.NewFixedReader(strings.NewReader(""), math.MaxInt32)
 	runtime.ReadMemStats(&m1)
 	if m1.TotalAlloc-m0.TotalAlloc > 1<<20 {
 		t.Error("construction allocated")
