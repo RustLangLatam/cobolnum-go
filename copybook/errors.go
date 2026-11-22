@@ -7,6 +7,10 @@ import "fmt"
 const (
 	// MaxSource is the largest source accepted, in bytes.
 	MaxSource = 8 << 20
+	// MaxTokens is the largest number of tokens in one source or REPLACING
+	// operation. It bounds memory: a token takes about 50 bytes, so a hostile
+	// 8 MiB source of one-character words costs about 100 MB, not 1 GB.
+	MaxTokens = 1 << 20
 	// MaxTokenLen is the longest token (a word or a literal), in bytes.
 	MaxTokenLen = 4096
 	// MaxItems is the largest number of entries (data items, 66 and 88

@@ -71,6 +71,13 @@ func lexMode(src []byte, format Format, split bool) ([]token, error) {
 		return nil, &Error{Msg: "source larger than MaxSource"}
 	}
 	lx := &lexer{format: format, split: split}
+	// one allocation instead of repeated growth: a token is rarely shorter
+	// than 3 bytes with its separator
+	capHint := len(src)/3 + 16
+	if capHint > MaxTokens+1 {
+		capHint = MaxTokens + 1
+	}
+	lx.toks = make([]token, 0, capHint)
 	lineNo := 0
 	rest := string(src)
 	for len(rest) > 0 {
@@ -217,7 +224,7 @@ func (lx *lexer) scan(s string, no, base int, continuation bool) error {
 				return err
 			}
 		}
-		if len(lx.toks) > MaxSource/2 {
+		if len(lx.toks) > MaxTokens {
 			return errAt(no, base+i, "too many tokens")
 		}
 	}

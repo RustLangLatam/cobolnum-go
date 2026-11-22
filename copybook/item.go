@@ -30,6 +30,11 @@ type Options struct {
 	// PointerSize overrides the size of POINTER items: 0 means 4 for IBM
 	// and 8 for GnuCOBOL.
 	PointerSize int
+	// OmittedMinZero gives OCCURS n DEPENDING ON, written without TO, a
+	// minimum of 0 instead of 1. The Language Reference assumes 1 (ADR-023);
+	// real files often hold a count of 0. It is off by default, and does not
+	// change the TO form.
+	OmittedMinZero bool
 	// DecimalPointIsComma, Currency and CurrencySymbol are passed to
 	// edit.Parse for every PICTURE (SPECIAL-NAMES).
 	DecimalPointIsComma bool
@@ -108,6 +113,7 @@ const (
 
 // Literal is a value of a VALUE clause.
 type Literal struct {
+	// Kind says which of the fields below holds the value.
 	Kind LitKind
 	// Text is the content of a string literal (delimiters removed, doubled
 	// quotes folded), or the decoded bytes of a hex literal, or the
@@ -117,39 +123,52 @@ type Literal struct {
 	// Num is the value of a numeric literal.
 	Num cobolnum.Num
 	// All is the ALL form: the literal repeated to fill the item.
-	All       bool
+	All bool
+	// Line and Col are the position of the literal.
 	Line, Col int
 }
 
 // ValueRange is one value, or a THRU range, of a condition name.
 type ValueRange struct {
+	// From is the value, or the low end of a THRU range.
 	From Literal
+	// Thru is the high end of a THRU range, nil for a single value.
 	Thru *Literal
 }
 
 // Condition is a level 88 entry.
 type Condition struct {
-	Name      string
-	Values    []ValueRange
-	Parent    *Item
+	// Name is the condition name, in upper case.
+	Name string
+	// Values are the values and THRU ranges of the VALUE clause, in order.
+	Values []ValueRange
+	// Parent is the item the condition belongs to.
+	Parent *Item
+	// Line and Col are the position of the level number.
 	Line, Col int
 }
 
 // Key is an ASCENDING or DESCENDING KEY name of an OCCURS clause.
 type Key struct {
-	Name       string
+	// Name is the data name, in upper case.
+	Name string
+	// Descending is true for DESCENDING KEY.
 	Descending bool
 }
 
 // Occurs is an OCCURS clause. A fixed table has Min == Max and no DependingOn.
 type Occurs struct {
+	// Min and Max are the smallest and largest number of occurrences.
 	Min, Max int
 	// DependingOn is the reference of the ODO object, innermost name first
-	// ("COUNT", "OF", "REC" is stored as ["COUNT", "REC"]).
+	// ("COUNT", "OF", "REC" is stored as ["COUNT", "REC"]). It is nil for a
+	// fixed table.
 	DependingOn []string
 	// Object is the resolved ODO object, nil for a fixed table.
-	Object  *Item
-	Keys    []Key
+	Object *Item
+	// Keys are the ASCENDING and DESCENDING KEY names, in order.
+	Keys []Key
+	// Indexes are the INDEXED BY names, in order.
 	Indexes []string
 }
 
@@ -163,17 +182,27 @@ func (o *Occurs) Variable() bool { return o != nil && o.DependingOn != nil }
 // length of every OCCURS DEPENDING ON table. Offset is relative to the start
 // of the record (its level 01 or 77 item) and is that of the first occurrence.
 // Size is one occurrence; Total is Size times the maximum count.
+//
+// An Item, like the Layout that holds it, is immutable after Parse returns and
+// safe for concurrent reads. Callers must not change its fields.
 type Item struct {
-	Level  int
-	Name   string // upper case; empty for FILLER and unnamed items
+	// Level is the level number: 1 to 49, 66 or 77.
+	Level int
+	// Name is the data name in upper case; empty for FILLER and unnamed items.
+	Name string
+	// Filler is true for an item written as FILLER or with no name.
 	Filler bool
 	// Implicit marks the synthetic root that holds items of a copybook that
 	// has no level 01 entry.
-	Implicit  bool
+	Implicit bool
+	// Line and Col are the position of the level number in the source.
 	Line, Col int
 
-	Kind    Kind
-	Usage   Usage
+	// Kind is the class of the item and Usage its storage format. A group has
+	// Kind Group and the Usage it inherits for its children, if any.
+	Kind  Kind
+	Usage Usage
+	// Picture is the PICTURE string as written, without PIC or IS.
 	Picture string
 	// Edit is the parsed PICTURE of an elementary item (nil for groups,
 	// COMP-1, COMP-2, pointers, indexes and national items).
@@ -183,16 +212,27 @@ type Item struct {
 	Pic    cobolnum.Pic
 	HasPic bool
 
+	// SignLeading and SignSeparate are the SIGN clause: LEADING instead of
+	// TRAILING, and SEPARATE CHARACTER. Sync is SYNCHRONIZED, after
+	// inheritance. JustifiedRight and BlankWhenZero are the clauses of those
+	// names.
 	SignLeading, SignSeparate bool
 	Sync                      bool
 	JustifiedRight            bool
 	BlankWhenZero             bool
-	Value                     *Literal
+	// Value is the VALUE clause of a data item, nil if there is none.
+	Value *Literal
 
+	// Redefines is the item this one redefines, nil if none.
 	Redefines *Item
-	Occurs    *Occurs
-	Renames   *Renamed
+	// Occurs is the OCCURS clause, nil if none.
+	Occurs *Occurs
+	// Renames is the target of a level 66 entry, nil for other levels.
+	Renames *Renamed
 
+	// Parent is the enclosing group, nil for a root. Children are the
+	// subordinate items in source order. Conditions are the level 88 entries
+	// of the item.
 	Parent     *Item
 	Children   []*Item
 	Conditions []*Condition
@@ -202,6 +242,7 @@ type Item struct {
 	// for a root).
 	Root *Item
 
+	// Offset, Size and Total are described above.
 	Offset, Size, Total int
 	// Slack is the number of slack bytes the SYNCHRONIZED rule put before
 	// the item.
@@ -225,6 +266,7 @@ type Item struct {
 // Renamed is the target of a level 66 entry: From through Thru (Thru is nil
 // for a single item).
 type Renamed struct {
+	// From is the first item renamed; Thru the last, nil for a single item.
 	From, Thru *Item
 }
 
@@ -262,9 +304,12 @@ func (it *Item) Walk(fn func(*Item) bool) bool {
 	return true
 }
 
-// Layout is a parsed copybook: its records in source order.
+// Layout is a parsed copybook: its records in source order. A Layout and its
+// items are immutable after Parse and safe for concurrent reads.
 type Layout struct {
-	Roots   []*Item
+	// Roots are the level 01 and 77 items in source order.
+	Roots []*Item
+	// Options are the options Parse was called with.
 	Options Options
 }
 

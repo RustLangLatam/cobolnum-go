@@ -109,7 +109,35 @@ type compiled struct {
 	to   []token
 }
 
+// hasCommentOrDirective reports text that the lexer would drop: a "*>" outside
+// a literal, a line that starts with '*' or a line that starts with ">>".
+func hasCommentOrDirective(s string) bool {
+	for _, line := range strings.Split(s, "\n") {
+		if strings.HasPrefix(line, "*") || strings.HasPrefix(strings.TrimLeft(line, " \t"), ">>") {
+			return true
+		}
+		var q byte
+		for i := 0; i < len(line); i++ {
+			c := line[i]
+			switch {
+			case q != 0:
+				if c == q {
+					q = 0
+				}
+			case c == '"' || c == '\'':
+				q = c
+			case c == '*' && i+1 < len(line) && line[i+1] == '>':
+				return true
+			}
+		}
+	}
+	return false
+}
+
 func compile(r Replacement) (compiled, error) {
+	if hasCommentOrDirective(r.From) || hasCommentOrDirective(r.To) {
+		return compiled{}, &Error{Msg: "REPLACING text contains a comment or a compiler directive"}
+	}
 	// LEADING and TRAILING take one word, with its colons and parentheses.
 	split := r.Match == Whole
 	from, err := lexMode([]byte(r.From), Free, split)

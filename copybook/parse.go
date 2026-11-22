@@ -140,7 +140,7 @@ func (p *parser) parentFor(lvl int, t token) *Item {
 }
 
 func (p *parser) entry(s []token, lvl int, parent *Item) error {
-	e := &entryParser{toks: s, i: 1}
+	e := &entryParser{toks: s, i: 1, zeroMin: p.opt.OmittedMinZero}
 	it := &Item{Level: lvl, Line: s[0].line, Col: s[0].col}
 	if parent == nil && lvl >= 2 && lvl <= 49 {
 		if len(p.roots) == 0 || !p.roots[len(p.roots)-1].Implicit {
@@ -157,6 +157,9 @@ func (p *parser) entry(s []token, lvl int, parent *Item) error {
 	}
 	if err := e.clauses(it); err != nil {
 		return err
+	}
+	if (lvl == 1 || lvl == 77) && it.Occurs != nil {
+		return errAt(it.Line, it.Col, "OCCURS is not allowed on level %02d", lvl)
 	}
 	if lvl == 1 || lvl == 77 {
 		it.Root = it
@@ -181,8 +184,9 @@ func (p *parser) entry(s []token, lvl int, parent *Item) error {
 }
 
 type entryParser struct {
-	toks []token
-	i    int
+	toks    []token
+	i       int
+	zeroMin bool
 }
 
 func (e *entryParser) more() bool { return e.i < len(e.toks) }
@@ -441,7 +445,10 @@ func (e *entryParser) occurs(it *Item) error {
 		}
 		o.DependingOn = ref
 		if !to {
-			o.Min = 1 // OCCURS n DEPENDING ON: minimum assumed 1 (Chosen, ADR-023)
+			o.Min = 1 // OCCURS n DEPENDING ON: minimum assumed 1 (Documented, ADR-023)
+			if e.zeroMin {
+				o.Min = 0
+			}
 		}
 	} else if to {
 		return errAt(l, c, "OCCURS n TO m needs DEPENDING ON")
