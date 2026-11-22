@@ -25,16 +25,19 @@ const (
 type SignPlace int
 
 const (
-	SignTrailing SignPlace = iota // the default: the last digit (or byte)
-	SignLeading                   // the first digit (or byte)
+	// SignTrailing puts the sign on the last digit (or byte); the default.
+	SignTrailing SignPlace = iota
+	// SignLeading puts the sign on the first digit (or byte).
+	SignLeading
 )
 
 // ZonedFormat describes a USAGE DISPLAY numeric item.
 //
 // Decoding is strict by default (digits and the one allowed
 // sign form only). Leading spaces, which fixed-width files often carry in numeric
-// fields, decode as zeros ONLY when Lenient is set; a blank in any other position
-// is always an error.
+// fields, decode as zeros ONLY when Lenient is set and at least one digit follows
+// them; a blank in any other position is always an error, and so is a field of
+// nothing but blanks (spaces are not numeric, IS NUMERIC is false).
 type ZonedFormat struct {
 	Charset  Charset
 	Sign     SignPlace // SIGN IS LEADING / TRAILING
@@ -198,10 +201,11 @@ func (p Pic) UnpackZonedAs(b []byte, f ZonedFormat) (Dec, error) {
 		}
 	}
 	digits := make([]byte, len(b))
-	leading := f.Lenient
+	leading, blanks := f.Lenient, 0
 	for i, x := range b {
 		if leading && x == f.blank() && i != signAt {
 			digits[i] = '0'
+			blanks++
 			continue
 		}
 		leading = false
@@ -222,6 +226,9 @@ func (p Pic) UnpackZonedAs(b []byte, f ZonedFormat) (Dec, error) {
 			}
 		}
 		digits[i] = '0' + v
+	}
+	if blanks == len(b) { // spaces are not numeric: only leading blanks before a digit are
+		return Dec{}, fmt.Errorf("%w: zoned field is all blanks", ErrFormat)
 	}
 	u, _ := new(big.Int).SetString(string(digits), 10)
 	if neg {

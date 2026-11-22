@@ -35,13 +35,13 @@ All notable changes to this module are recorded here. The format follows
 - Codecs: COMP-3 (`Packed`, `UnpackPacked`), zoned DISPLAY in EBCDIC, ASCII
   and translated ASCII with every sign placement (`ZonedAs`,
   `UnpackZonedAs`), COMP/BINARY under TRUNC(STD) and TRUNC(BIN)
-  (`StoreBinary`), plain text (`ParseNum`, `ParseDec`, `Plain`).
+  (`StoreBinaryAs`), plain text (`ParseNum`, `ParseDec`, `Plain`).
 - 740 golden cases produced by GnuCOBOL 3.1.2 and 589 IBM expectations derived
   by an independent Python implementation of the Enterprise COBOL rules.
 - P scaling: `ParsePic` reads `9(3)PP`, `PPP999`, `SVPP9` and similar into a
   `Pic` whose `Digits` are the stored digits; `Pic.Picture` writes it back.
 - Binary items: `BinaryFormat`, `BinarySize`, `Pic.BinaryBytes`,
-  `Pic.StoreBinaryAs`, `Dec.SetBinary`, `Dec.Binary` and `Pic.UnpackBinary` for
+  `Pic.StoreBinaryAs`, `Dec.SetBinaryAs`, `Dec.BinaryAs` and `Pic.UnpackBinaryAs` for
   COMP, COMP-4, BINARY and COMP-5, big-endian and little-endian, with the
   GnuCOBOL 1-2-4-8, 2-4-8 and 1--8 width rules, TRUNC(STD) and TRUNC(BIN), and
   wrapped storage on overflow.
@@ -54,14 +54,40 @@ All notable changes to this module are recorded here. The format follows
 - COMP-1 and COMP-2: `FloatFormat` (IBM hexadecimal and IEEE 754, short and
   long, both byte orders), `DecodeFloat`, `DecodeFloatRounded` and
   `EncodeFloat`, exact and with no float arithmetic. `ErrSizeError`.
-- Class tests: `Pic.ClassifyPacked`, `Pic.ClassifyZoned`, `Class`, and the
+- Class tests: `Pic.ClassifyPackedAs`, `Pic.ClassifyZonedAs`, `Class`, and the
   explicit invalid-sign `SignPolicy` (`SignLenient`, `SignStrict`) also used by
-  `Pic.UnpackPackedWith` and `ZonedFormat.Policy`.
+  `Pic.UnpackPackedAs` and `ZonedFormat.Policy`.
 - 2,347 more GnuCOBOL 3.1.2 golden cases in nine `testdata/golden_*.jsonl`
   files, with their generator, and book pages, ADR-005 to ADR-008 and Example
   functions for each feature.
 
 ### Changed
 
-- `Dec` remembers the byte width of a binary store. `StoreBinary`, `Dec.Packed`
-  and every existing result are unchanged.
+- `Dec` remembers the byte width and the declared picture of a binary store.
+  `Dec.Packed` and every existing result are unchanged.
+- Pre-release API decisions (ADR-011), before the first tag: `Pic.StoreBinary`
+  is removed (use `StoreBinaryAs`); one `As` suffix for explicit formats and
+  policies: `UnpackPackedWith` is `UnpackPackedAs`, `SetBinary` is
+  `SetBinaryAs`, `Dec.Binary` is `BinaryAs`, `UnpackBinary` is
+  `UnpackBinaryAs`, `ClassifyPacked` is `ClassifyPackedAs`, `ClassifyZoned` is
+  `ClassifyZonedAs`; `Ctx.Dmax` is unexported (`Ctx.Stmt` sets it); `OrdMax` and
+  `OrdMin` return a `Num`.
+- `Dec.Num` of an invalid `Dec` is Invalid, `Dec.Cmp` orders an invalid `Dec`
+  before every valid one, and a zero `Ctx` makes every result Invalid. The
+  documentation of `Num.Invalid` lists every source.
+- Exported constants, `edit.Category.String` and `ebcdic.UnmappableError.Error`
+  are documented; the README file table lists every source file and its bounds
+  claim is exact.
+
+### Fixed
+
+- `Ctx.Pow`: an exponent near 2^62 overflowed a size check and never returned
+  (`4 ** 3000000000000000000.5`); every bound now divides. A base equal to 1 or
+  -1 by value (`1.0`, `-1.00`) takes the shortcut instead of a size error
+  (golden cases 155 to 164). `int(k)` is exact on 32-bit platforms.
+- `Max`, `Min`, `Median`, `OrdMax` and `OrdMin` lose no failure flag of an
+  argument they did not select.
+- `StoreBinaryAs` rejects an invalid picture; `SetBinaryAs` stores into the
+  declared picture of a TRUNC(BIN) receiver.
+- A lenient all-blank zoned field is no longer NUMERIC.
+- The `ebcdic` reader keeps the capacity of its output buffer.

@@ -40,10 +40,10 @@ A `SignPolicy` argument, with two values:
 - `SignStrict`: exactly what the encoder writes and what GnuCOBOL accepts for
   packed items. Verified.
 
-`Pic.UnpackPackedWith` and `ZonedFormat.Policy` carry the policy into
+`Pic.UnpackPackedAs` and `ZonedFormat.Policy` carry the policy into
 decoding. `Pic.UnpackPacked` stays lenient, so the public API is
-backward compatible. `Pic.ClassifyPacked(b, policy)` and
-`Pic.ClassifyZoned(b, f)` take it explicitly.
+backward compatible. `Pic.ClassifyPackedAs(b, policy)` and
+`Pic.ClassifyZonedAs(b, f)` take it explicitly.
 
 On bytes that are not a valid number, `IS POSITIVE`, `IS NEGATIVE` and `IS
 ZERO` are all false: the content has no sign to test (Chosen). A negative

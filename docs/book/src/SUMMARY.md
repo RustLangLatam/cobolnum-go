@@ -30,3 +30,4 @@
     - [ADR-008: Binary width and overflow](./architecture/decisions/ADR-008-binary-width-and-overflow.md)
     - [ADR-009: EBCDIC table provenance](./architecture/decisions/ADR-009-ebcdic-table-provenance.md)
     - [ADR-010: Edited MOVE follows GnuCOBOL where it is coherent](./architecture/decisions/ADR-010-edited-move-oracle.md)
+    - [ADR-011: API decisions frozen by v0.1.0](./architecture/decisions/ADR-011-pre-release-api-decisions.md)

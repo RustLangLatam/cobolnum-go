@@ -21,9 +21,9 @@ ctx := cobolnum.IBMExtend.Stmt(dmax)
 ```
 
 An IBM-family context that did not go through `Stmt` makes every result
-`Invalid`. An invalid result is a size error and never stores. A context
-literal with `Dmax` set but no `Stmt` call is invalid too. This guards
-against a silent dmax of 0 (Chosen).
+`Invalid`. An invalid result is a size error and never stores. `Stmt` is the only way to set the
+statement's dmax: the field is not exported, so a context literal cannot carry
+one. This guards against a silent dmax of 0 (Chosen).
 
 With ROUNDED, `Dmax` counts one extra decimal place per receiver (Chosen).
 The manual says one more place "might be carried for accuracy". Without it a

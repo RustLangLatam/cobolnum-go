@@ -21,6 +21,18 @@ import (
 // MEAN and MEDIAN do arithmetic, so they are methods of Ctx and follow its
 // dialect and digit limit.
 
+// withFlags ORs the failure flags (size error, zero divisor, invalid) of every
+// argument into r. A function that picks one of several Nums must still carry
+// the flags of the ones it did not pick, as the sticky-flag contract of Num says.
+func withFlags(r Num, args ...Num) Num {
+	for _, a := range args {
+		r.sizeErr = r.sizeErr || a.sizeErr
+		r.divZero = r.divZero || a.divZero
+		r.invalid = r.invalid || a.invalid
+	}
+	return r
+}
+
 // invalidArgs is the result of a function called without its required arguments.
 func invalidArgs() Num { return Num{sizeErr: true, invalid: true} }
 
@@ -91,6 +103,8 @@ func Rem(a, b Num) Num {
 }
 
 // Max is FUNCTION MAX: the greatest argument. With equal values the first wins.
+// The result carries the failure flags of every argument, not only of the one
+// selected.
 func Max(first Num, rest ...Num) Num {
 	m := first
 	for _, n := range rest {
@@ -98,10 +112,11 @@ func Max(first Num, rest ...Num) Num {
 			m = n
 		}
 	}
-	return m
+	return withFlags(withFlags(m, first), rest...)
 }
 
-// Min is FUNCTION MIN: the least argument. With equal values the first wins.
+// Min is FUNCTION MIN: the least argument. With equal values the first wins. Like
+// Max, the result carries the failure flags of every argument.
 func Min(first Num, rest ...Num) Num {
 	m := first
 	for _, n := range rest {
@@ -109,41 +124,44 @@ func Min(first Num, rest ...Num) Num {
 			m = n
 		}
 	}
-	return m
+	return withFlags(withFlags(m, first), rest...)
+}
+
+// ordOf is the 1-based position of the argument that wins under better (0 without
+// arguments), as a Num carrying the failure flags of every argument.
+func ordOf(args []Num, better func(n, best Num) bool) Num {
+	at := 0
+	for i, n := range args {
+		if i == 0 || better(n, args[at]) {
+			at = i
+		}
+	}
+	if len(args) == 0 {
+		return FromInt64(0)
+	}
+	return withFlags(FromInt64(int64(at+1)), args...)
 }
 
 // OrdMax is FUNCTION ORD-MAX: the 1-based position of the greatest argument, the
-// first one when values tie (Verified). It is 0 without arguments.
-func OrdMax(args ...Num) int {
-	at := 0
-	for i, n := range args {
-		if i == 0 || n.Cmp(args[at]) > 0 {
-			at = i
-		}
-	}
-	if len(args) == 0 {
-		return 0
-	}
-	return at + 1
+// first one when values tie (Verified). It is 0 without arguments. It returns a
+// Num so that the failure flags of the arguments reach the result.
+func OrdMax(args ...Num) Num {
+	return ordOf(args, func(n, best Num) bool { return n.Cmp(best) > 0 })
 }
 
 // OrdMin is FUNCTION ORD-MIN: the 1-based position of the least argument, the
-// first one when values tie (Verified). It is 0 without arguments.
-func OrdMin(args ...Num) int {
-	at := 0
-	for i, n := range args {
-		if i == 0 || n.Cmp(args[at]) < 0 {
-			at = i
-		}
-	}
-	if len(args) == 0 {
-		return 0
-	}
-	return at + 1
+// first one when values tie (Verified). It is 0 without arguments. It returns a
+// Num like OrdMax.
+func OrdMin(args ...Num) Num {
+	return ordOf(args, func(n, best Num) bool { return n.Cmp(best) < 0 })
 }
 
-// Sum is FUNCTION SUM under the context. Without arguments the result is Invalid.
+// Sum is FUNCTION SUM under the context. Without arguments the result is Invalid,
+// and so it is under an unusable context (see Ctx).
 func (c Ctx) Sum(args ...Num) Num {
+	if bad, ok := c.misuse(); ok {
+		return withFlags(bad, args...)
+	}
 	if len(args) == 0 {
 		return invalidArgs()
 	}
@@ -156,6 +174,9 @@ func (c Ctx) Sum(args ...Num) Num {
 
 // Range is FUNCTION RANGE: MAX - MIN under the context.
 func (c Ctx) Range(args ...Num) Num {
+	if bad, ok := c.misuse(); ok {
+		return withFlags(bad, args...)
+	}
 	if len(args) == 0 {
 		return invalidArgs()
 	}
@@ -166,6 +187,9 @@ func (c Ctx) Range(args ...Num) Num {
 // exact when the quotient is finite and truncated to the context's digits when it
 // is not (MEAN(1, 1, 2) with 38 digits is 1.333...3, Verified).
 func (c Ctx) Mean(args ...Num) Num {
+	if bad, ok := c.misuse(); ok {
+		return withFlags(bad, args...)
+	}
 	if len(args) == 0 {
 		return invalidArgs()
 	}
@@ -173,8 +197,12 @@ func (c Ctx) Mean(args ...Num) Num {
 }
 
 // Median is FUNCTION MEDIAN: the middle argument, or for an even count the mean
-// of the two middle ones (MEDIAN(1, 2, 3, 10) is 2.5, Verified).
+// of the two middle ones (MEDIAN(1, 2, 3, 10) is 2.5, Verified). The result
+// carries the failure flags of every argument, not only of the middle ones.
 func (c Ctx) Median(args ...Num) Num {
+	if bad, ok := c.misuse(); ok {
+		return withFlags(bad, args...)
+	}
 	if len(args) == 0 {
 		return invalidArgs()
 	}
@@ -182,7 +210,7 @@ func (c Ctx) Median(args ...Num) Num {
 	sort.SliceStable(s, func(i, j int) bool { return s[i].Cmp(s[j]) < 0 })
 	mid := len(s) / 2
 	if len(s)%2 == 1 {
-		return s[mid]
+		return withFlags(s[mid], args...)
 	}
-	return c.Div(c.Add(s[mid-1], s[mid]), FromInt64(2))
+	return withFlags(c.Div(c.Add(s[mid-1], s[mid]), FromInt64(2)), args...)
 }

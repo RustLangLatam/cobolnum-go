@@ -47,7 +47,7 @@ arithmetic.
 
 ## Consequences
 
-- Of 154 golden cases, 111 are exact and match GnuCOBOL; 42 are irrational or
+- Of 164 golden cases, 121 are exact and match GnuCOBOL; 42 are irrational or
   too large and are reported as failures here where GnuCOBOL printed an
   approximation; one is `0 ** 0`.
 - Code migrated from COBOL that relied on `x ** 0.5` for a non-square gets

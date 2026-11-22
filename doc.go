@@ -44,22 +44,24 @@
 // travels through every later operation, so one check at the store covers the
 // whole expression. A zero divisor ([Num.DivideByZero]) is also sticky and
 // never stores, with or without ON SIZE ERROR. A misused context
-// ([Num.Invalid]) behaves the same way. Invalid pictures never panic: they
-// yield an invalid [Dec] (see [Dec.Valid]) and a size error or an error.
+// (an IBM-family context without Stmt, or a zero [Ctx]) is [Num.Invalid], which
+// behaves the same way; the selection functions [Max], [Min], [OrdMax],
+// [OrdMin] and [Ctx.Median] keep the failure flags of every argument. Invalid
+// pictures never panic: they yield an invalid [Dec] (see [Dec.Valid]) and a size error or an error.
 //
 // # Codecs
 //
 // [Dec.Packed] and [Pic.UnpackPacked] encode and decode COMP-3 (packed
 // decimal). [Dec.ZonedAs] and [Pic.UnpackZonedAs] encode and decode USAGE
 // DISPLAY items in EBCDIC, ASCII or the ASCII rendering of EBCDIC overpunch
-// characters, with leading, trailing or separate signs. [Pic.StoreBinary]
+// characters, with leading, trailing or separate signs. [Pic.StoreBinaryAs]
 // stores into COMP/BINARY items under TRUNC(STD) or TRUNC(BIN). [ParseNum],
 // [Pic.ParseDec] and [Dec.Plain] read and write plain decimal text.
 //
 // # Numeric surface
 //
 // [ParsePic] reads pictures with P scaling positions. [BinaryFormat],
-// [Pic.StoreBinaryAs], [Dec.SetBinary], [Dec.Binary] and [Pic.UnpackBinary]
+// [Pic.StoreBinaryAs], [Dec.SetBinaryAs], [Dec.BinaryAs] and [Pic.UnpackBinaryAs]
 // cover COMP, COMP-4, BINARY and COMP-5 with the GnuCOBOL and IBM width rules,
 // TRUNC(STD) and TRUNC(BIN), and both byte orders. [Ctx.Pow] is the ** operator:
 // exact, or Invalid when the result is irrational. [Abs], [Mod], [Rem],
@@ -67,8 +69,17 @@
 // that are exact in fixed point; the transcendental and date functions are left
 // out on purpose. [DecodeFloat] and [EncodeFloat] convert COMP-1 and COMP-2 in
 // IBM hexadecimal or IEEE 754 form to and from exact decimals, with no float
-// arithmetic. [Pic.ClassifyPacked] and [Pic.ClassifyZoned] implement IS NUMERIC,
+// arithmetic. [Pic.ClassifyPackedAs] and [Pic.ClassifyZonedAs] implement IS NUMERIC,
 // POSITIVE, NEGATIVE and ZERO under an explicit [SignPolicy].
+//
+// # Naming
+//
+// A function that takes an explicit format or policy ends in As: [Dec.ZonedAs],
+// [Pic.UnpackZonedAs], [Pic.UnpackPackedAs], [Pic.StoreBinaryAs],
+// [Dec.SetBinaryAs], [Dec.BinaryAs], [Pic.UnpackBinaryAs], [Pic.ClassifyPackedAs]
+// and [Pic.ClassifyZonedAs]. The short forms [Dec.Zoned], [Pic.UnpackZoned] and
+// [Pic.UnpackPacked] exist only where the module's own written form is the
+// common default.
 //
 // # Scope
 //

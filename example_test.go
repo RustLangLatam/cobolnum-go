@@ -172,14 +172,14 @@ func ExamplePic_UnpackZonedAs() {
 }
 
 // PIC 9(4) COMP (a halfword) under TRUNC(STD) and TRUNC(BIN).
-func ExamplePic_StoreBinary() {
+func ExamplePic_StoreBinaryAs_trunc() {
 	pic := cobolnum.Pic{Digits: 4}
 	v := cobolnum.MustNum("12345")
 
-	std, se := pic.StoreBinary(v, cobolnum.Truncation, 2, cobolnum.TruncSTD)
+	std, se := pic.StoreBinaryAs(v, cobolnum.Truncation, cobolnum.BinaryFormat{})
 	fmt.Println("TRUNC(STD):", std.Plain(), se)
 
-	bin, se := pic.StoreBinary(v, cobolnum.Truncation, 2, cobolnum.TruncBIN)
+	bin, se := pic.StoreBinaryAs(v, cobolnum.Truncation, cobolnum.BinaryFormat{Trunc: cobolnum.TruncBIN})
 	fmt.Println("TRUNC(BIN):", bin.Plain(), se, bin.Pic().Digits)
 	// Output:
 	// TRUNC(STD): 2345 true
@@ -212,17 +212,17 @@ func ExamplePic_StoreBinaryAs() {
 	pic := cobolnum.Pic{Digits: 4}
 	comp5 := cobolnum.BinaryFormat{Trunc: cobolnum.TruncBIN, Little: true}
 	v, sizeErr := pic.StoreBinaryAs(cobolnum.MustNum("70000"), cobolnum.Truncation, comp5)
-	raw, _ := v.Binary(comp5)
+	raw, _ := v.BinaryAs(comp5)
 	fmt.Printf("%s %v % X\n", v.Plain(), sizeErr, raw)
 	// Output: 4464 true 70 11
 }
 
-func ExampleDec_Binary() {
+func ExampleDec_BinaryAs() {
 	pic := cobolnum.Pic{Digits: 9, Scale: 2, Signed: true}
 	v, _, _ := pic.ParseDec("-1234.56", cobolnum.Truncation)
-	be, _ := v.Binary(cobolnum.BinaryFormat{})
+	be, _ := v.BinaryAs(cobolnum.BinaryFormat{})
 	fmt.Printf("% X\n", be)
-	back, _ := pic.UnpackBinary(be, cobolnum.BinaryFormat{})
+	back, _ := pic.UnpackBinaryAs(be, cobolnum.BinaryFormat{})
 	fmt.Println(back.Plain())
 	// Output:
 	// FF FE 1D C0
@@ -303,10 +303,10 @@ func ExampleEncodeFloat() {
 
 // IS NUMERIC on a signed COMP-3 item: only the sign nibbles C and D pass under
 // SignStrict; F is the unsigned sign.
-func ExamplePic_ClassifyPacked() {
+func ExamplePic_ClassifyPackedAs() {
 	pic := cobolnum.Pic{Digits: 3, Signed: true}
 	for _, raw := range [][]byte{{0x12, 0x3C}, {0x12, 0x3D}, {0x12, 0x3F}, {0x00, 0x0D}} {
-		c := pic.ClassifyPacked(raw, cobolnum.SignStrict)
+		c := pic.ClassifyPackedAs(raw, cobolnum.SignStrict)
 		fmt.Println(c.Numeric(), c.Positive(), c.Negative(), c.Zero())
 	}
 	// Output:
@@ -314,4 +314,37 @@ func ExamplePic_ClassifyPacked() {
 	// true false true false
 	// false false false false
 	// true false false true
+}
+
+// MAX, MIN and the other selection functions keep the failure of every argument,
+// not only of the one they pick.
+func ExampleMax_failureFlags() {
+	overflow := cobolnum.GnuExtend.Pow(cobolnum.FromInt64(10), cobolnum.FromInt64(40))
+	m := cobolnum.Max(cobolnum.FromInt64(5), overflow, cobolnum.FromInt64(9))
+	fmt.Println(m.SizeError(), cobolnum.OrdMax(cobolnum.FromInt64(5), overflow).SizeError())
+	// Output: true true
+}
+
+// A Ctx must carry digits: the zero Ctx is a programming error and every result
+// under it is Invalid, never a silent size error.
+func ExampleCtx_zero() {
+	r := cobolnum.Ctx{}.Add(cobolnum.FromInt64(1), cobolnum.FromInt64(2))
+	fmt.Println(r.Invalid(), r.SizeError(), r.DivideByZero())
+	// Output: true true false
+}
+
+// An invalid Dec has no value: its Num is Invalid and Cmp orders it before every
+// valid Dec instead of treating it as zero.
+func ExampleDec_Cmp_invalid() {
+	var none cobolnum.Dec
+	zero := cobolnum.Pic{Digits: 3}.Zero()
+	fmt.Println(none.Num().Invalid(), none.Cmp(zero), zero.Cmp(none), none.Cmp(none))
+	// Output: true -1 1 0
+}
+
+// A base that equals 1 or -1 by value takes the shortcut however it is written.
+func ExampleCtx_Pow_unitBase() {
+	r := cobolnum.GnuExtend.Pow(cobolnum.MustNum("-1.00"), cobolnum.MustNum("100001"))
+	fmt.Println(r.SizeError(), r.Cmp(cobolnum.FromInt64(-1)))
+	// Output: false 0
 }

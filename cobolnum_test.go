@@ -250,24 +250,24 @@ func TestParseNumRejectsNonDecimalText(t *testing.T) {
 	}
 }
 
-func TestStoreBinary(t *testing.T) {
+func TestStoreBinaryAs(t *testing.T) {
 	p := Pic{Digits: 4}
 	// TRUNC(STD): PIC 9(4) COMP 12345 -> 2345 (GnuCOBOL-verified).
-	if d, se := p.StoreBinary(MustNum("12345"), Truncation, 2, TruncSTD); d.Plain() != "2345" || !se {
+	if d, se := p.StoreBinaryAs(MustNum("12345"), Truncation, BinaryFormat{Size: 2, Trunc: TruncSTD}); d.Plain() != "2345" || !se {
 		t.Fatalf("STD %s %v", d.Plain(), se)
 	}
 	// TRUNC(BIN): the halfword holds up to 65535.
-	if d, se := p.StoreBinary(MustNum("12345"), Truncation, 2, TruncBIN); d.Plain() != "12345" || se {
+	if d, se := p.StoreBinaryAs(MustNum("12345"), Truncation, BinaryFormat{Size: 2, Trunc: TruncBIN}); d.Plain() != "12345" || se {
 		t.Fatalf("BIN %s %v", d.Plain(), se)
 	}
-	if _, se := p.StoreBinary(MustNum("65536"), Truncation, 2, TruncBIN); !se {
+	if _, se := p.StoreBinaryAs(MustNum("65536"), Truncation, BinaryFormat{Size: 2, Trunc: TruncBIN}); !se {
 		t.Fatal("beyond the halfword must be a size error")
 	}
 	s := Pic{Digits: 4, Signed: true}
-	if _, se := s.StoreBinary(MustNum("-32768"), Truncation, 2, TruncBIN); se {
+	if _, se := s.StoreBinaryAs(MustNum("-32768"), Truncation, BinaryFormat{Size: 2, Trunc: TruncBIN}); se {
 		t.Fatal("-32768 fits a signed halfword")
 	}
-	if _, se := s.StoreBinary(MustNum("32768"), Truncation, 2, TruncBIN); !se {
+	if _, se := s.StoreBinaryAs(MustNum("32768"), Truncation, BinaryFormat{Size: 2, Trunc: TruncBIN}); !se {
 		t.Fatal("32768 does not fit a signed halfword")
 	}
 }

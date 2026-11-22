@@ -115,7 +115,7 @@ func TestGoldenPScale(t *testing.T) {
 			img = d.Packed()
 		case "COMP":
 			var err error
-			if img, err = d.Binary(BinaryFormat{}); err != nil {
+			if img, err = d.BinaryAs(BinaryFormat{}); err != nil {
 				t.Fatalf("case %d: %v", c.ID, err)
 			}
 		default:
@@ -143,8 +143,8 @@ func TestGoldenBinaryStore(t *testing.T) {
 		if se0 {
 			t.Fatalf("case %d: initial value %s does not fit", c.ID, c.Init)
 		}
-		nd, se := old.SetBinary(MustNum(c.Args[0]), goldenModes[c.Mode], f, c.SE)
-		img, err := nd.Binary(f)
+		nd, se := old.SetBinaryAs(MustNum(c.Args[0]), goldenModes[c.Mode], f, c.SE)
+		img, err := nd.BinaryAs(f)
 		if err != nil {
 			t.Fatalf("case %d: %v", c.ID, err)
 		}
@@ -165,7 +165,7 @@ func TestGoldenBinaryDecode(t *testing.T) {
 		if err != nil {
 			t.Fatalf("case %d: %v", c.ID, err)
 		}
-		d, err := p.UnpackBinary(hexToBytes(c.Args[0]), binaryFormatFor(c))
+		d, err := p.UnpackBinaryAs(hexToBytes(c.Args[0]), binaryFormatFor(c))
 		if err != nil {
 			t.Errorf("case %d %s %s %s %s: %v", c.ID, c.Flags, c.Usage, c.Pic, c.Args[0], err)
 			continue
@@ -245,9 +245,9 @@ func intrinsicResult(c Ctx, fn string, a []Num) (Num, bool) {
 	case "MEAN":
 		return c.Mean(a...), true
 	case "ORD-MAX":
-		return FromInt64(int64(OrdMax(a...))), true
+		return OrdMax(a...), true
 	case "ORD-MIN":
-		return FromInt64(int64(OrdMin(a...))), true
+		return OrdMin(a...), true
 	}
 	return Num{}, false
 }
@@ -389,10 +389,10 @@ func TestGoldenClass(t *testing.T) {
 		var got Class
 		if c.Usage == "COMP-3" {
 			packed++
-			got = p.ClassifyPacked(raw, SignStrict)
+			got = p.ClassifyPackedAs(raw, SignStrict)
 		} else {
 			zoned++
-			got = p.ClassifyZoned(raw, f)
+			got = p.ClassifyZonedAs(raw, f)
 		}
 		want := strings.TrimRight(c.Want, " ")
 		if want[0] == 'x' {

@@ -21,11 +21,17 @@ import (
 type FloatFormat int
 
 const (
+	// HFPShort is IBM hexadecimal floating point, 4 bytes (COMP-1 on z/OS).
 	HFPShort FloatFormat = iota
+	// HFPLong is IBM hexadecimal floating point, 8 bytes (COMP-2 on z/OS).
 	HFPLong
+	// IEEE32BE is IEEE 754 binary32, big-endian.
 	IEEE32BE
+	// IEEE32LE is IEEE 754 binary32, little-endian (COMP-1 under GnuCOBOL on x86).
 	IEEE32LE
+	// IEEE64BE is IEEE 754 binary64, big-endian.
 	IEEE64BE
+	// IEEE64LE is IEEE 754 binary64, little-endian (COMP-2 under GnuCOBOL on x86).
 	IEEE64LE
 )
 

@@ -28,6 +28,10 @@ Manuals: *Enterprise COBOL for z/OS 6.4 Programming Guide*, SC27-8714-03
 | DIVIDE REMAINDER: quotient truncated, remainder from the signed quotient | GnuCOBOL | Verified | 75 golden cases |
 | DIVIDE REMAINDER with a quotient size error: zero remainder, receivers kept | this module | Chosen | GnuCOBOL stores a remainder here; the column is masked |
 | An invalid picture never panics | this module | Chosen | `TestInvalidPicNeverPanics` |
+| A zero or unusable `Ctx` gives Invalid results | this module | Chosen | `TestZeroCtxIsInvalid` |
+| `Dec.Num` of an invalid `Dec` is Invalid; `Dec.Cmp` orders it first | this module | Chosen | `TestInvalidDecNumIsInvalid`, `TestInvalidDecCmpIsATotalOrder` |
+| Selection functions keep the flags of every argument | this module | Chosen | `TestSelectionFunctionsKeepArgumentFlags` |
+| A lenient all-blank zoned field is not numeric | GnuCOBOL IS NUMERIC on spaces | Chosen | `TestLenientZonedBlankFieldIsNotNumeric` |
 
 ## GnuCOBOL dialect (`Exact`)
 
@@ -74,8 +78,8 @@ Manuals: *Enterprise COBOL for z/OS 6.4 Programming Guide*, SC27-8714-03
 | ASCII translated overpunch `{` `A`-`I`, `}` `J`-`R` | this module | Chosen | `TestZonedFormats` |
 | Leading and separate signs | this module | Chosen | `TestZonedFormats` |
 | Strict decoding; leading blanks only with `Lenient` | this module | Chosen | `TestZonedStrictByDefaultLenientOnRequest` |
-| COMP store truncates to the picture (TRUNC(STD)) | GnuCOBOL | Verified | 21 golden cases, `TestStoreBinary` |
-| TRUNC(BIN) uses the binary capacity | this module | Chosen | `TestStoreBinary`, `TestBinaryBINKeepsTheDecInvariant` |
+| COMP store truncates to the picture (TRUNC(STD)) | GnuCOBOL | Verified | 21 golden cases, `TestStoreBinaryAs` |
+| TRUNC(BIN) uses the binary capacity | this module | Chosen | `TestStoreBinaryAs`, `TestBinaryBINKeepsTheDecInvariant` |
 | TRUNC(OPT) is modelled as TRUNC(BIN) | this module | Chosen | `TruncBIN` doc comment |
 
 ## P scaling
@@ -100,15 +104,17 @@ Manuals: *Enterprise COBOL for z/OS 6.4 Programming Guide*, SC27-8714-03
 | An unsigned item stores the absolute value | GnuCOBOL | Verified | golden cases |
 | COMP-5 is 1-2-4-8 whatever `binary-size` says | GnuCOBOL | Verified | golden cases |
 | Little-endian COMP-5, big-endian COMP | GnuCOBOL on x86 | Verified | golden cases |
-| `UnpackBinary` under TRUNC(STD) refuses a value beyond the picture | this module | Chosen | `TestBinaryErrors` |
+| `UnpackBinaryAs` under TRUNC(STD) refuses a value beyond the picture | this module | Chosen | `TestBinaryErrors` |
 | IBM TRUNC(OPT) behaves as TRUNC(BIN) | this module | Chosen | `TruncMode` |
 
 ## Exponentiation
 
 | Rule | Source | Status | Evidence |
 |---|---|---|---|
-| Integer exponents are exact; negative is 1 over the power | GnuCOBOL | Verified | 154 golden cases |
+| Integer exponents are exact; negative is 1 over the power | GnuCOBOL | Verified | 164 golden cases |
 | `0 ** 0` is 1 with the size error; `0 ** x` is 0 | GnuCOBOL | Verified | golden cases |
+| A base equal to +-1 by value (`1.0`, `-1.00`) is 1 or -1 for any exponent, never a size error | GnuCOBOL | Verified | golden cases 155 to 164, `TestPowUnitBaseWrittenWithDecimals` |
+| An exponent too large to compute is a size error, never a hang | this module | Chosen | `TestPowHugeFractionalExponentIsBounded`, `TestPowNegativeScaleBaseHugeExponent` (also under GOARCH=386) |
 | Negative base with a fractional exponent is a size error | GnuCOBOL | Verified | golden cases |
 | A fractional exponent gives the exact result when one exists | GnuCOBOL | Verified | 111 exact cases |
 | A fractional exponent without an exact result is Invalid | this module | Chosen | GnuCOBOL approximates; 42 cases differ by design |

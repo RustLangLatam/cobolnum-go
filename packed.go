@@ -66,11 +66,11 @@ func (d Dec) Packed() []byte {
 // unsigned picture accepts only F and C, so a corrupt or negative image is not
 // silently read as an amount (A and E are alternate plus signs that IBM accepts on
 // input of a signed item; there is no reason to take them for an unsigned one).
-func (p Pic) UnpackPacked(b []byte) (Dec, error) { return p.UnpackPackedWith(b, SignLenient) }
+func (p Pic) UnpackPacked(b []byte) (Dec, error) { return p.UnpackPackedAs(b, SignLenient) }
 
-// UnpackPackedWith is UnpackPacked under an explicit invalid-sign policy (see
+// UnpackPackedAs is UnpackPacked under an explicit invalid-sign policy (see
 // SignPolicy).
-func (p Pic) UnpackPackedWith(b []byte, pol SignPolicy) (Dec, error) {
+func (p Pic) UnpackPackedAs(b []byte, pol SignPolicy) (Dec, error) {
 	if err := p.Validate(); err != nil {
 		return Dec{}, err
 	}
