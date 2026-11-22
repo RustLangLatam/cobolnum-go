@@ -69,9 +69,28 @@ got, se := recv.Set(expr, cobolnum.Truncation, false)    // recv unchanged, se t
 
 ## Invalid contexts
 
-An IBM-family `Ctx` used without `Stmt` returns `Invalid()` results. They
-are size errors, are not zero divisors, propagate through every operation of
-every dialect, and never store (`TestInvalidPropagatesThroughEveryOperation`).
+An `Invalid()` result is a programming error, not a data error. It is a size
+error, is not a zero divisor, propagates through every operation of every
+dialect, and never stores (`TestInvalidPropagatesThroughEveryOperation`). The
+sources are:
+
+- an IBM-family `Ctx` used without `Stmt`;
+- a zero or unusable `Ctx`: `Digits` below 1, including `Ctx{}`
+  (`TestZeroCtxIsInvalid`). It is not read as a 0-digit limit that turns every
+  result into a silent size error;
+- `Ctx.Pow` with an irrational result;
+- `Ctx.Sum`, `Mean`, `Range` or `Median` without arguments;
+- `Dec.Num` of an invalid `Dec` (`TestInvalidDecNumIsInvalid`);
+- any value derived from an invalid one.
+
+`Dec.Cmp` never treats an invalid `Dec` as zero: it orders it before every valid
+`Dec`, and two invalid `Dec`s are equal (`TestInvalidDecCmpIsATotalOrder`).
+
+The selection functions `Max`, `Min`, `OrdMax`, `OrdMin`, `Median`, `Range` and
+`Sum` OR the size-error, divide-by-zero and invalid flags of every argument into
+the result, not only of the argument they pick
+(`TestSelectionFunctionsKeepArgumentFlags`). `OrdMax` and `OrdMin` return a `Num`
+for that reason.
 
 ## DIVIDE ... REMAINDER
 

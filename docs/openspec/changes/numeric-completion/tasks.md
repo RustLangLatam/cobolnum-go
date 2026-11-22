@@ -4,8 +4,8 @@ Every task was done test first: the GnuCOBOL generator and replay or the unit
 test failed before the code existed.
 
 - [x] 1. P scaling: `ParsePic`, `Pic.Picture`, tests, 160 golden cases
-- [x] 2. Binary codecs: `BinaryFormat`, `StoreBinaryAs`, `SetBinary`, `Binary`,
-      `UnpackBinary`, `BinaryBytes`; 550 golden cases under five cobc flag sets
+- [x] 2. Binary codecs: `BinaryFormat`, `StoreBinaryAs`, `SetBinaryAs`, `BinaryAs`,
+      `UnpackBinaryAs`, `BinaryBytes`; 550 golden cases under five cobc flag sets
 - [x] 3. `Ctx.Pow` for the Exact, IBM and ILE contexts; 154 golden cases
 - [x] 4. Intrinsic functions and the NUMVAL family; 826 golden cases
 - [x] 5. COMP-1 and COMP-2: HFP and IEEE decode and encode; 408 golden cases,

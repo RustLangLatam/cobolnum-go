@@ -4,14 +4,14 @@
 of packed and zoned items.
 
 ```go
-c := pic.ClassifyPacked(raw, cobolnum.SignStrict)
+c := pic.ClassifyPackedAs(raw, cobolnum.SignStrict)
 c.Numeric()  // IS NUMERIC
 c.Positive() // IS POSITIVE
 c.Negative() // IS NEGATIVE
 c.Zero()     // IS ZERO
 ```
 
-`Pic.ClassifyPacked(b, policy)` takes a COMP-3 image. `Pic.ClassifyZoned(b, f)`
+`Pic.ClassifyPackedAs(b, policy)` takes a COMP-3 image. `Pic.ClassifyZonedAs(b, f)`
 takes a USAGE DISPLAY image and a `ZonedFormat`, whose `Policy` field is the
 policy. The result is a `Class`: `ClassNotNumeric`, `ClassZero`,
 `ClassPositive` or `ClassNegative`.
@@ -59,6 +59,6 @@ For zoned items:
   `SignLenient` also accepts `A`, `E`, `F` (plus) and `B` (minus). **Chosen**;
   not run on a mainframe.
 
-The policy applies to decoding as well: `Pic.UnpackPackedWith(b, policy)` and
+The policy applies to decoding as well: `Pic.UnpackPackedAs(b, policy)` and
 the `Policy` field of the `ZonedFormat` given to `UnpackZonedAs` make
 decoding strict, so untrusted data is not read as an amount.

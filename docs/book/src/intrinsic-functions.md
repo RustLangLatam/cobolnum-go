@@ -13,7 +13,7 @@ arithmetic are methods of `Ctx`, so they follow its dialect and digit limit.
 | `MOD` | `Mod` | `a - b * INTEGER(a / b)`, the sign of `b` |
 | `REM` | `Rem` | `a - b * INTEGER-PART(a / b)`, the sign of `a` |
 | `MAX`, `MIN` | `Max`, `Min` | the first of equal values |
-| `ORD-MAX`, `ORD-MIN` | `OrdMax`, `OrdMin` | 1-based position, the first on ties |
+| `ORD-MAX`, `ORD-MIN` | `OrdMax`, `OrdMin` | 1-based position as a `Num`, the first on ties |
 | `SUM` | `Ctx.Sum` | |
 | `RANGE` | `Ctx.Range` | `MAX - MIN` |
 | `MEAN` | `Ctx.Mean` | `SUM / count`, a division under the context |
@@ -27,7 +27,11 @@ arithmetic are methods of `Ctx`, so they follow its dialect and digit limit.
 divisor returns a value flagged `DivideByZero`; GnuCOBOL 3.1.2 returns 0.
 That difference is **Chosen**, and no golden case has a zero divisor. A
 function called without arguments returns an Invalid `Num` (or 0 for the
-ordinal functions). Failure flags of the arguments travel to the result.
+ordinal functions). The failure flags (size error, zero divisor, invalid) of
+every argument travel to the result of `Max`, `Min`, `OrdMax`, `OrdMin`,
+`Median`, `Range`, `Sum` and `Mean`, including the arguments that were not
+selected. That is why `OrdMax` and `OrdMin` return a `Num` and not an `int`.
+Under a zero `Ctx` they are Invalid, like every other operation.
 
 `MEAN(1, 1, 2)` under `Ctx{Digits: 38}` is `1.3333...` with 38 digits, as in
 GnuCOBOL; under `GnuExtend` it has 31.

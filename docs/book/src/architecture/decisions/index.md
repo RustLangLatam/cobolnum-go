@@ -12,3 +12,4 @@
 | [ADR-008](./ADR-008-binary-width-and-overflow.md) | Binary width is a rule, and TRUNC(BIN) overflow wraps | accepted |
 | [ADR-009](./ADR-009-ebcdic-table-provenance.md) | EBCDIC table provenance and zero dependencies | accepted |
 | [ADR-010](./ADR-010-edited-move-oracle.md) | Edited MOVE follows GnuCOBOL where it is coherent | accepted |
+| [ADR-011](./ADR-011-pre-release-api-decisions.md) | API decisions frozen by v0.1.0 | accepted |
