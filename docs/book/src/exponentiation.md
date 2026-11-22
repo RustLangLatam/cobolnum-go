@@ -23,7 +23,7 @@ finite decimal is truncated like any quotient (`9 ** -0.5` is 0.3333...).
 When no exact result exists (`2 ** 0.5`), GnuCOBOL 3.1.2 computes an
 approximation with multiple-precision floating point and truncates it into the
 receiver. This module does not approximate, so it returns `Invalid`. That is a
-deliberate difference, recorded in ADR-007. Of the 154 golden cases, 111 have
+deliberate difference, recorded in ADR-007. Of the 164 golden cases, 121 have
 exact results and match; 42 are irrational or too large, and the test checks
 that this module reports Invalid (a failure, never a wrong number) where
 GnuCOBOL printed an approximation or a size error; one is `0 ** 0`.
@@ -51,5 +51,10 @@ non-exponent operands to `Dmax`.
 ## Guards
 
 An exact power with more than 16384 bits, a scale beyond 4096, or an exponent
-beyond 2^40 is a size error without being computed. `1 ** n` and `(-1) ** n`
-are computed from the parity of n.
+beyond 2^40 is a size error without being computed. Every bound divides rather
+than multiplies, so a huge exponent such as `4 ** 3000000000000000000.5` returns
+a size error at once instead of overflowing the check.
+
+A base equal to 1 or -1 **by value** (`1`, `1.0`, `1.00`, `-1.00`) is computed
+from the parity of n for an integer exponent, and `1 ** x` is 1 for a fractional
+one, whatever the written scale. GnuCOBOL agrees (golden cases 155 to 164).

@@ -126,3 +126,28 @@ func TestPassThroughStreams(t *testing.T) {
 		t.Error("reader")
 	}
 }
+
+// Review LOW: the reader dropped the front of its output buffer on every drain,
+// so the capacity shrank and a long stream reallocated again and again.
+func TestReaderReusesItsBuffer(t *testing.T) {
+	cp := page(t, 37)
+	src := bytes.Repeat([]byte{0xC1}, 4096*200) // 200 chunks of input
+	buf := make([]byte, 64)
+	allocs := testing.AllocsPerRun(3, func() {
+		r := ebcdic.NewReader(cp, bytes.NewReader(src))
+		total := 0
+		for {
+			n, err := r.Read(buf)
+			total += n
+			if err != nil {
+				break
+			}
+		}
+		if total != len(src) {
+			t.Fatalf("read %d bytes, want %d", total, len(src))
+		}
+	})
+	if allocs > 10 { // the reader, bytes.Reader and the two buffers; not one per chunk
+		t.Errorf("%v allocations for a 200-chunk stream", allocs)
+	}
+}

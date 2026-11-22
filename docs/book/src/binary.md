@@ -1,7 +1,7 @@
 # Binary items (COMP, COMP-4, BINARY, COMP-5)
 
-`StoreBinaryAs` stores a value into a binary item, `Dec.Binary` writes its
-bytes, and `Pic.UnpackBinary` reads them back. `BinaryFormat` describes the
+`StoreBinaryAs` stores a value into a binary item, `Dec.BinaryAs` writes its
+bytes, and `Pic.UnpackBinaryAs` reads them back. `BinaryFormat` describes the
 item.
 
 ```go
@@ -46,23 +46,26 @@ When the value does not fit the width under `TruncBIN`, the size-error
 condition is raised and the stored value wraps in two's complement, as
 GnuCOBOL does when the statement has no ON SIZE ERROR phrase: 70000 into a
 2-byte unsigned item stores 4464. With ON SIZE ERROR the receiver is kept.
-`Dec.SetBinary` does both, like `Dec.Set` does for DISPLAY items. An unsigned
+`Dec.SetBinaryAs` does both, like `Dec.Set` does for DISPLAY items. An unsigned
 item stores the absolute value.
 
 The `Dec` of a TRUNC(BIN) store carries a picture widened to the binary
 capacity (5 digits for an unsigned halfword), so its invariant holds, and it
-remembers the width it was stored with. `StoreBinary` is unchanged and still
-returns the invalid `Dec{}` for an out-of-range value.
+remembers the width it was stored with and the picture it was declared with.
+`StoreBinaryAs` is the only binary store; an invalid picture returns the invalid
+`Dec{}` and a size error. `SetBinaryAs` stores into the declared picture at the
+width the receiver has, so under TRUNC(STD) a receiver that TRUNC(BIN) widened is
+still cut to its declared digits, exactly as `StoreBinaryAs` does.
 
 ## Reading bytes
 
-`UnpackBinary(b, f)` needs `len(b)` equal to the width. Under `TruncBIN`
+`UnpackBinaryAs(b, f)` needs `len(b)` equal to the width. Under `TruncBIN`
 every bit pattern is a value. Under `TruncSTD` a value with more digits than
 the picture is an error wrapping `ErrFormat`. That is **Chosen**: for a
 halfword holding 12345 in `PIC 9(4) COMP`, GnuCOBOL 3.1.2 shows 2345 in
 DISPLAY and 12345 in a MOVE, so there is no single answer to copy.
 
-`Dec.Binary` returns an error wrapping `ErrSizeError` when the value does not
+`Dec.BinaryAs` returns an error wrapping `ErrSizeError` when the value does not
 fit the width.
 
 ## Evidence

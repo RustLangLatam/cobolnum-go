@@ -25,6 +25,8 @@ const (
 	NumericEdited
 )
 
+// String returns the lower-case name of the category ("numeric-edited"), or
+// "invalid" for a value that is not one of the constants.
 func (c Category) String() string {
 	switch c {
 	case Alphabetic:

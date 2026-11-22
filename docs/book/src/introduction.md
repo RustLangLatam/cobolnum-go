@@ -19,12 +19,12 @@ project.
 | `DIVIDE ... GIVING ... REMAINDER` | `Divide` |
 | `ROUNDED`, `ROUNDED MODE ...` | `Rounding` |
 | storing into the receiver, `ON SIZE ERROR` | `Dec.Set`, `Pic.Store` |
-| `USAGE COMP-3`, `DISPLAY`, `COMP`, `COMP-5` | `Packed`, `ZonedAs`, `StoreBinary`, `Binary` |
+| `USAGE COMP-3`, `DISPLAY`, `COMP`, `COMP-5` | `Packed`, `ZonedAs`, `StoreBinaryAs`, `BinaryAs` |
 | `COMP-1`, `COMP-2` | `DecodeFloat`, `EncodeFloat` |
 | `PIC 9(3)PP`, `PIC PPP999` | `ParsePic` |
 | `**` | `Ctx.Pow` |
 | `FUNCTION ABS`, `MOD`, `MEAN`, `NUMVAL` ... | `Abs`, `Mod`, `Ctx.Mean`, `Numval` ... |
-| `IS NUMERIC`, `IS POSITIVE` on stored bytes | `ClassifyPacked`, `ClassifyZoned` |
+| `IS NUMERIC`, `IS POSITIVE` on stored bytes | `ClassifyPackedAs`, `ClassifyZonedAs` |
 
 ## What it does not model
 

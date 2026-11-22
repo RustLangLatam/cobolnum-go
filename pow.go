@@ -34,18 +34,11 @@ const (
 
 // Pow returns base raised to exp under the context.
 func (c Ctx) Pow(base, exp Num) Num {
-	if bad, ok := c.powMisuse(); ok {
-		return bad
+	if bad, ok := c.misuse(); ok {
+		return inherit(bad, base, exp)
 	}
 	r := c.pow(base, exp)
 	return inherit(r, base, exp)
-}
-
-func (c Ctx) powMisuse() (Num, bool) {
-	if c.Dialect != Exact {
-		return c.misuse()
-	}
-	return Num{}, false
 }
 
 func (c Ctx) pow(base, exp Num) Num {
@@ -72,6 +65,9 @@ func (c Ctx) pow(base, exp Num) Num {
 	if base.Sign() < 0 {
 		return Num{sizeErr: true}
 	}
+	if unitSign(base) == 1 { // 1 ** x is 1 for any x, however 1 is written
+		return FromInt64(1)
+	}
 	return c.powFrac(base, en, ed)
 }
 
@@ -94,9 +90,18 @@ func trimNum(e Num) (p *big.Int, s int) {
 	return p, s
 }
 
+// unitSign is 1 or -1 when n equals +1 or -1 by value, however many decimals it
+// is written with (1.00 is 1), and 0 otherwise.
+func unitSign(n Num) int {
+	if n.scale < 0 || n.scale > maxScaleAbs || n.unscaled().CmpAbs(pow10(n.scale)) != 0 {
+		return 0
+	}
+	return n.Sign()
+}
+
 func (c Ctx) powInt(base Num, n *big.Int) Num {
-	if base.scale == 0 && base.unscaled().CmpAbs(bigOne) == 0 { // +-1 ** n, any n
-		if base.Sign() < 0 && n.Bit(0) == 1 {
+	if s := unitSign(base); s != 0 { // +-1 ** n, any n
+		if s < 0 && n.Bit(0) == 1 {
 			return FromInt64(-1)
 		}
 		return FromInt64(1)
@@ -128,16 +133,18 @@ func (c Ctx) powInt(base Num, n *big.Int) Num {
 // exceed maxPowBits or maxScaleAbs.
 func exactPow(base Num, k int64) Num {
 	u := base.unscaled()
-	if u.CmpAbs(bigOne) == 0 && base.scale == 0 {
-		if u.Sign() < 0 && k%2 == 1 {
+	if s := unitSign(base); s != 0 {
+		if s < 0 && k%2 == 1 {
 			return FromInt64(-1)
 		}
 		return FromInt64(1)
 	}
-	if int64(base.scale)*k > maxScaleAbs {
+	// Every bound divides instead of multiplying, so no product can overflow, and
+	// |scale|*k <= maxScaleAbs keeps int(k) exact on 32-bit platforms.
+	if sc := int64(abs(base.scale)); sc > 0 && k > maxScaleAbs/sc {
 		return Num{sizeErr: true}
 	}
-	if bl := int64(u.BitLen() - 1); bl > 0 && bl*k > maxPowBits {
+	if bl := int64(u.BitLen() - 1); bl > 0 && k > maxPowBits/bl {
 		return Num{sizeErr: true}
 	}
 	r := new(big.Int).Exp(u, big.NewInt(k), nil)
@@ -191,7 +198,8 @@ func (c Ctx) powFrac(base Num, p *big.Int, s int) Num {
 	if neg {
 		e = -e
 	}
-	if bl := int64(rn.BitLen()+rd.BitLen()) * e; bl > maxPowBits*2 {
+	// rn and rd are at least 1, so bl >= 2; the division cannot overflow.
+	if bl := int64(rn.BitLen() + rd.BitLen()); e > maxPowBits*2/bl {
 		return Num{sizeErr: true}
 	}
 	a := new(big.Int).Exp(rn, big.NewInt(e), nil)

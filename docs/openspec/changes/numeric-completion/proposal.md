@@ -12,17 +12,17 @@ to prevent.
 ## What changes
 
 1. P scaling: `ParsePic` and `Pic.Picture`.
-2. Binary codecs: `BinaryFormat`, `Pic.StoreBinaryAs`, `Dec.SetBinary`,
-   `Dec.Binary`, `Pic.UnpackBinary`, `Pic.BinaryBytes`.
+2. Binary codecs: `BinaryFormat`, `Pic.StoreBinaryAs`, `Dec.SetBinaryAs`,
+   `Dec.BinaryAs`, `Pic.UnpackBinaryAs`, `Pic.BinaryBytes`.
 3. `Ctx.Pow`.
 4. Intrinsic functions that are exact in fixed point.
 5. `DecodeFloat`, `DecodeFloatRounded`, `EncodeFloat` for IBM hexadecimal and
    IEEE 754.
-6. `Pic.ClassifyPacked`, `Pic.ClassifyZoned`, `SignPolicy`, `Pic.UnpackPackedWith`.
+6. `Pic.ClassifyPackedAs`, `Pic.ClassifyZonedAs`, `SignPolicy`, `Pic.UnpackPackedAs`.
 
 All additions are new identifiers or a new field with a zero value that keeps
-the old behaviour. `StoreBinary`, `UnpackPacked` and every existing result are
-unchanged.
+the old behaviour. `UnpackPacked` and every existing result are unchanged (`StoreBinary` was
+removed before v0.1.0, see ADR-011).
 
 ## Not changing
 

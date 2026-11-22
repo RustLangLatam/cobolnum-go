@@ -51,9 +51,10 @@ import "math/big"
 // next operation uses it, where GnuCOBOL keeps far more digits.
 
 // Stmt returns c with the statement's dmax. Build it with Dmax. IBM-family contexts
-// must go through Stmt: using one without it yields Invalid results.
+// must go through Stmt: using one without it yields Invalid results. Stmt is the
+// only way to set the statement's dmax. A Ctx with Digits below 1 stays unusable.
 func (c Ctx) Stmt(dmax int) Ctx {
-	c.Dmax = dmax
+	c.dmax = dmax
 	c.stmt = true
 	return c
 }
@@ -102,7 +103,7 @@ func (n Num) places() (i, d int) {
 
 // carry applies the truncation table (Documented, pp. 795-796; ILE Table 43).
 func (c Ctx) carry(i, d int) (int, int) {
-	limit, dm := c.Digits, c.Dmax
+	limit, dm := c.Digits, c.dmax
 	if c.Dialect == IBMILE && (i+d)%2 == 0 && i+d < limit {
 		d++ // Table 43 note 2 (Chosen: the extra place is a decimal)
 	}
@@ -126,9 +127,10 @@ func (c Ctx) carry(i, d int) (int, int) {
 	return ci, cd
 }
 
-// misuse reports an IBM-family context that never went through Stmt.
+// misuse reports an unusable context: Digits below 1 (the zero Ctx), or an
+// IBM-family context that never went through Stmt.
 func (c Ctx) misuse() (Num, bool) {
-	if c.stmt {
+	if c.Digits >= 1 && (c.Dialect == Exact || c.stmt) {
 		return Num{}, false
 	}
 	return Num{sizeErr: true, divZero: true, invalid: true}, true
@@ -212,8 +214,8 @@ func (c Ctx) ibmDiv(a, b Num) Num {
 		i = i1 + d2 // ILE COBOL Table 42, p. 639, as printed
 	}
 	d := d2 - d1
-	if c.Dmax > d {
-		d = c.Dmax
+	if c.dmax > d {
+		d = c.dmax
 	}
 	_, cd := c.carry(i, d)
 	// Quotient at cd decimals, truncated toward zero.

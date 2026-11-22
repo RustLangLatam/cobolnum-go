@@ -224,7 +224,7 @@ func buildBinaryDecode(r *rand.Rand) []numCase {
 				if se {
 					d, _ = p.StoreBinaryAs(MustNum("0"), Truncation, f)
 				}
-				raw, _ = d.Binary(f)
+				raw, _ = d.BinaryAs(f)
 			}
 			c.Args = []string{fmt.Sprintf("%X", raw)}
 			out = append(out, c)
@@ -263,6 +263,14 @@ func buildPow(r *rand.Rand) []numCase {
 			exp = decimalLit(r, 1, 1+r.Intn(3), r.Intn(3) == 0)
 		}
 		out = append(out, numCase{Family: "pow", Args: []string{base, exp}})
+	}
+	// Bases that equal +-1 by value but are written with decimals. They are added
+	// after the seeded cases so the earlier case numbers do not move.
+	for _, p := range [][2]string{
+		{"1.0", "100000"}, {"1.00", "5000"}, {"1.0", "0.5"}, {"1.000", "-100000"}, {"1.0", "999999999"},
+		{"-1.0", "7"}, {"-1.00", "100001"}, {"-1.00", "100000"}, {"-1.0", "-3"}, {"-1.00", "0.5"},
+	} {
+		out = append(out, numCase{Family: "pow", Args: []string{p[0], p[1]}})
 	}
 	return out
 }

@@ -104,8 +104,11 @@ decimal scale ([ADR-001](docs/book/src/architecture/decisions/ADR-001-scaled-big
   277, 278, 280, 284, 285, 297, 500, 871, 1047 and 1140 to 1149, to and from
   UTF-8, for `PIC X` data. See the book page "EBCDIC code pages".
 - **Invalid pictures never panic**: they give an invalid `Dec` and a size
-  error or an error. Parsed text is bounded to 80 characters. Only `MustNum`,
-  meant for literals, panics on bad text.
+  error or an error. `ParseNum` (and so `Pic.ParseDec`) is bounded to 80
+  characters. `Numval`, `ParsePic` and `edit.Parse` accept longer input but
+  work in time linear in it, with caps on digits (38), repeat counts (1000)
+  and picture size (65536). Only `MustNum`, meant for literals, panics on bad
+  text.
 - **Standard library only**: `math/big`, no cgo, no third-party module.
 
 ## Architecture
@@ -126,12 +129,22 @@ decimal scale ([ADR-001](docs/book/src/architecture/decisions/ADR-001-scaled-big
 
 | File | Holds |
 |---|---|
-| `num.go` | `Num`, `Ctx`, rounding, the exact (GnuCOBOL) dialect |
+| `doc.go` | the package documentation |
+| `num.go` | `Num`, `Ctx`, `Dialect`, `Rounding`, rounding, the exact (GnuCOBOL) dialect |
 | `ibm.go` | the IBM and ILE intermediate-results rules, `Dmax`, `Stmt` |
-| `dec.go` | `Pic`, `Dec`, the store rule, `Set`, `Divide`, `StoreBinary` |
-| `codec.go` | plain decimal text |
+| `dec.go` | `Pic`, `Dec`, the store rule, `Set`, `Divide` |
+| `codec.go` | `ParseNum`, `MustNum`, `Plain`, `ParseDec` |
 | `packed.go` | COMP-3 |
 | `zoned.go` | USAGE DISPLAY |
+| `binary.go` | COMP, COMP-4, BINARY, COMP-5: `BinaryFormat`, `StoreBinaryAs`, `SetBinaryAs`, `BinaryAs`, `UnpackBinaryAs` |
+| `pscale.go` | `ParsePic`, `Pic.Picture`, P scaling |
+| `pow.go` | `Ctx.Pow` |
+| `intrinsic.go` | `Abs`, `Mod`, `Max`, `OrdMax`, `Ctx.Sum`, `Ctx.Median` and the other fixed-point intrinsics |
+| `numval.go` | `Numval`, `NumvalC`, `TestNumval`, `TestNumvalC` |
+| `float.go` | COMP-1 and COMP-2: `FloatFormat`, `DecodeFloat`, `EncodeFloat` |
+| `class.go` | `Class`, `SignPolicy`, `ClassifyPackedAs`, `ClassifyZonedAs` |
+| `ebcdic/` | `codepage.go`, `stream.go`, `tables_gen.go`, `doc.go`; the generator is in `internal/gen` |
+| `edit/` | `picture.go`, `parse_edited.go`, `numeric.go`, `text.go`, `doc.go` |
 
 See [Architecture](docs/book/src/architecture/overview.md) and the
 [decision records](docs/book/src/architecture/decisions/index.md).
@@ -153,7 +166,11 @@ pkg.go.dev:
 | `ExampleDec_Packed` | a COMP-3 image and its decoding |
 | `ExampleDec_ZonedAs` | zoned images in each character set |
 | `ExamplePic_UnpackZonedAs` | strict and lenient decoding of leading blanks |
-| `ExamplePic_StoreBinary` | TRUNC(STD) and TRUNC(BIN) on a halfword |
+| `ExamplePic_StoreBinaryAs_trunc` | TRUNC(STD) and TRUNC(BIN) on a halfword |
+| `ExampleMax_failureFlags` | MAX keeps the failure flags of every argument |
+| `ExampleCtx_zero` | the zero `Ctx` is invalid |
+| `ExampleDec_Cmp_invalid` | an invalid `Dec` is invalid as a `Num` and sorts first |
+| `ExampleCtx_Pow_unitBase` | `-1.00 ** 100001` is -1 |
 | `ExampleParseNum` | the accepted text syntax |
 
 ```sh

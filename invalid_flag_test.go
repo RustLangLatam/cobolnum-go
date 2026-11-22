@@ -32,9 +32,9 @@ func TestInvalidPropagatesThroughEveryOperation(t *testing.T) {
 	if z.Invalid() || !z.DivideByZero() {
 		t.Fatal("zero divisor is not Invalid")
 	}
-	// A literal Ctx with Dmax set but no Stmt is still a misuse.
-	lit := Ctx{Digits: 31, Dialect: IBM, Dmax: 2}
+	// A literal Ctx with dmax set but no Stmt is still a misuse.
+	lit := Ctx{Digits: 31, Dialect: IBM, dmax: 2}
 	if !lit.Add(a, b).Invalid() {
-		t.Fatal("Dmax in a literal does not replace Stmt")
+		t.Fatal("dmax in a literal does not replace Stmt")
 	}
 }

@@ -3,7 +3,8 @@
 ## Plain text
 
 `ParseNum` reads `[+-]digits[.digits]`: no exponent, no grouping, no
-spaces, at most 80 characters. The scale of the result is the number of
+spaces, at most 80 characters (`Pic.ParseDec` shares the limit; the other parsers
+are linear in their input with caps on digits and repeat counts). The scale of the result is the number of
 fraction digits written. `Pic.ParseDec` parses and stores with the COBOL
 store rule. `Dec.Plain` writes the value with exactly `Scale` fraction
 digits, for example `-12.30`.
@@ -60,8 +61,9 @@ trailing, overpunched, strict.
 
 ## COMP and BINARY
 
-`Pic.StoreBinary(n, mode, size, trunc)` stores into a binary item of 1, 2, 4
-or 8 bytes:
+`Pic.StoreBinaryAs(n, mode, f)` is the one store into a binary item (the
+former `StoreBinary` is gone). `f` is a `BinaryFormat`: `BinaryFormat{Size: 2}`
+is a halfword, and the zero value derives the width from the picture:
 
 - `TruncSTD` truncates to the picture's digits, like a DISPLAY item
   (IBM TRUNC(STD)). `PIC 9(4) COMP` storing 12345 gives 2345 and a size
@@ -69,12 +71,12 @@ or 8 bytes:
 - `TruncBIN` lets the value use the full binary capacity (IBM TRUNC(BIN)). A
   halfword unsigned item holds up to 65535. The returned `Dec` carries a
   picture widened to the capacity (5 digits for a halfword), so the `Dec`
-  invariant holds. A value outside the capacity is the invalid `Dec{}` and a
-  size error.
+  invariant holds. A value outside the capacity wraps in two's complement and
+  raises the size error.
 - TRUNC(OPT) leaves the result undefined above the picture. It is modelled
   as `TruncBIN` (Chosen).
 
-`StoreBinary` stores values. For the bytes, byte order, the width rules and
+`StoreBinaryAs` stores values. For the bytes, byte order, the width rules and
 COMP-5 see [Binary items](./binary.md); for P scaling see
 [P scaling](./pscale.md); for COMP-1 and COMP-2 see
 [COMP-1 and COMP-2](./floating-point.md); for the class tests and the
@@ -87,5 +89,5 @@ trailing overpunch (30 cases) and stores into COMP items under GnuCOBOL's
 default truncation to the picture (21 cases), the rule `TruncSTD` applies. EBCDIC, `ASCIITranslated`, separate and leading signs, lenient
 decoding, alternate sign nibbles and `TruncBIN` are covered by unit tests
 (`TestPackedIBMImages`, `TestZonedImages`, `TestZonedFormats`,
-`TestZonedStrictByDefaultLenientOnRequest`, `TestStoreBinary`) and by a
+`TestZonedStrictByDefaultLenientOnRequest`, `TestStoreBinaryAs`) and by a
 round-trip property over 2000 random pictures (`TestCodecRoundTripProperty`).

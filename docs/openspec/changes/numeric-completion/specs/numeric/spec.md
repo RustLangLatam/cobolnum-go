@@ -25,14 +25,14 @@ test only.
 - Under `TruncBIN`, it MUST limit by the width only; an out-of-range value MUST
   raise the size error and store the value wrapped in two's complement
   (Verified). An unsigned item MUST store the absolute value (Verified).
-- `Dec.SetBinary` with ON SIZE ERROR MUST keep the receiver on a size error.
-- `Dec.Binary` MUST produce two's complement, big-endian unless `Little`, of
+- `Dec.SetBinaryAs` with ON SIZE ERROR MUST keep the receiver on a size error.
+- `Dec.BinaryAs` MUST produce two's complement, big-endian unless `Little`, of
   `Size` bytes, or the width the Dec was stored with, or the width the
   picture gives. A value that does not fit MUST return an error wrapping
   `ErrSizeError`.
-- `Pic.UnpackBinary` MUST require the exact length. Under `TruncSTD` a value
+- `Pic.UnpackBinaryAs` MUST require the exact length. Under `TruncSTD` a value
   beyond the picture's digits MUST be an error wrapping `ErrFormat` (Chosen).
-- `StoreBinary` MUST behave as before.
+- (Superseded by ADR-011) `StoreBinary` is removed; `StoreBinaryAs` is the only binary store.
 
 ## Exponentiation
 
@@ -76,9 +76,9 @@ test only.
 
 ## Class tests
 
-- `ClassifyPacked` under `SignStrict` MUST accept only C and D on a signed
+- `ClassifyPackedAs` under `SignStrict` MUST accept only C and D on a signed
   item and F on an unsigned one (Verified).
-- `ClassifyZoned` MUST accept digits, ASCII overpunch `p`-`y`, and the separate,
+- `ClassifyZonedAs` MUST accept digits, ASCII overpunch `p`-`y`, and the separate,
   leading and trailing sign forms (Verified).
 - Under `SignLenient`, packed signs A, C, E, F and B, D MUST be accepted on a
   signed item (Chosen); this is the zero value and the behaviour of

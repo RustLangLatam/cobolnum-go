@@ -39,3 +39,6 @@ it.
 - [GnuCOBOL](./gnucobol.md)
 - [IBM Enterprise COBOL](./ibm-enterprise.md)
 - [IBM ILE COBOL](./ibm-ile.md)
+
+A `Ctx` needs `Digits` of at least 1. The zero `Ctx{}` is not a dialect: every
+result under it is `Invalid`.

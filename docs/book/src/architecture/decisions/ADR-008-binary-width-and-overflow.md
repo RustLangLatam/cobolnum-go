@@ -10,6 +10,10 @@ relates-to:
 
 # ADR-008: Binary Width Is A Rule, And TRUNC(BIN) Overflow Wraps
 
+> `StoreBinary`, named below, was removed before v0.1.0; see
+> [ADR-011](./ADR-011-pre-release-api-decisions.md). `StoreBinaryAs` is the only
+> binary store.
+
 ## Context
 
 `StoreBinary` stored a value in a binary item of a width the caller gave, and
@@ -34,13 +38,13 @@ golden cases run both ways.
 
 - `BinaryFormat` carries `Size` (explicit) or `Rule` (`Size1248`, `Size248`,
   `Size1to8`), `Trunc` and `Little`.
-- `StoreBinaryAs` and `SetBinary` are new. Under `TruncBIN` an out-of-range
+- `StoreBinaryAs` and `SetBinaryAs` are new. Under `TruncBIN` an out-of-range
   value raises the size error and the returned `Dec` holds the value wrapped
-  in two's complement; `SetBinary` keeps the receiver when ON SIZE ERROR is
+  in two's complement; `SetBinaryAs` keeps the receiver when ON SIZE ERROR is
   present. `StoreBinary` is unchanged.
 - A `Dec` remembers the width it was stored with, so a widened TRUNC(BIN)
   `Dec` encodes at its own width.
-- `UnpackBinary` under `TruncSTD` refuses a value with more digits than the
+- `UnpackBinaryAs` under `TruncSTD` refuses a value with more digits than the
   picture (Chosen): GnuCOBOL shows the truncated value in DISPLAY and the full
   value in a MOVE.
 - COMP-5 is `TruncBIN`, little-endian where the machine is. GnuCOBOL sizes
