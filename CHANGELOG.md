@@ -15,6 +15,15 @@ All notable changes to this module are recorded here. The format follows
   `AppendEncode`, a strict or substitute policy for unmappable characters, and
   `NewReader` and `NewWriter` for streams. Tables are generated from the ICU
   mapping files (see ADR-009) and cross-checked with x/text and CPython.
+- `edit` package: COBOL MOVE for edited and alphanumeric receivers. `Parse`
+  reads numeric-edited, alphanumeric-edited, alphanumeric, alphabetic and
+  numeric pictures and rejects invalid ones with `ErrPicture`. `MoveNum` and
+  `MoveDec` edit a value (zero suppression, check protection, floating
+  insertion, sign editing, BLANK WHEN ZERO, DECIMAL-POINT IS COMMA, CURRENCY
+  SIGN), `Deedit` reads it back, `MoveText` and `ToNumeric` move between the
+  alphanumeric, alphabetic and numeric categories, with JUSTIFIED RIGHT.
+  4668 golden cases from GnuCOBOL 3.1.2, 309 recorded divergences, a fuzz
+  test (Go 1.18 and later). Group MOVE is not included.
 - `Pic`, `Dec` and `Num`: COBOL fixed-point items and exact intermediates on
   `math/big`.
 - `Ctx` with three dialects: `Exact` (GnuCOBOL), `IBM` (Enterprise COBOL for

@@ -15,6 +15,7 @@
 - [COMP-1 and COMP-2](./floating-point.md)
 - [Numeric class tests](./class-tests.md)
 - [EBCDIC code pages](./ebcdic.md)
+- [Edited pictures and category MOVE](./editing.md)
 - [Fidelity](./fidelity.md)
 - [Golden files](./golden-files.md)
 - [Architecture](./architecture/overview.md)
@@ -28,3 +29,4 @@
     - [ADR-007: Exact exponentiation](./architecture/decisions/ADR-007-exponentiation-exact-only.md)
     - [ADR-008: Binary width and overflow](./architecture/decisions/ADR-008-binary-width-and-overflow.md)
     - [ADR-009: EBCDIC table provenance](./architecture/decisions/ADR-009-ebcdic-table-provenance.md)
+    - [ADR-010: Edited MOVE follows GnuCOBOL where it is coherent](./architecture/decisions/ADR-010-edited-move-oracle.md)

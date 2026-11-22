@@ -164,3 +164,18 @@ Manuals: *Enterprise COBOL for z/OS 6.4 Programming Guide*, SC27-8714-03
 - The new numeric surface has GnuCOBOL golden files only. Hexadecimal floating
   point, the EBCDIC sign policy and the IBM `**` rules have no compiler
   evidence at all.
+
+## Edited pictures and category MOVE (package `edit`)
+
+| Rule | Source | Status | Evidence |
+|---|---|---|---|
+| Numeric MOVE to numeric-edited: Z, `*`, floating `$ + -`, fixed `+ -`, CR, DB, B, 0, /, comma, point, V, trailing P | GnuCOBOL | Verified | 2238 `EDIT` cases |
+| De-editing a numeric-edited value | GnuCOBOL | Verified | 2138 `DEEDIT` cases; V, inserted 0 and DB differ, see `divergence.jsonl` |
+| BLANK WHEN ZERO, DECIMAL-POINT IS COMMA, single-character CURRENCY SIGN | GnuCOBOL | Verified | `EDIT` cases in 4 environments |
+| Alphanumeric, alphabetic and numeric category MOVE, JUSTIFIED RIGHT | GnuCOBOL | Verified | 292 cases; JUSTIFIED RIGHT with a numeric source differs |
+| Alphanumeric source to numeric must be digits only | the standard | Chosen | GnuCOBOL reads signs and points: 60 probes |
+| Scaled numeric source to alphanumeric, or any numeric to alphabetic, is an error | GnuCOBOL | Verified | 38 cases refused by `cobc` |
+| Multi-character CURRENCY SIGN string | the standard | Chosen | unit tests; GnuCOBOL 3.1.2 prints the symbol |
+| Picture validation (symbol order, floating and suppression exclusions) | GnuCOBOL | Verified | 1600 pictures, 23 accepted here and refused there |
+| 31 digit positions, 65536 characters, leading `P` refused in an edited picture | this module | Chosen | `TestParseRejects` |
+| Anything about IBM Enterprise or ILE editing | none cited | Chosen, not run | see the book page |
