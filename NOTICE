@@ -1,0 +1,9 @@
+cobolnum-go
+Copyright 2026 RustLangLatam
+
+COBOL fixed-point decimal arithmetic for Go.
+
+This project is independent. It is not affiliated with or endorsed by IBM or
+by the GnuCOBOL project. IBM, Enterprise COBOL, ILE, IBM i and z/OS are
+trademarks of International Business Machines Corporation. IBM manuals are
+cited by title and form number only; no manual text is reproduced.
