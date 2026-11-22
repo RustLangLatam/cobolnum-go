@@ -116,10 +116,10 @@ func TestRedefinesOverlay(t *testing.T) {
 
 func TestRedefinesErrors(t *testing.T) {
 	for name, src := range map[string]string{
-		"larger":       "01 R.\n 05 A PIC X(2).\n 05 B REDEFINES A PIC X(3).\n",
+		"odo":          "01 R.\n 05 N PIC 9.\n 05 A PIC X(4).\n 05 B REDEFINES A.\n  10 C OCCURS 1 TO 2 DEPENDING ON N PIC X.\n",
+		"object occ":   "01 R.\n 05 A OCCURS 2 PIC X.\n 05 B REDEFINES A PIC XX.\n",
 		"not prior":    "01 R.\n 05 A PIC X.\n 05 C PIC X.\n 05 B REDEFINES A PIC X.\n",
 		"missing":      "01 R.\n 05 B REDEFINES Z PIC X.\n",
-		"with occ":     "01 R.\n 05 A PIC X(4).\n 05 B REDEFINES A PIC X OCCURS 2.\n",
 		"01 larger ok": "",
 	} {
 		if src == "" {
@@ -129,8 +129,20 @@ func TestRedefinesErrors(t *testing.T) {
 			t.Errorf("%s: no error", name)
 		}
 	}
+	// IBM accepts a larger redefining item (CardDemo does); GnuCOBOL refuses it.
+	src := "01 R.\n 05 A PIC X(2).\n 05 B REDEFINES A PIC X(3).\n 05 C PIC X.\n"
+	l := mustParse(t, src, Options{})
+	if find(t, l, "B").Size != 3 || find(t, l, "C").Offset != 2 || l.Roots[0].Size != 3 {
+		t.Errorf("IBM larger REDEFINES: C at %d size %d", find(t, l, "C").Offset, l.Roots[0].Size)
+	}
+	if _, err := pf(src, Options{Dialect: GnuCOBOL}); err == nil {
+		t.Error("GnuCOBOL larger REDEFINES accepted")
+	}
+	if _, err := pf("01 R.\n 05 A PIC X OCCURS 2.\n 05 B REDEFINES A PIC XX.\n", Options{Dialect: GnuCOBOL}); err != nil {
+		t.Errorf("GnuCOBOL object with OCCURS: %v", err)
+	}
 	// a level 01 REDEFINES may be larger
-	l := mustParse(t, "01 A PIC X(2).\n01 B REDEFINES A PIC X(9).\n", Options{})
+	l = mustParse(t, "01 A PIC X(2).\n01 B REDEFINES A PIC X(9).\n", Options{})
 	if l.Roots[1].Redefines != l.Roots[0] || l.Roots[1].Size != 9 {
 		t.Error("01 redefines")
 	}

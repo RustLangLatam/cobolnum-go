@@ -64,7 +64,7 @@ func (f Field) moveFromNumeric(src Field) error {
 		if err != nil {
 			return err
 		}
-		_, err = f.SetNum(n, cobolnum.Truncation)
+		_, err = f.SetNum(n, f.moveMode())
 		return err
 	case copybook.Alphanumeric, copybook.AlphanumericEdited:
 		d, err := src.Dec()

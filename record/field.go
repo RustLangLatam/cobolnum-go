@@ -402,6 +402,16 @@ func (f Field) SetNum(n cobolnum.Num, mode cobolnum.Rounding) (sizeErr bool, err
 	return sizeErr, f.write(b)
 }
 
+// moveMode is the rounding of a MOVE or a text store into the item: truncation
+// for decimal items, and round-to-nearest-even for COMP-1 and COMP-2, where a
+// decimal value has no exact form (Chosen, ADR-024).
+func (f Field) moveMode() cobolnum.Rounding {
+	if f.item.Kind == copybook.Float {
+		return cobolnum.NearestEven
+	}
+	return cobolnum.Truncation
+}
+
 // SetString stores plain decimal text ("-12.5") into a numeric item with
 // truncation, or text into any other item like SetText.
 func (f Field) SetString(s string) error {
@@ -411,7 +421,7 @@ func (f Field) SetString(s string) error {
 		if err != nil {
 			return err
 		}
-		_, err = f.SetNum(n, cobolnum.Truncation)
+		_, err = f.SetNum(n, f.moveMode())
 		return err
 	}
 	return f.SetText(s)

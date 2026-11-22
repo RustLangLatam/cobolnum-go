@@ -397,10 +397,10 @@ func (l *layouter) placeRedefines(parent *Item, i int, c *Item, prod int) (int, 
 			return 0, errAt(c.Line, c.Col, "REDEFINES target %s is not the entry before it", c.redefName)
 		}
 	}
-	if c.Occurs != nil {
-		return 0, errAt(c.Line, c.Col, "a REDEFINES entry cannot have OCCURS")
-	}
 	t := parent.Children[j]
+	if err := l.checkRedefinesOperands(c, t); err != nil {
+		return 0, err
+	}
 	c.Redefines = t
 	end, err := l.place(c, t.Offset, prod)
 	if err != nil {
@@ -413,10 +413,33 @@ func (l *layouter) placeRedefines(parent *Item, i int, c *Item, prod int) (int, 
 	for orig.Redefines != nil {
 		orig = orig.Redefines
 	}
-	if c.Total > orig.Total {
+	if l.opt.Dialect == GnuCOBOL && c.Total > orig.Total {
 		return 0, errAt(c.Line, c.Col, "REDEFINES entry (%d bytes) is larger than %s (%d bytes)", c.Total, orig.Name, orig.Total)
 	}
 	return end, nil
+}
+
+// checkRedefinesOperands applies the rules on the operands of REDEFINES
+// (ADR-025). Documented (IBM): neither item can contain OCCURS DEPENDING ON,
+// and the object cannot have OCCURS. GnuCOBOL accepts an object with OCCURS
+// with a warning, which is taken here too under that dialect.
+func (l *layouter) checkRedefinesOperands(c, t *Item) error {
+	for _, x := range []*Item{c, t} {
+		bad := false
+		x.Walk(func(d *Item) bool {
+			if d.Occurs.Variable() {
+				bad = true
+			}
+			return !bad
+		})
+		if bad {
+			return errAt(c.Line, c.Col, "REDEFINES cannot involve OCCURS DEPENDING ON (%s)", x.Name)
+		}
+	}
+	if l.opt.Dialect == IBM && t.Occurs != nil {
+		return errAt(c.Line, c.Col, "the REDEFINES object %s cannot have OCCURS", t.Name)
+	}
+	return nil
 }
 
 // index builds the name tables of a root.
