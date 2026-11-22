@@ -97,7 +97,7 @@ Nine more files, all produced by GnuCOBOL 3.1.2 with
 | `golden_pscale.jsonl` | 160 | stores into P pictures: DISPLAY bytes, COMP with trailing P, value read back |
 | `golden_binary.jsonl` | 350 | COMPUTE into COMP, COMP-4, BINARY, COMP-5, bytes and size error, five flag sets |
 | `golden_binary_decode.jsonl` | 200 | bytes read back through a MOVE |
-| `golden_pow.jsonl` | 154 | `**` with ON SIZE ERROR |
+| `golden_pow.jsonl` | 164 | `**` with ON SIZE ERROR |
 | `golden_intrinsic.jsonl` | 392 | 14 functions, 28 cases each |
 | `golden_numval.jsonl` | 434 | NUMVAL, TEST-NUMVAL, NUMVAL-C, TEST-NUMVAL-C on each string |
 | `golden_class.jsonl` | 249 | IS NUMERIC, POSITIVE, NEGATIVE, ZERO on 152 packed and 97 zoned images |

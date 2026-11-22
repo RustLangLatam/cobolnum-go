@@ -107,8 +107,10 @@ Manuals: *Enterprise COBOL for z/OS 6.4 Programming Guide*, SC27-8714-03
 
 | Rule | Source | Status | Evidence |
 |---|---|---|---|
-| Integer exponents are exact; negative is 1 over the power | GnuCOBOL | Verified | 154 golden cases |
+| Integer exponents are exact; negative is 1 over the power | GnuCOBOL | Verified | 164 golden cases |
 | `0 ** 0` is 1 with the size error; `0 ** x` is 0 | GnuCOBOL | Verified | golden cases |
+| A base equal to +-1 by value (`1.0`, `-1.00`) is 1 or -1 for any exponent, never a size error | GnuCOBOL | Verified | golden cases 155 to 164, `TestPowUnitBaseWrittenWithDecimals` |
+| An exponent too large to compute is a size error, never a hang | this module | Chosen | `TestPowHugeFractionalExponentIsBounded`, `TestPowNegativeScaleBaseHugeExponent` (also under GOARCH=386) |
 | Negative base with a fractional exponent is a size error | GnuCOBOL | Verified | golden cases |
 | A fractional exponent gives the exact result when one exists | GnuCOBOL | Verified | 111 exact cases |
 | A fractional exponent without an exact result is Invalid | this module | Chosen | GnuCOBOL approximates; 42 cases differ by design |
