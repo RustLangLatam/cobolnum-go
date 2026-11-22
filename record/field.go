@@ -161,7 +161,7 @@ func (f Field) Dec() (cobolnum.Dec, error) {
 		case copybook.UsagePacked:
 			d, err = unpackPacked(it.Pic, f.Bytes(), f.r.s.cfg.Policy)
 		case copybook.UsageBinary, copybook.UsageComp5:
-			d, err = it.Pic.UnpackBinary(f.Bytes(), f.binary())
+			d, err = it.Pic.UnpackBinaryAs(f.Bytes(), f.binary())
 		default:
 			d, err = it.Pic.UnpackZonedAs(f.Bytes(), f.zoned())
 		}
@@ -292,7 +292,7 @@ func (f Field) Class() cobolnum.Class {
 	case copybook.UsagePacked:
 		return classifyPacked(it.Pic, f.Bytes(), f.r.s.cfg.Policy)
 	case copybook.UsageDisplay:
-		return it.Pic.ClassifyZoned(f.Bytes(), f.zoned())
+		return it.Pic.ClassifyZonedAs(f.Bytes(), f.zoned())
 	}
 	d, err := f.Dec()
 	if err != nil {
@@ -370,7 +370,7 @@ func (f Field) SetNum(n cobolnum.Num, mode cobolnum.Rounding) (sizeErr bool, err
 			if !d.Valid() {
 				return true, fmt.Errorf("%w: %s: the value has no binary form", cobolnum.ErrSizeError, f.Path())
 			}
-			if b, err = d.Binary(f.binary()); err != nil {
+			if b, err = d.BinaryAs(f.binary()); err != nil {
 				return true, err
 			}
 		default:

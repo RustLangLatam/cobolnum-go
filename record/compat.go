@@ -6,9 +6,9 @@ import cobolnum "github.com/RustLangLatam/cobolnum-go"
 // goes through this file.
 
 func unpackPacked(p cobolnum.Pic, b []byte, pol cobolnum.SignPolicy) (cobolnum.Dec, error) {
-	return p.UnpackPackedWith(b, pol)
+	return p.UnpackPackedAs(b, pol)
 }
 
 func classifyPacked(p cobolnum.Pic, b []byte, pol cobolnum.SignPolicy) cobolnum.Class {
-	return p.ClassifyPacked(b, pol)
+	return p.ClassifyPackedAs(b, pol)
 }
