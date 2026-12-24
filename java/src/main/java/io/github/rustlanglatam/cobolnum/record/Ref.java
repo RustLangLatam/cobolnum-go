@@ -11,7 +11,12 @@ import java.util.List;
  * @param subs the subscripts, empty for an item that is not in a table
  */
 public record Ref(Item item, List<Integer> subs) {
-  /** Copies the subscripts so the reference cannot change afterwards. */
+  /**
+   * Copies the subscripts so the reference cannot change afterwards.
+   *
+   * @param item the layout item
+   * @param subs the subscripts, empty for an item that is not in a table
+   */
   public Ref {
     subs = List.copyOf(subs);
   }

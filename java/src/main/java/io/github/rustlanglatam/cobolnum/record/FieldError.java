@@ -13,7 +13,14 @@ import java.util.List;
  *     names the field
  */
 public record FieldError(String path, Item item, List<Integer> subs, RuntimeException cause) {
-  /** Copies the subscripts so the error cannot change afterwards. */
+  /**
+   * Copies the subscripts so the error cannot change afterwards.
+   *
+   * @param path the dotted path with subscripts, for example {@code ORDER.LINE(3).AMOUNT}
+   * @param item the layout item
+   * @param subs the subscripts of the tables that hold the occurrence
+   * @param cause the reason, usually an {@link InvalidDataException}; its message already
+   */
   public FieldError {
     subs = List.copyOf(subs);
   }
