@@ -209,12 +209,17 @@ var (
 )
 
 // numDigits is the decimal digit count of |u| (1 for zero), without formatting
-// the number: a bit-length estimate corrected by one comparison.
+// the number: a bit-length estimate corrected by one comparison on each side.
+// The constant 0.30103 is slightly above log10(2), so the estimate can be one
+// too high for bit lengths past about 13300.
 func numDigits(u *big.Int) int {
 	if u.Sign() == 0 {
 		return 1
 	}
-	est := (u.BitLen()-1)*30103/100000 + 1 // floor((bits-1)*log10(2)) + 1 <= digits <= est+1
+	est := (u.BitLen()-1)*30103/100000 + 1 // within one of the digit count
+	if est > 1 && u.CmpAbs(pow10(est-1)) < 0 {
+		return est - 1
+	}
 	if u.CmpAbs(pow10(est)) >= 0 {
 		return est + 1
 	}

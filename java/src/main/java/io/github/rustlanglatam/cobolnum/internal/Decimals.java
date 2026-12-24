@@ -51,7 +51,12 @@ public final class Decimals {
       return 1;
     }
     BigInteger a = u.abs();
+    // 0.30103 is slightly above log10(2), so the estimate can be one too high
+    // for bit lengths past about 13300: correct it on both sides.
     int est = (int) ((a.bitLength() - 1) * 30103L / 100000L) + 1;
+    if (est > 1 && a.compareTo(pow10(est - 1)) < 0) {
+      return est - 1;
+    }
     return a.compareTo(pow10(est)) >= 0 ? est + 1 : est;
   }
 
