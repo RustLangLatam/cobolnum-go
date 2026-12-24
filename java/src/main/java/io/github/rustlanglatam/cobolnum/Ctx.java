@@ -24,6 +24,9 @@ import java.util.List;
  * <p>The context never changes; {@link #stmt} returns a new one.
  */
 public final class Ctx {
+  /** The largest digit limit of a context, the ILE COBOL maximum. */
+  public static final int MAX_CTX_DIGITS = 63;
+
   /** GnuCOBOL-style evaluation with a 31-digit cap. */
   public static final Ctx GNU_EXTEND = new Ctx(31, Dialect.EXACT, 0, false);
 
@@ -58,11 +61,16 @@ public final class Ctx {
   /**
    * Creates a context with an explicit digit limit.
    *
-   * @param digits the digit limit of intermediate results; below 1 the context is unusable
+   * @param digits the digit limit of intermediate results, up to 63 (the ILE COBOL
+   *     maximum); below 1 the context is unusable and every result is invalid
    * @param dialect the rules that evaluate each operation
    * @return the context; an IBM-family one still needs {@link #stmt}
+   * @throws IllegalArgumentException when {@code digits} is above 63
    */
   public static Ctx of(int digits, Dialect dialect) {
+    if (digits > MAX_CTX_DIGITS) {
+      throw new IllegalArgumentException("digits above " + MAX_CTX_DIGITS + ": " + digits);
+    }
     return new Ctx(digits, dialect, 0, false);
   }
 

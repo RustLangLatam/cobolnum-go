@@ -143,8 +143,15 @@ public final class Num implements Comparable<Num> {
    *
    * @param d the decimal
    * @return the exact value
+   * @throws FormatException when the scale is beyond plus or minus 4096 or the value has
+   *     more than 4096 digits
    */
   public static Num of(BigDecimal d) {
+    if (Math.abs((long) d.scale()) > Decimals.MAX_SCALE_ABS
+        || d.precision() > Decimals.MAX_SCALE_ABS) {
+      throw new FormatException(
+          "malformed numeric: scale " + d.scale() + " or precision " + d.precision() + " is too large");
+    }
     BigInteger unscaled = d.unscaledValue();
     return placed(unscaled, d.scale(), Math.max(0, Decimals.numDigits(unscaled) - d.scale()));
   }
