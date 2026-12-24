@@ -3,7 +3,7 @@ package io.github.rustlanglatam.cobolnum.copybook;
 /**
  * A syntax or layout error with its position. {@link #line()} and {@link #col()} are
  * 1-based and refer to the source text given to {@code Copybooks.parse} or
- * {@code Replacing.apply}; the column counts characters. A zero line means the position
+ * {@code Copybooks.applyReplacing}; the column counts characters. A zero line means the position
  * is unknown. The Go module calls this {@code *Error}.
  */
 public final class CopybookSyntaxException extends CopybookException {
