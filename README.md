@@ -46,8 +46,7 @@ go get github.com/RustLangLatam/cobolnum-go
 ### Java
 
 Java 17 or later. Until the Maven Central release, JitPack builds the `java/`
-module from a GitHub tag. Replace `TAG` with a release tag that contains the
-`java/` directory.
+module from a GitHub tag; the first tag with the `java/` directory is `v0.2.0`.
 
 Maven:
 
@@ -62,7 +61,7 @@ Maven:
 <dependency>
   <groupId>com.github.RustLangLatam</groupId>
   <artifactId>cobolnum-go</artifactId>
-  <version>TAG</version>
+  <version>v0.2.0</version>
 </dependency>
 ```
 
@@ -70,7 +69,7 @@ Gradle:
 
 ```groovy
 repositories { maven { url 'https://jitpack.io' } }
-dependencies { implementation 'com.github.RustLangLatam:cobolnum-go:TAG' }
+dependencies { implementation 'com.github.RustLangLatam:cobolnum-go:v0.2.0' }
 ```
 
 Once released to Maven Central, the coordinates are
