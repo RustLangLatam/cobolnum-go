@@ -9,7 +9,10 @@ package io.github.rustlanglatam.cobolnum.copybook;
 public final class CopybookSyntaxException extends CopybookException {
   private static final long serialVersionUID = 1L;
 
+  /** The 1-based line, or 0 when unknown. */
   private final int line;
+
+  /** The 1-based column. */
   private final int col;
 
   /**

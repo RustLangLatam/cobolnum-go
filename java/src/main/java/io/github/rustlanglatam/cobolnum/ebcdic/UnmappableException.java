@@ -9,9 +9,16 @@ package io.github.rustlanglatam.cobolnum.ebcdic;
 public final class UnmappableException extends EbcdicException {
   private static final long serialVersionUID = 1L;
 
+  /** The CCSID of the page. */
   private final int ccsid;
+
+  /** The UTF-16 index of the character. */
   private final int offset;
+
+  /** The code point, or U+FFFD for an unpaired surrogate. */
   private final int codePoint;
+
+  /** Whether the input held an unpaired surrogate. */
   private final boolean invalid;
 
   /**

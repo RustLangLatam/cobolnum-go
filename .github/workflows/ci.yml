@@ -59,3 +59,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: peaceiris/actions-mdbook@v2
       - run: mdbook build docs/book
+
+  java:
+    name: Java (JDK ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ["17", "21"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - run: mvn -B verify
+        working-directory: java
