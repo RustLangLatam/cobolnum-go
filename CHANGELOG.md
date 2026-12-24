@@ -6,6 +6,13 @@ All notable changes to this module are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `numDigits` over-counted by one for values with a bit length past about 13300
+  (2^13301, 10^11369 minus 1), because 0.30103 is slightly above log10(2). It now
+  corrects the estimate on both sides. Callers are `positions`, the IBM rules and
+  the intrinsics, so results near 4000 digits could differ.
+
 ### Added
 
 - Java port, in `java/`: the same scope as the Go module, in the packages
