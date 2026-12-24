@@ -6,6 +6,29 @@ All notable changes to this module are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Java port, in `java/`: the same scope as the Go module, in the packages
+  `io.github.rustlanglatam.cobolnum` (numeric types, codecs, intrinsics),
+  `.edit`, `.ebcdic`, `.copybook` and `.record`. Java 17 or later, a JPMS
+  module, no runtime dependency.
+  - JUnit replays every golden file: 740 and 589 arithmetic cases, the
+    P-scaling, binary, power, intrinsic, NUMVAL, class and float files, 4668
+    edit cases, 575 golden records and the CardDemo copybooks.
+  - JaCoCo requires 90 percent line and instruction coverage; Javadoc builds
+    with `-Xdoclint:all` and fails on a warning.
+  - `jitpack.yml` builds the module from a GitHub tag as
+    `com.github.RustLangLatam:cobolnum-go:<tag>`. The Maven Central
+    configuration (`-Prelease`) is in `java/pom.xml` and is not used yet.
+  - A `java` CI job runs `mvn verify` on Temurin 17 and 21.
+  - `README.md` shows Go and Java side by side; `java/docs/` has the concepts,
+    dialects, rounding table, a guide from COBOL PIC, the Go to Java names and
+    a FAQ.
+  - Differences from Go: `CobolRecord` replaces `Record`, readers return `null`
+    at the end of a stream, `Field.bytes()` returns a copy, text uses
+    ISO-8859-1 in ASCII configurations, and `AppendEncode` and `AppendDecode`
+    are not ported. See `java/docs/faq.md`.
+
 ## [0.1.0] - 2026-11-22
 
 First public release.
