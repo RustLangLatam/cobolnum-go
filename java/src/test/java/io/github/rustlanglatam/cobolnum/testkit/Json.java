@@ -34,6 +34,12 @@ public final class Json {
     return v;
   }
 
+  /** Casts a parsed value to an object map. */
+  @SuppressWarnings("unchecked")
+  public static Map<String, Object> asMap(Object o) {
+    return (Map<String, Object>) o;
+  }
+
   /** Reads a JSON-lines file into maps. The path is relative to the {@code java/} directory. */
   @SuppressWarnings("unchecked")
   public static List<Map<String, Object>> lines(String relative) throws IOException {
