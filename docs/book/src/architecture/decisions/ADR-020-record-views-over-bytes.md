@@ -18,7 +18,7 @@ back. Two things must hold: a record that is decoded and written unchanged
 gives the same bytes, and a bad field must not stop the others from being read.
 Real files have packed items with sign nibbles this module would not write
 (`A`, `E`, `F` on a signed item), zoned items with overpunch variants, and
-fields that are simply corrupt.
+fields that are corrupt.
 
 ## Options considered
 

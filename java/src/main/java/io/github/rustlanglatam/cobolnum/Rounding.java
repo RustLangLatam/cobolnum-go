@@ -5,7 +5,7 @@ package io.github.rustlanglatam.cobolnum;
  * uses {@link #TRUNCATION}.
  *
  * <p>Examples for the value 2.5 stored with no decimals (the table for -2.5 is in
- * the book): TRUNCATION gives 2, NEAREST_AWAY_FROM_ZERO gives 3, NEAREST_EVEN
+ * {@code java/docs/rounding-and-size-errors.md}): TRUNCATION gives 2, NEAREST_AWAY_FROM_ZERO gives 3, NEAREST_EVEN
  * gives 2, NEAREST_TOWARD_ZERO gives 2, AWAY_FROM_ZERO gives 3, TOWARD_GREATER
  * gives 3, TOWARD_LESSER gives 2.
  */

@@ -251,8 +251,8 @@ public final class Ctx {
   }
 
   /**
-   * Raises {@code base} to {@code exp} (COMPUTE with the {@code **} operator). See
-   * the book page on exponentiation for the exact rules of each dialect. A result
+   * Raises {@code base} to {@code exp} (COMPUTE with the {@code **} operator). The rules
+   * of each dialect are in {@code docs/book/src/exponentiation.md}. A result
    * that is irrational is invalid: this library never approximates.
    *
    * @param base the base
