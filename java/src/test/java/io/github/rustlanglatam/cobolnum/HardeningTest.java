@@ -36,4 +36,30 @@ class HardeningTest {
     assertEquals(63, Ctx.of(63, Dialect.IBM_ILE).digits());
     assertTrue(Ctx.of(0, Dialect.EXACT).add(Num.of(1), Num.of(1)).isInvalid());
   }
+
+  @Test
+  void encodersThrowForAnInvalidValueInsteadOfReturningNull() {
+    assertThrows(FormatException.class, () -> Dec.INVALID.packed());
+    assertThrows(FormatException.class, () -> Dec.INVALID.zoned(ZonedCharset.EBCDIC));
+    assertThrows(FormatException.class, () -> Dec.INVALID.zoned(ZonedFormat.of(ZonedCharset.ASCII)));
+    assertThrows(FormatException.class, () -> Dec.INVALID.binary(BinaryFormat.DEFAULT.withSize(4)));
+  }
+
+  @Test
+  void decodersNeverReturnNull() {
+    Pic pic = new Pic(3, 0, true);
+    assertThrows(FormatException.class, () -> pic.unpackPacked(new byte[] {0x12}));
+    assertThrows(FormatException.class, () -> pic.unpackZoned(new byte[] {0x31}, ZonedCharset.ASCII));
+    assertThrows(FormatException.class, () -> pic.unpackBinary(new byte[] {1}, BinaryFormat.DEFAULT));
+  }
+
+  @Test
+  void numCompareToIgnoresFlagsWhileEqualsDoesNot() {
+    Num over = Ctx.GNU_EXTEND.pow(Num.of(10), Num.of(40));
+    Num same = Num.parse("1" + "0".repeat(40));
+    assertTrue(over.isSizeError());
+    assertEquals(0, over.compareTo(same));
+    assertTrue(!over.equals(same));
+    assertEquals(Num.parse("2.0"), Num.parse("2.00"));
+  }
 }

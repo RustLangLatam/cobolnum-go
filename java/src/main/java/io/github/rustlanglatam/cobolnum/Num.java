@@ -223,7 +223,9 @@ public final class Num implements Comparable<Num> {
   /**
    * Compares two numbers by value, ignoring scale. A COBOL relational condition is
    * exactly this: numeric comparison, never string comparison. Failure flags are not
-   * compared.
+   * compared, so this order is not consistent with {@link #equals}: a size-error
+   * {@code 5} and a clean {@code 5} compare as 0 and are not equal. Do not use a
+   * {@code Num} as a key of a sorted set or map when flags can differ.
    *
    * @param o the other number
    * @return -1, 0 or 1
@@ -326,7 +328,8 @@ public final class Num implements Comparable<Num> {
   }
 
   /**
-   * Compares by value and flags.
+   * Compares by value and flags. The value ignores scale (2.0 equals 2.00) and the
+   * flags are size error, divide by zero and invalid; {@link #compareTo} ignores the flags.
    *
    * @param o the other object
    * @return true for a {@code Num} with the same value and the same failure flags

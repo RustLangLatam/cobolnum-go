@@ -78,7 +78,7 @@ final class ZonedCodec {
   static byte[] pack(Dec d, ZonedFormat f) {
     String ds = d.digitString();
     if (ds.isEmpty()) {
-      return null;
+      throw new FormatException("malformed numeric: invalid value has no image");
     }
     byte[] out = new byte[ds.length()];
     for (int i = 0; i < out.length; i++) {

@@ -231,7 +231,8 @@ public final class Dec implements Comparable<Dec> {
    * the last nibble is the sign (C plus, D minus, F unsigned); an even digit count gets
    * a leading zero nibble.
    *
-   * @return the packed image, or null for an invalid value
+   * @return the packed image
+   * @throws FormatException for an invalid value
    */
   public byte[] packed() {
     return PackedCodec.pack(this);
@@ -242,7 +243,8 @@ public final class Dec implements Comparable<Dec> {
    * overpunched.
    *
    * @param charset the character set
-   * @return the image, or null for an invalid value
+   * @return the image
+   * @throws FormatException for an invalid value
    */
   public byte[] zoned(ZonedCharset charset) {
     return ZonedCodec.pack(this, ZonedFormat.of(charset));
@@ -253,7 +255,8 @@ public final class Dec implements Comparable<Dec> {
    * sign byte when the format has a separate sign and the picture is signed.
    *
    * @param format the format
-   * @return the image, or null for an invalid value
+   * @return the image
+   * @throws FormatException for an invalid value
    */
   public byte[] zoned(ZonedFormat format) {
     return ZonedCodec.pack(this, format);

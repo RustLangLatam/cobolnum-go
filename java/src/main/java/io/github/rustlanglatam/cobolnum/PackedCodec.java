@@ -13,7 +13,7 @@ final class PackedCodec {
   static byte[] pack(Dec d) {
     String ds = d.digitString();
     if (ds.isEmpty()) {
-      return null;
+      throw new FormatException("malformed numeric: invalid value has no image");
     }
     if (ds.length() % 2 == 0) {
       ds = "0" + ds;

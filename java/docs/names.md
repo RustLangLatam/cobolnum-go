@@ -30,7 +30,7 @@ a Go `(value, error)` return becomes a result record or an exception.
 | `Dec.Plain()` | `Dec.plain()` |
 | `Dec.Cmp(o)` | `Dec.compareTo(o)` |
 | `Dec.Valid()` | `Dec.isValid()` |
-| `Dec.Packed()`, `Zoned`, `ZonedAs`, `BinaryAs` | `Dec.packed()`, `zoned(charset)`, `zoned(format)`, `binary(format)` |
+| `Dec.Packed()`, `Zoned`, `ZonedAs`, `BinaryAs` | `Dec.packed()`, `zoned(charset)`, `zoned(format)`, `binary(format)`; Go returns nil for an invalid `Dec`, Java throws `FormatException` and never returns null |
 | `Num` | `Num` |
 | `MustNum(s)`, `ParseNum(s)` | `Num.parse(s)`, which throws `FormatException` |
 | `FromInt64(v)` | `Num.of(long)` |
