@@ -1,5 +1,4 @@
 jdk:
   - openjdk17
 install:
-  - cd java && mvn -B -q -DskipTests -Djacoco.skip=true -Dmaven.javadoc.skip=true package
-  - cd java && mvn -B -q install:install-file -Dfile=target/cobolnum-$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout).jar -DgroupId=com.github.RustLangLatam -DartifactId=cobolnum-go -Dversion=$VERSION -Dpackaging=jar -DgeneratePom=true
+  - cd java && mvn -B -q install -DskipTests -Djacoco.skip=true -Dmaven.javadoc.skip=true
