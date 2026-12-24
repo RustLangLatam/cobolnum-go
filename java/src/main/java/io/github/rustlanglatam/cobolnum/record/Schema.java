@@ -334,7 +334,12 @@ public final class Schema {
       if (off + obj.size() > prefix.length) {
         return new Prefix(off + obj.size(), false);
       }
-      r.putCount(obj, new Field(r, obj, off, obj.size(), List.of()).intValue());
+      try {
+        r.putCount(obj, new Field(r, obj, off, obj.size(), List.of()).intValue());
+      } catch (InvalidDataException e) {
+        throw new CountException(
+            "copybook: OCCURS DEPENDING ON count out of range: " + obj.name() + ": " + e.getMessage(), e);
+      }
     }
     return new Prefix(root.recordSize(r::odoValue), true);
   }
