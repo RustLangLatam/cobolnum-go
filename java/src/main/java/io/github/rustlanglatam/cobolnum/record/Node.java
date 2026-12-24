@@ -8,7 +8,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-/** One item occurrence of a {@link Tree}, with its decoded values. */
+/**
+ * One item occurrence of a {@link Tree}, with its decoded values.
+ *
+ * <p><b>Thread safety.</b> A node is a snapshot taken when the tree was built or refreshed.
+ * Its fields do not change afterwards, but it is not safe to read while another thread calls
+ * {@link Tree#refresh}, and {@link #field} returns a view of the live record.
+ */
 public final class Node {
   private final Item item;
   private final List<Integer> subs;

@@ -10,7 +10,12 @@ import java.util.function.Consumer;
 
 /**
  * The bytes of one record seen through a {@link Schema}. It aliases the array it was made
- * from: setting a field writes into that array. A record is not safe for concurrent writes.
+ * from: setting a field writes into that array.
+ *
+ * <p><b>Thread safety.</b> A record is not thread-safe and has no internal locking. Reads
+ * from several threads are safe only while no thread writes, and the writer must publish
+ * its writes (for example through a lock or a {@code volatile} handoff) before readers use
+ * them. A schema is immutable and may be shared; give each thread its own record.
  *
  * <p>Fields are views: a field is found by a reference such as {@code AMOUNT OF LINE (3)}
  * and decoded on request, so a bad field never stops the others from being read. The Go

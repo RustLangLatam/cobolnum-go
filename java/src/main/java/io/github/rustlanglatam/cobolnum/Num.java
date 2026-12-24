@@ -22,7 +22,6 @@ import java.math.BigInteger;
  * }</pre>
  */
 public final class Num implements Comparable<Num> {
-  /** The value 0 with no declared places. */
   /** The value zero, with no flags set. */
   public static final Num ZERO = new Num(BigInteger.ZERO, 0, false, false, false, 0, false);
 

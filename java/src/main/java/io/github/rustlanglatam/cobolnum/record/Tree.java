@@ -20,6 +20,10 @@ import java.util.function.Predicate;
  * figure is not measured. For a layout at {@code Limits.MAX_OCCURS_PRODUCT} that is hundreds
  * of megabytes, and more when the table holds groups. For large tables use
  * {@link CobolRecord#validate}, which streams, or read fields by reference.
+ *
+ * <p><b>Thread safety.</b> A tree is not thread-safe: {@link #refresh} replaces its nodes.
+ * Share a tree between threads only when none calls {@code refresh} and the tree was
+ * published safely.
  */
 public final class Tree {
   private final CobolRecord rec;

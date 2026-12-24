@@ -34,5 +34,8 @@
  * <p>No value passes through {@code float} or {@code double}. A record is not safe for
  * concurrent writes; a schema is immutable and safe for concurrent use. Text in an ASCII
  * configuration is ISO 8859-1, one byte per character.
+ *
+ * <p>Unless a method says otherwise, a {@code null} argument throws
+ * {@link NullPointerException}.
  */
 package io.github.rustlanglatam.cobolnum.record;

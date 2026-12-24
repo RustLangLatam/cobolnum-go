@@ -22,7 +22,10 @@ import java.util.function.Predicate;
  * counts a record holds.
  *
  * <p>An item, like the {@link Layout} that holds it, is immutable after parsing and safe
- * for concurrent reads.
+ * for concurrent reads. The parser fills the fields of an item and the {@code Layout}
+ * constructor then freezes the lists. The layout reaches its items through a final field,
+ * so every thread that holds the layout sees the finished items without further
+ * synchronization; an item must be reached through its layout.
  */
 public final class Item {
   int level;
@@ -47,15 +50,15 @@ public final class Item {
   Occurs occurs;
   Renamed renames;
   Item parent;
-  final List<Item> children = new ArrayList<>();
-  final List<Condition> conditions = new ArrayList<>();
-  final List<Item> renamings = new ArrayList<>();
+  List<Item> children = new ArrayList<>();
+  List<Condition> conditions = new ArrayList<>();
+  List<Item> renamings = new ArrayList<>();
   Item root;
   int offset;
   int size;
   int total;
   int slack;
-  final List<Item> odos = new ArrayList<>();
+  List<Item> odos = new ArrayList<>();
   int minSize;
 
   Map<String, List<Item>> names;
@@ -309,7 +312,7 @@ public final class Item {
    * @return the children, empty for an elementary item
    */
   public List<Item> children() {
-    return List.copyOf(children);
+    return children;
   }
 
   /**
@@ -318,7 +321,7 @@ public final class Item {
    * @return the conditions
    */
   public List<Condition> conditions() {
-    return List.copyOf(conditions);
+    return conditions;
   }
 
   /**
@@ -327,7 +330,7 @@ public final class Item {
    * @return the RENAMES items
    */
   public List<Item> renamings() {
-    return List.copyOf(renamings);
+    return renamings;
   }
 
   /**
@@ -345,7 +348,7 @@ public final class Item {
    * @return the OCCURS DEPENDING ON items
    */
   public List<Item> odos() {
-    return List.copyOf(odos);
+    return odos;
   }
 
   /**
@@ -391,6 +394,23 @@ public final class Item {
       }
     }
     return true;
+  }
+
+  /**
+   * Makes the lists unmodifiable, once, at the end of parsing. A {@link Layout} calls this
+   * from its constructor, so the writes happen before the layout is published.
+   */
+  void freeze() {
+    children = List.copyOf(children);
+    conditions = List.copyOf(conditions);
+    renamings = List.copyOf(renamings);
+    odos = List.copyOf(odos);
+    for (Item c : children) {
+      c.freeze();
+    }
+    for (Item c : renamings) {
+      c.freeze();
+    }
   }
 
   void index() {

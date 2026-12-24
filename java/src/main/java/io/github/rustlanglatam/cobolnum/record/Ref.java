@@ -11,6 +11,11 @@ import java.util.List;
  * @param subs the subscripts, empty for an item that is not in a table
  */
 public record Ref(Item item, List<Integer> subs) {
+  /** Copies the subscripts so the reference cannot change afterwards. */
+  public Ref {
+    subs = List.copyOf(subs);
+  }
+
   /**
    * Creates a reference to an item that is not in a table.
    *

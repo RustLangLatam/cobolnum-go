@@ -26,7 +26,9 @@ public final class LineOptions {
   }
 
   /**
-   * Returns for a reader, the size each line is padded with spaces to or cut at, as a LINE SEQUENTIAL read into a fixed record area does. Zero returns lines as they are. A size above {@code Limits.MAX_RECORD_SIZE} makes the reader throw {@link RecordLengthException}.
+   * Returns the size a reader pads each line to with the pad byte, or cuts it at, as a LINE
+   * SEQUENTIAL read into a fixed record area does. Zero returns lines as they are. A size
+   * above {@code Limits.MAX_RECORD_SIZE} makes the reader throw {@link RecordLengthException}.
    *
    * @return the value
    */
@@ -83,10 +85,14 @@ public final class LineOptions {
   /**
    * Returns a copy with another line limit.
    *
-   * @param value the new value
+   * @param value the longest accepted line, or 0 for the default of 1 MiB
    * @return the new options
+   * @throws IllegalArgumentException when {@code value} is negative
    */
   public LineOptions withMaxLine(int value) {
+    if (value < 0) {
+      throw new IllegalArgumentException("maxLine is negative: " + value);
+    }
     return new LineOptions(size, value, space, crlf, keepTrailingSpaces);
   }
 

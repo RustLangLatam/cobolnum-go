@@ -12,6 +12,11 @@ import java.util.List;
  * @param col the column of the level number, 1-based
  */
 public record Condition(String name, List<ValueRange> values, Item parent, int line, int col) {
+  /** Copies the value ranges so the condition cannot change afterwards. */
+  public Condition {
+    values = List.copyOf(values);
+  }
+
   @Override
   public String toString() {
     return "Condition[" + name + " of " + parent.path() + "]";

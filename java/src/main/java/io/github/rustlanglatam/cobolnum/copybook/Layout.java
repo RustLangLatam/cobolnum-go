@@ -14,6 +14,9 @@ public final class Layout {
 
   Layout(List<Item> roots, CopybookOptions options) {
     this.roots = List.copyOf(roots);
+    for (Item r : this.roots) {
+      r.freeze();
+    }
     this.options = options;
   }
 

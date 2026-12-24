@@ -17,5 +17,8 @@
  * <p>A group MOVE is not here: it belongs to the {@code record} package. Text is handled
  * one {@code char} per position, so the sizes of a picture are in characters; use ASCII
  * or Latin-1 text for byte-exact results.
+ *
+ * <p>Unless a method says otherwise, a {@code null} argument throws
+ * {@link NullPointerException}.
  */
 package io.github.rustlanglatam.cobolnum.edit;

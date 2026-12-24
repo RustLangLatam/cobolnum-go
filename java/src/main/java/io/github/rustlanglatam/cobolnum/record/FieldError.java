@@ -13,6 +13,11 @@ import java.util.List;
  *     names the field
  */
 public record FieldError(String path, Item item, List<Integer> subs, RuntimeException cause) {
+  /** Copies the subscripts so the error cannot change afterwards. */
+  public FieldError {
+    subs = List.copyOf(subs);
+  }
+
   /**
    * Returns the message of the cause.
    *

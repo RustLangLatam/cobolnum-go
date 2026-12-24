@@ -30,5 +30,8 @@
  *
  * <p>Errors are unchecked and form the sealed hierarchy rooted at
  * {@link io.github.rustlanglatam.cobolnum.CobolNumException}.
+ *
+ * <p>Unless a method says otherwise, a {@code null} argument throws
+ * {@link NullPointerException}.
  */
 package io.github.rustlanglatam.cobolnum;

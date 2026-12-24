@@ -21,8 +21,12 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * One occurrence of an item inside a {@link CobolRecord}. A field is a small immutable view
- * that aliases the record bytes: its setters write into the record.
+ * One occurrence of an item inside a {@link CobolRecord}. A field is a small view with no
+ * state of its own that aliases the record bytes: its setters write into the record.
+ *
+ * <p><b>Thread safety.</b> A field has the thread-safety of the record it belongs to: it is
+ * not thread-safe, and concurrent use of two fields of one record is safe only when no
+ * thread writes.
  *
  * <pre>{@code
  * Field f = rec.field("AMOUNT OF LINE (3)");

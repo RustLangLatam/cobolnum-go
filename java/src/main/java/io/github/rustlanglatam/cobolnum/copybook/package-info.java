@@ -31,5 +31,8 @@
  * {@link io.github.rustlanglatam.cobolnum.copybook.CopybookSyntaxException} with a line and
  * a column. The limits are the constants of
  * {@link io.github.rustlanglatam.cobolnum.copybook.Limits}; each is a hard stop.
+ *
+ * <p>Unless a method says otherwise, a {@code null} argument throws
+ * {@link NullPointerException}.
  */
 package io.github.rustlanglatam.cobolnum.copybook;

@@ -28,5 +28,8 @@
  * {@code CodePage.SOURCE_REVISION}. The zoned-decimal codec in the root package only
  * handles the digit and sign bytes F0 to F9, C0 to C9 and D0 to D9, which are the same
  * in every page here, so it needs no code page.
+ *
+ * <p>Unless a method says otherwise, a {@code null} argument throws
+ * {@link NullPointerException}.
  */
 package io.github.rustlanglatam.cobolnum.ebcdic;
