@@ -1,4 +1,0 @@
-jdk:
-  - openjdk17
-install:
-  - cd java && mvn -B -q install -DskipTests -Djacoco.skip=true -Dmaven.javadoc.skip=true

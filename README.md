@@ -1,7 +1,7 @@
 <h1 align="center">cobolnum-go</h1>
 
 <p align="center">
-  <strong>COBOL fixed-point decimal arithmetic for Go and Java. The same digits as the original program, never a float.</strong>
+  <strong>COBOL fixed-point decimal arithmetic for Go. The same digits as the original program, never a float.</strong>
 </p>
 
 <p align="center">
@@ -10,7 +10,6 @@
   <a href="https://goreportcard.com/report/github.com/RustLangLatam/cobolnum-go"><img src="https://goreportcard.com/badge/github.com/RustLangLatam/cobolnum-go" alt="Go Report Card" /></a>
   <a href="LICENSE-APACHE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache%202.0-blue.svg" alt="License" /></a>
   <a href="docs/book/src/architecture/decisions/ADR-003-go-floor.md"><img src="https://img.shields.io/badge/Go-1.17%2B-00ADD8?logo=go" alt="Go 1.17+" /></a>
-  <a href="java/README.md"><img src="https://img.shields.io/badge/Java-17%2B-b07219?logo=openjdk&logoColor=white" alt="Java 17+" /></a>
   <a href="docs/book/src/golden-files.md"><img src="https://img.shields.io/badge/GnuCOBOL%203.1.2-740%2F740-15803d" alt="GnuCOBOL 3.1.2 golden cases: 740 of 740" /></a>
 </p>
 
@@ -19,68 +18,25 @@
   <a href="docs/book/src/getting-started.md">Quick start</a> ·
   <a href="docs/book/src/dialects/index.md">Dialects</a> ·
   <a href="docs/book/src/fidelity.md">Fidelity</a> ·
-  <a href="docs/book/src/architecture/overview.md">Architecture</a> ·
-  <a href="java/docs/README.md">Java docs</a>
+  <a href="docs/book/src/architecture/overview.md">Architecture</a>
 </p>
 
 ---
 
-`cobolnum` reproduces COBOL fixed-point decimal arithmetic on `math/big` (Go)
-and `BigInteger` (Java): PIC-typed items, exact intermediates, the
-intermediate-results rules of GnuCOBOL, IBM Enterprise COBOL and ILE COBOL,
-every ROUNDED mode, ON SIZE ERROR, and the COMP-3, zoned and binary storage
-formats. The two implementations live in this repository and replay the same
-golden files.
+`cobolnum` reproduces COBOL fixed-point decimal arithmetic on `math/big`:
+PIC-typed items, exact intermediates, the intermediate-results rules of
+GnuCOBOL, IBM Enterprise COBOL and ILE COBOL, every ROUNDED mode, ON SIZE
+ERROR, and the COMP-3, zoned and binary storage formats.
+
+The Java implementation, with the same scope, the same rules and the same
+golden files, is [cobolnum-java](https://github.com/RustLangLatam/cobolnum-java).
 
 > An independent project. It is not affiliated with or endorsed by IBM or by
 > the GnuCOBOL project.
 
-## Installation
-
-### Go
-
 ```sh
 go get github.com/RustLangLatam/cobolnum-go
 ```
-
-### Java
-
-Java 17 or later. Until the Maven Central release, JitPack builds the `java/`
-module from a GitHub tag; the first tag with the `java/` directory is `v0.2.0`.
-
-Maven:
-
-```xml
-<repositories>
-  <repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-  </repository>
-</repositories>
-
-<dependency>
-  <groupId>com.github.RustLangLatam</groupId>
-  <artifactId>cobolnum-go</artifactId>
-  <version>v0.2.0</version>
-</dependency>
-```
-
-Gradle:
-
-```groovy
-repositories { maven { url 'https://jitpack.io' } }
-dependencies { implementation 'com.github.RustLangLatam:cobolnum-go:v0.2.0' }
-```
-
-Once released to Maven Central, the coordinates are
-`io.github.rustlanglatam:cobolnum` with no extra repository. The module name
-is `io.github.rustlanglatam.cobolnum`.
-
-## Quick start
-
-COMPUTE TOTAL ROUNDED = PRICE * QTY, with TOTAL PIC S9(7)V99.
-
-### Go
 
 ```go
 package main
@@ -102,23 +58,6 @@ func main() {
 }
 ```
 
-### Java
-
-```java
-Pic price = new Pic(7, 3, true);
-Pic qty = new Pic(5, 0, false);
-Dec total = new Pic(9, 2, true).zero();
-
-Dec p = price.parseDec("19.995", Rounding.TRUNCATION).value();
-Dec q = qty.parseDec("3", Rounding.TRUNCATION).value();
-
-// COMPUTE TOTAL ROUNDED = PRICE * QTY
-StoreResult r = total.set(Ctx.GNU_EXTEND.mul(p.num(), q.num()), Rounding.ROUNDED, false);
-// r.value().plain() is "59.99", r.sizeError() is false
-```
-
-This snippet is `NumericExamplesTest.computeRounded`.
-
 ## Why
 
 Code migrated from COBOL has to give the same digits as the program it
@@ -139,49 +78,26 @@ replaces. A general-purpose decimal type is not enough for that:
 
 This module does those things once, with tests that replay real GnuCOBOL
 output. Floats are never used: values are `big.Int` coefficients with a
-decimal scale ([ADR-001](docs/book/src/architecture/decisions/ADR-001-scaled-big-int.md));
-the Java module uses `BigInteger` coefficients the same way.
+decimal scale ([ADR-001](docs/book/src/architecture/decisions/ADR-001-scaled-big-int.md)).
 
 ## Features
-
-Both languages implement every row. The Java column names the Java type or
-call.
-
-| Feature | Go | Java |
-|---|---|---|
-| PIC items, store with high-order truncation, P scaling | `Pic`, `Dec`, `ParsePic` | `Pic`, `Dec`, `Pic.parse` |
-| Exact intermediates, sticky failure flags | `Num` | `Num` |
-| Dialect per statement | `Ctx` | `Ctx` |
-| Every ROUNDED MODE | `Rounding` | `Rounding` |
-| ON SIZE ERROR, zero divisors never store | `Dec.Set` | `Dec.set`, `StoreResult` |
-| DIVIDE ... REMAINDER, exact beyond 31 digits | `Divide` | `Pic.divide`, `DivideResult` |
-| COMP-3, zoned, COMP, COMP-5, TRUNC(STD) and TRUNC(BIN) | `Packed`, `ZonedAs`, `BinaryAs` | `packed`, `zoned`, `binary` |
-| COMP-1 and COMP-2, exact decode | `DecodeFloat` | `FloatFormat.decode` |
-| Power, intrinsics, NUMVAL, class tests | `Ctx.Pow`, `Mod`, `Numval` | `Ctx.pow`, `Intrinsics`, `Numval` |
-| Edited pictures and category MOVE | `edit` | `edit` |
-| EBCDIC code pages | `ebcdic` | `ebcdic` |
-| Copybooks, REDEFINES, ODO, SYNCHRONIZED, COPY REPLACING | `copybook` | `copybook` |
-| Records, MOVE, INITIALIZE, F, FB, V, VB and line files | `record` | `record` |
-| Invalid pictures never crash | invalid `Dec`, error | invalid `Dec`, exception |
-| Dependencies | standard library only | JDK only |
 
 - **Three dialects, chosen per statement**, never through global state
   ([ADR-002](docs/book/src/architecture/decisions/ADR-002-explicit-dialects.md)):
 
   | Context | Dialect | Digit limit | Source |
   |---|---|---|---|
-  | Go `GnuExtend`, `GnuCompat`; Java `Ctx.GNU_EXTEND`, `GNU_COMPAT` | `Exact` (GnuCOBOL) | 31, 30 | GnuCOBOL 3.1.2 output |
-  | Go `IBMExtend`, `IBMCompat`; Java `Ctx.IBM_EXTEND`, `IBM_COMPAT` | `IBM` (Enterprise COBOL for z/OS) | 31 ARITH(EXTEND), 30 ARITH(COMPAT) | SC27-8714-03, Appendix A |
-  | Go `ILE`, `Ctx{Digits: 31 or 63, Dialect: IBMILE}`; Java `Ctx.ILE`, `Ctx.of(31 or 63, Dialect.IBM_ILE)` | `IBMILE` (ILE COBOL for IBM i) | 30 default, 31, 63 | SC09-2539-05, Appendix B |
+  | `GnuExtend`, `GnuCompat` | `Exact` (GnuCOBOL) | 31, 30 | GnuCOBOL 3.1.2 output |
+  | `IBMExtend`, `IBMCompat` | `IBM` (Enterprise COBOL for z/OS) | 31 ARITH(EXTEND), 30 ARITH(COMPAT) | SC27-8714-03, Appendix A |
+  | `ILE`, or `Ctx{Digits: 31 or 63, Dialect: IBMILE}` | `IBMILE` (ILE COBOL for IBM i) | 30 default, 31, 63 | SC09-2539-05, Appendix B |
 
 - **Every ROUNDED MODE**: TRUNCATION (the default), NEAREST-AWAY-FROM-ZERO
   (plain ROUNDED), NEAREST-EVEN, NEAREST-TOWARD-ZERO, AWAY-FROM-ZERO,
-  TOWARD-GREATER, TOWARD-LESSER and PROHIBITED. The table is in
-  [Rounding and size errors](java/docs/rounding-and-size-errors.md).
+  TOWARD-GREATER, TOWARD-LESSER and PROHIBITED.
 - **COBOL failure semantics**: sticky size-error and zero-divisor flags, so
   one check at the store covers a whole COMPUTE. A zero divisor never stores.
-  An IBM-family context used without `Stmt` (Java `stmt`) makes every result
-  invalid instead of a silent dmax of 0.
+  An IBM-family context used without `Stmt` makes every result `Invalid`
+  instead of a silent dmax of 0.
 - **DIVIDE ... REMAINDER** with the remainder computed exactly, beyond 31
   digits.
 - **Codecs**: COMP-3 (packed), USAGE DISPLAY (zoned) in EBCDIC, ASCII and
@@ -189,7 +105,7 @@ call.
   under TRUNC(STD) and TRUNC(BIN), and plain decimal text.
 - **EBCDIC code pages** (`ebcdic` package): exact tables for CCSIDs 37, 273,
   277, 278, 280, 284, 285, 297, 500, 871, 1047 and 1140 to 1149, to and from
-  text, for `PIC X` data. See the book page "EBCDIC code pages".
+  UTF-8, for `PIC X` data. See the book page "EBCDIC code pages".
 - **Copybooks and records** (`copybook` and `record` packages): parse a
   copybook into a layout with offsets, REDEFINES, OCCURS DEPENDING ON and
   SYNCHRONIZED, then decode, validate, MOVE, INITIALIZE and encode records and read
@@ -200,13 +116,10 @@ call.
   characters. `Numval`, `ParsePic` and `edit.Parse` accept longer input but
   work in time linear in it, with caps on digits (38), repeat counts (1000)
   and picture size (65536). Only `MustNum`, meant for literals, panics on bad
-  text. In Java, `Num.parse` throws `FormatException` on bad text.
-- **No third-party code**: Go uses `math/big` with no cgo and no module.
-  Java uses `BigInteger` and `BigDecimal` with no runtime dependency.
+  text.
+- **Standard library only**: `math/big`, no cgo, no third-party module.
 
 ## Architecture
-
-### Go
 
 ```text
  Pic ── ParseDec / Store / Zero ──► Dec ── Num() ──► Num
@@ -241,28 +154,10 @@ call.
 | `ebcdic/` | `codepage.go`, `stream.go`, `tables_gen.go`, `doc.go`; the generator is in `internal/gen` |
 | `edit/` | `picture.go`, `parse_edited.go`, `numeric.go`, `text.go`, `doc.go` |
 
-### Java
-
-One Java package per Go package. Each has a `package-info.java` with its
-purpose, the COBOL concepts it covers, and an example.
-
-| Java package | Go package | Holds |
-|---|---|---|
-| `io.github.rustlanglatam.cobolnum` | root | `Pic`, `Dec`, `Num`, `Ctx`, codecs, intrinsics |
-| `...cobolnum.edit` | `edit` | `Picture`, `EditOptions` |
-| `...cobolnum.ebcdic` | `ebcdic` | `CodePage`, `EbcdicReader`, `EbcdicWriter` |
-| `...cobolnum.copybook` | `copybook` | `Copybooks`, `Layout`, `Item` |
-| `...cobolnum.record` | `record` | `Schema`, `CobolRecord`, `Field`, stream readers and writers |
-
-Every Go identifier and its Java name is in
-[Go to Java names](java/docs/names.md).
-
 See [Architecture](docs/book/src/architecture/overview.md) and the
 [decision records](docs/book/src/architecture/decisions/index.md).
 
 ## Examples
-
-### Go
 
 Runnable examples live in `example_test.go` and appear in `go doc` and on
 pkg.go.dev:
@@ -290,25 +185,7 @@ pkg.go.dev:
 go test -run Example -v .
 ```
 
-### Java
-
-Runnable examples live in `java/src/test/java/io/github/rustlanglatam/cobolnum/examples`
-and run under `mvn verify`. Each snippet in this README and in `java/docs/` is
-copied from one of them.
-
-| Class | Shows |
-|---|---|
-| `NumericExamplesTest` | COMPUTE with ROUNDED, every ROUNDED mode, size errors, dialects, DIVIDE REMAINDER, COMP-3, zoned, binary, floats, intrinsics, class tests |
-| `EditEbcdicExamplesTest` | edited pictures, de-editing, code pages, strict and substitute encoding |
-| `CopybookRecordExamplesTest` | layouts, COPY REPLACING, fields and subscripts, conditions, REDEFINES views, validation, VB and line files |
-
-```sh
-cd java && mvn -B test -Dtest='*ExamplesTest'
-```
-
 ## Testing
-
-### Go
 
 - **GnuCOBOL golden cases**: `testdata/golden.jsonl` holds 740 statements
   (ADD, SUBTRACT, MULTIPLY, DIVIDE, DIVIDE REMAINDER, COMPUTE, zero divisors,
@@ -329,34 +206,11 @@ cd java && mvn -B test -Dtest='*ExamplesTest'
 go test -race ./...
 ```
 
-### Java
-
-The JUnit tests read the same golden files from the repository and must
-match them case for case.
-
-| Golden file | Cases | Go test | Java test |
-|---|---|---|---|
-| `testdata/golden.jsonl` | 740 | `TestGoldenAgainstGnuCOBOL` | `GoldenArithmeticTest` |
-| `testdata/golden_ibm.jsonl` | 589 | `TestGoldenIBMMode` | `GoldenArithmeticTest` |
-| `edit/testdata/golden_edit.jsonl` | 4668 | `TestGoldenEdit` | `GoldenEditTest` |
-| `record/testdata/golden_record.jsonl` | 575 | `TestGoldenRecords` | `GoldenRecordTest` |
-
-The numeric golden files for P scaling, binary, power, intrinsics, NUMVAL,
-class tests and floats are replayed by `GoldenNumericTest`. JaCoCo fails the
-build below 90 percent line and instruction coverage, and `javadoc` runs with
-`-Xdoclint:all` and `failOnWarnings`.
-
-```sh
-cd java && mvn -B verify
-```
-
 How the golden files were made, and how to regenerate them:
 [Golden files](docs/book/src/golden-files.md).
 
 ## Compatibility
 
-- Java 17 or later. CI runs Temurin 17 and 21. The module is a JPMS module
-  with no runtime dependency.
 - Go 1.17 or later ([ADR-003](docs/book/src/architecture/decisions/ADR-003-go-floor.md)).
   CI tests the floor and the latest stable release.
 - No cgo; builds with `CGO_ENABLED=0`.
@@ -369,14 +223,9 @@ How the golden files were made, and how to regenerate them:
 
 ## Documentation
 
-- The Go API: [pkg.go.dev/github.com/RustLangLatam/cobolnum-go](https://pkg.go.dev/github.com/RustLangLatam/cobolnum-go).
-- The Java API: `cd java && mvn javadoc:javadoc`, then `target/reports/apidocs`.
+- The API: [pkg.go.dev/github.com/RustLangLatam/cobolnum-go](https://pkg.go.dev/github.com/RustLangLatam/cobolnum-go).
 - The book: `mdbook serve docs/book`. Dialects, rounding and size errors,
   codecs, the fidelity table, the golden files and the decision records.
-- Java: [concepts](java/docs/concepts.md), [dialects](java/docs/dialects.md),
-  [rounding and size errors](java/docs/rounding-and-size-errors.md),
-  [from COBOL PIC to cobolnum](java/docs/migration-from-pic.md),
-  [Go to Java names](java/docs/names.md) and the [FAQ](java/docs/faq.md).
 
 ## Contributing
 

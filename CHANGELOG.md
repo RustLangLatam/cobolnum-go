@@ -4,6 +4,15 @@ All notable changes to this module are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-25
+
+### Changed
+
+- The Java implementation moved to its own repository,
+  [cobolnum-java](https://github.com/RustLangLatam/cobolnum-java), with its
+  history. This repository is Go only again. The `v0.2.0` tag still holds the
+  `java/` directory, and its JitPack artifact stays available.
+
 ## [0.2.0] - 2026-12-25
 
 ### Fixed
@@ -176,5 +185,6 @@ First public release.
 - A lenient all-blank zoned field is no longer NUMERIC.
 - The `ebcdic` reader keeps the capacity of its output buffer.
 
+[0.2.1]: https://github.com/RustLangLatam/cobolnum-go/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/RustLangLatam/cobolnum-go/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/RustLangLatam/cobolnum-go/releases/tag/v0.1.0
